@@ -214,6 +214,25 @@ html[data-theme="night"] .tint-midnight { background-image: radial-gradient(120%
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
+@keyframes orbit-cw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes orbit-ccw {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+.orbit-ring {
+  animation: orbit-cw var(--orbit-d, 30s) linear infinite;
+}
+.orbit-planet-upright {
+  animation: orbit-ccw var(--orbit-d, 30s) linear infinite;
+}
+.orbit-stage:hover .orbit-ring,
+.orbit-stage:hover .orbit-planet-upright {
+  animation-play-state: paused;
+}
 
 .anim {
   animation-duration: calc(var(--d, 6s) * var(--speed));

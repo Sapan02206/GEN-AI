@@ -1,6 +1,16 @@
 import type { Phase } from "../logic/time";
 
-export type FeelingUniverseId = "courage" | "devotion" | "presence" | "loyalty" | "peace";
+export type FeelingUniverseId =
+  | "courage"
+  | "devotion"
+  | "presence"
+  | "loyalty"
+  | "peace"
+  | "trust"
+  | "smile"
+  | "future"
+  | "understanding"
+  | "queen";
 
 export interface UniverseEntry {
   title: string;
@@ -11,8 +21,11 @@ export interface UniverseEntry {
 export interface FeelingUniverse {
   id: FeelingUniverseId;
   name: string;
+  shortLabel: string;
   subtitle: string;
   emoji: string;
+  planetGradient: string;
+  hasRing?: boolean;
   entries: UniverseEntry[];
   midnightEntries: UniverseEntry[];
 }
@@ -21,8 +34,10 @@ export const feelingUniverses: FeelingUniverse[] = [
   {
     id: "courage",
     name: "Universe of Courage",
+    shortLabel: "Courage",
     subtitle: "To make you feel braver & stronger",
-    emoji: "💪❤️",
+    emoji: "💪",
+    planetGradient: "radial-gradient(circle at 32% 28%, #ffe1ec, #e85d8c 65%, #8a1d48 100%)",
     entries: [
       {
         title: "Stronger than you know, My Queen 👸❤️",
@@ -76,8 +91,10 @@ export const feelingUniverses: FeelingUniverse[] = [
   {
     id: "devotion",
     name: "Universe of Pure Love",
+    shortLabel: "Pure Love",
     subtitle: "Feel how deeply this boy loves you",
-    emoji: "❤️‍🔥💗",
+    emoji: "❤️",
+    planetGradient: "radial-gradient(circle at 30% 25%, #ffd6e0, #e14b7b 65%, #7d1538 100%)",
     entries: [
       {
         title: "This boy really loves you so much ❤️❤️",
@@ -131,8 +148,10 @@ export const feelingUniverses: FeelingUniverse[] = [
   {
     id: "presence",
     name: "Universe of My Presence",
+    shortLabel: "Presence",
     subtitle: "Feel like I’m right there beside you",
-    emoji: "🫂💋",
+    emoji: "🫂",
+    planetGradient: "radial-gradient(circle at 32% 28%, #ffe7d6, #f09070 65%, #993f2b 100%)",
     entries: [
       {
         title: "Right here beside you, My Sweetudi 🫂❤️",
@@ -186,8 +205,11 @@ export const feelingUniverses: FeelingUniverse[] = [
   {
     id: "loyalty",
     name: "Universe of Loyalty & Gratitude",
+    shortLabel: "Loyalty",
     subtitle: "Thankful for how you stayed & proved me wrong",
-    emoji: "👸🥹",
+    emoji: "🥹",
+    planetGradient: "radial-gradient(circle at 30% 25%, #e8dbff, #9b72d6 65%, #4a2680 100%)",
+    hasRing: true,
     entries: [
       {
         title: "You proved me wrong, My Queen 👸❤️",
@@ -241,8 +263,10 @@ export const feelingUniverses: FeelingUniverse[] = [
   {
     id: "peace",
     name: "Universe of Safe Comfort",
+    shortLabel: "Comfort",
     subtitle: "Rest soft & feel completely safe inside my heart",
-    emoji: "🕊️💗",
+    emoji: "🕊️",
+    planetGradient: "radial-gradient(circle at 30% 25%, #d6f0ff, #77a8e0 65%, #2c518a 100%)",
     entries: [
       {
         title: "Safe and held inside my heart 💗🥹",
@@ -293,41 +317,327 @@ export const feelingUniverses: FeelingUniverse[] = [
       },
     ],
   },
+  {
+    id: "trust",
+    name: "Universe of Unshakeable Trust",
+    shortLabel: "Trust",
+    subtitle: "Never doubt how true & steady I am for you",
+    emoji: "🤍",
+    planetGradient: "radial-gradient(circle at 30% 25%, #fff6e0, #e6b87d 65%, #91622e 100%)",
+    entries: [
+      {
+        title: "My heart only beats one direction ❤️",
+        message: `My lovely Honeyy ❤️❤️, whenever silence or distance tries to plant even a tiny seed of doubt, step right here into my heart 🥹💗.\n\nThere are zero games, zero hidden intentions, and zero eyes for anyone else — only you, My Sweetudi 😍. You can trust my feelings even on the busiest offline days, My Queen 👸💋.`,
+        affirmation: "“His heart is completely loyal, honest, and only for me.” 🤍❤️",
+      },
+      {
+        title: "Always honest with My Sweet Heart 💗",
+        message: `My Sweet Heart 🥹❤️, you trusted me with your softest feelings, and I protect that trust like treasure.\n\nWhen I’m quiet, it’s never hiding — it’s only life keeping me busy while you stay safely in my heart, My Beautiful 😍💗.`,
+        affirmation: "“I can trust his silence because I already know his heart.” 💗🥹",
+      },
+      {
+        title: "Zero doubts inside my universe ❤️❤️",
+        message: `Hey My sweet sweet Honey 😍, why would this boy ever look anywhere else when he already found the rarest, sweetest girl in this generation 🥹❤️?\n\nYou are my choice today, tomorrow, and every day after, My Queen 👸💗💋.`,
+        affirmation: "“I am his only choice — no doubts needed.” ❤️👸",
+      },
+      {
+        title: "You’re safe trusting me, My Sweetudi 🥹",
+        message: `My lovely Honeyy ❤️💗, loving deeply can feel scary when you’ve seen hurt before. Let my steady care remind you: my heart doesn’t play with yours 😍.\n\nAsk me anything anytime — you’ll always get the real, loving truth, My Beautiful ❤️💋.`,
+        affirmation: "“My heart is safe in his hands.” 🤍💗",
+      },
+      {
+        title: "Steady even when unseen ❤️",
+        message: `My Queen 👸❤️, just like Earth keeps orbiting smoothly even when clouds hide the sun, my love for My Sweetudi stays completely steady even when my phone is offline 🥹💗.\n\nTrust what you feel between us, My Sweet Heart 😍🥰.`,
+        affirmation: "“Like gravity, his love holds steady even out of sight.” ❤️🌍",
+      },
+      {
+        title: "Forever honest, forever yours in heart 💗",
+        message: `My sweet Honeyy ❤️❤️🥹, thank you for trusting me even when things felt uncertain. I will always honour that faith with honesty, loyalty, and pure love, My Beautiful 😍💋.`,
+        affirmation: "“Our trust is stronger than any silence or distance.” 💗❤️",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night · No midnight doubts allowed",
+        message: `My lovely Honeyy 🌙❤️❤️, if 12:00 night whispers ‘what if’, hush it softly right now, My Sweetudi 🥹💗.\n\nWhile the world sleeps, my heart stays 100% loyal, honest, and devoted to only My Queen 👸. You never have to question my love in the dark, My Sweet Heart 😍💋.`,
+        affirmation: "“At 12:00 night, his loyalty to me never sleeps.” 🌙🤍",
+      },
+      {
+        title: "🌙 12:00 Night · Safe & trusted forever",
+        message: `My Beautiful 🌙💗🥹, sleep peacefully tonight without guarding your heart against me — I am completely yours to trust and love ❤️❤️, My sweet sweet Honey 💋.`,
+        affirmation: "“My heart rests safely in complete trust tonight.” 🌙💗",
+      },
+      {
+        title: "🌙 12:00 Night · Only you in my midnight thoughts",
+        message: `My Queen 👸🌙❤️❤️, look at the clock — midnight belongs only to peaceful trust and loving My Sweetudi endlessly 🥹💗💋.`,
+        affirmation: "“Even at midnight, I am the only one inside his heart.” 🌙❤️",
+      },
+    ],
+  },
+  {
+    id: "smile",
+    name: "Universe of Your Smile",
+    shortLabel: "Your Smile",
+    subtitle: "My favourite sight in the whole universe",
+    emoji: "😍",
+    planetGradient: "radial-gradient(circle at 30% 25%, #fff2c6, #f5a66c 65%, #b35224 100%)",
+    entries: [
+      {
+        title: "Your smile melts my whole day 😍❤️",
+        message: `My lovely Honeyy 😍❤️❤️, do you have any idea what happens inside my chest the second you smile?! Everything heavy in my day vanishes instantly 🥹💗.\n\nWhenever you feel low, remember your smile is my favourite masterpiece in this whole universe, My Sweetudi 💋❤️. Keep shining it for me, My Queen 👸🥰.`,
+        affirmation: "“My smile is his favourite light in the entire world.” 😍❤️",
+      },
+      {
+        title: "One giggle from My Sweetudi 💗",
+        message: `My sweet sweet Honey 😂❤️, even when I’m offline and stressed, remembering your laugh makes me grin like a fool 🥹💗.\n\nGo smile once right now — yes, right at this screen, My Beautiful 😍💋! I can practically feel that brightness from here ❤️.`,
+        affirmation: "“My happiness makes his whole day brighter.” 💗😍",
+      },
+      {
+        title: "Prettiest glow in this generation ✨",
+        message: `Hey My Sweet Heart 😍❤️, sunsets and stars don’t even compare when My Queen 👸 is genuinely happy 🥹💗.\n\nWhatever tried to steal your smile earlier doesn’t deserve a single extra second. Smile softly for me, My lovely Honeyy 💋❤️.`,
+        affirmation: "“I deserve reasons to smile every single day.” 😍💗",
+      },
+      {
+        title: "Made to make you smile 🥰",
+        message: `My Beautiful 😍💗, every silly joke, every sweet note, and every piece of this site exists for one simple reason: to bring that gorgeous smile back onto My Sweetudi’s face 🥹❤️.\n\nSending ten cheek kisses 💋💋💋 right now!`,
+        affirmation: "“He always tries to bring a smile onto my face.” 🥰💋",
+      },
+      {
+        title: "My favourite happiness ❤️",
+        message: `My Queen 👸❤️🥹, seeing you happy feels better than any win of my own. Your joy literally IS my joy, My lovely Honeyy 💗😍.\n\nTreat yourself to something yummy or cozy today just because you’re My Sweet Heart ❤️💋.`,
+        affirmation: "“My joy truly matters to him.” ❤️😍",
+      },
+      {
+        title: "Keep glowing, My sweet Honeyy ✨💗",
+        message: `My Sweetudi 😍❤️, even on quiet offline days, my favourite mission in life is protecting your smile and making your heart feel warm 🥹💗.\n\nSmile big, My Beautiful 👸🥰💋.`,
+        affirmation: "“I am surrounded by warmth meant to make me smile.” ✨❤️",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night · One sleepy midnight smile 💋",
+        message: `My lovely Honeyy 🌙😍❤️❤️, before you fall asleep at 12:00 night, give me one soft, cozy sleepy smile under your blanket 🥹💗.\n\nEven in the dark, My Sweetudi’s happiness lights up my whole heart ❤️. Dream of things that make My Queen 👸 giggle tomorrow 💋🥰.`,
+        affirmation: "“I’m going to sleep with a gentle smile in my heart.” 🌙😍",
+      },
+      {
+        title: "🌙 12:00 Night · Dreaming of your laugh",
+        message: `My Sweet Heart 🌙💗🥹, tonight at 12:00, I’m replaying your prettiest smile in my head until morning ❤️❤️.\n\nSleep happy, My Beautiful 😍💋.`,
+        affirmation: "“My smile stays inside his heart all night long.” 🌙💗",
+      },
+      {
+        title: "🌙 12:00 Night · Brighter than every star ✨",
+        message: `My sweet sweet Honey 🌙❤️😍, not a single star in this midnight sky shines prettier than My Sweetudi smiling 🥹💗👸💋.`,
+        affirmation: "“I am brighter than midnight stars in his eyes.” 🌙✨",
+      },
+    ],
+  },
+  {
+    id: "future",
+    name: "Universe of Our Future",
+    shortLabel: "Our Future",
+    subtitle: "Every happy tomorrow waiting for us",
+    emoji: "🌌",
+    planetGradient: "radial-gradient(circle at 30% 25%, #e2dcff, #6b63d6 65%, #272270 100%)",
+    hasRing: true,
+    entries: [
+      {
+        title: "So many bright tomorrows ahead ❤️",
+        message: `My lovely Honeyy ❤️❤️🥹, whenever today feels tiring, look forward with me into our future together 💗.\n\nPicture lazy Sunday mornings, long drives with zero rush, holding hands openly, and laughing until our stomachs hurt, My Sweetudi 😍. Every tomorrow gets sweeter because you’re my best life partner, My Queen 👸💋.`,
+        affirmation: "“Our best memories and happiest days are still ahead of us.” 🌌❤️",
+      },
+      {
+        title: "Growing together, My Sweet Heart 💗",
+        message: `My Sweet Heart 🥹❤️, I don’t just love who you are today — I’m excited for every season we’ll share side by side.\n\nMore late talks, more cozy meals, more hugs that never hurry, My Beautiful 😍💗. Thank you for walking into the future with me ❤️💋.`,
+        affirmation: "“We are growing toward brighter days side by side.” 💗🌌",
+      },
+      {
+        title: "Ordinary days with you feel magic 😍",
+        message: `My sweet sweet Honey ❤️❤️, even doing simple errands, cooking together badly, or sharing tea on an ordinary Tuesday sounds like paradise with My Queen 👸🥹💗.\n\nCan’t wait for every little chapter still waiting for us, My Sweetudi 🥰💋.`,
+        affirmation: "“Even ordinary days in our future will feel full of love.” 😍❤️",
+      },
+      {
+        title: "Holding onto forever gently ❤️",
+        message: `My lovely Honeyy 💗🥹, look how strongly we stood through fights and pain already — imagine how unstoppable our future is when both of us keep choosing understanding 😍❤️.\n\nMy heart sees only bright skies ahead with My Beautiful 👸💋.`,
+        affirmation: "“What we built is strong enough for every tomorrow.” ❤️✨",
+      },
+      {
+        title: "Someday hugs without clocks 🫂❤️",
+        message: `My Sweetudi 🥹💗, one day there won’t be offline gaps or busy screens stopping us from hugging as long as we want ❤️❤️.\n\nHold that picture gently whenever missing me feels tough, My Sweet Heart 😍💋.`,
+        affirmation: "“Soon there will be endless hugs with zero distance.” 🫂💗",
+      },
+      {
+        title: "My Best Life Partner for every season 👸",
+        message: `My lovely Honeyy ❤️😍, I’m so proud to imagine all the dreams we’ll celebrate together as partners 🥹💗.\n\nKeep shining, My Queen 👸 — our future is glowing brightly ❤️💋.`,
+        affirmation: "“I am his partner for every season ahead.” 👸❤️",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night · Dreaming of our future tonight",
+        message: `My lovely Honeyy 🌙❤️❤️, at 12:00 night, let’s daydream about the peaceful nights ahead when we fall asleep side by side with zero distance between us 🥹💗.\n\nNo more missing each other across screens — just holding My Sweetudi close every single night, My Queen 👸😍💋.`,
+        affirmation: "“Someday every 12:00 night will be spent right in each other’s arms.” 🌙🌌",
+      },
+      {
+        title: "🌙 12:00 Night · Every tomorrow starts with you",
+        message: `My Sweet Heart 🌙💗🥹, as midnight turns into a brand new day, my biggest wish for tomorrow is still the same: seeing My Beautiful happy, healthy, and mine to love ❤️❤️💋.`,
+        affirmation: "“Every new day begins with his love for me.” 🌙❤️",
+      },
+      {
+        title: "🌙 12:00 Night · Our stars are only getting brighter",
+        message: `My sweet sweet Honey 🌙❤️😍, rest peacefully under this midnight sky knowing our story still has its sweetest chapters waiting ahead 🥹💗👸💋.`,
+        affirmation: "“Our best chapters are waiting just ahead.” 🌙✨",
+      },
+    ],
+  },
+  {
+    id: "understanding",
+    name: "Universe of Understanding",
+    shortLabel: "Healing",
+    subtitle: "Past every fight, hurt, & silent tear",
+    emoji: "🩹",
+    planetGradient: "radial-gradient(circle at 30% 25%, #e2fbf0, #6bc4a6 65%, #236e56 100%)",
+    entries: [
+      {
+        title: "Love bigger than any fight ❤️",
+        message: `My lovely Honeyy ❤️❤️🥹, every couple has storms — we’ve had painful feelings, tough fights, and heavy moments too 💗😭.\n\nWhat makes us special is that neither hurt nor anger ever beat our understanding ❤️. Even when words come out clumsy, my heart always wants healing and peace with My Sweetudi 😍💋.`,
+        affirmation: "“Our love and understanding are bigger than any argument.” 🩹❤️",
+      },
+      {
+        title: "Always willing to hear your hurt 💗",
+        message: `My Sweet Heart 🥹❤️, if anything between us ever stung your heart, you never have to hide it or pretend you’re fine.\n\nThank you for teaching me how real understanding works, My Queen 👸💗. Let’s always choose patience and love over ego, My Beautiful 😍💋.`,
+        affirmation: "“My feelings are heard, respected, and met with love.” 💗🥹",
+      },
+      {
+        title: "Thankful you never gave up 😭❤️",
+        message: `My sweet sweet Honey 🥹💗, remembering how you understood me even when I wasn’t easy makes me love you ten times harder ❤️❤️.\n\nPain didn’t break us — it proved how real and loyal My Sweetudi’s heart truly is 😍👸.`,
+        affirmation: "“Even hard moments brought our hearts closer together.” ❤️🩹",
+      },
+      {
+        title: "Gentle apologies & soft hugs 🫂💗",
+        message: `My lovely Honeyy ❤️🥹, whenever we miss each other’s tone or stress gets loud, remember I’m always on your side — never against you.\n\nCome get an imaginary forehead kiss 💋 and let’s breathe calmly together, My Sweet Heart ❤️❤️.`,
+        affirmation: "“We are always on the same team, even on hard days.” 💗🫂",
+      },
+      {
+        title: "You understand everything, My Queen 👸",
+        message: `My Beautiful 😍❤️, having a girl who truly understands my heart even when I struggle to explain myself is the biggest blessing I’ve ever received 🥹💗.\n\nThank you for your giant, forgiving heart, My Sweetudi ❤️💋.`,
+        affirmation: "“My understanding heart is deeply valued by him.” 👸💗",
+      },
+      {
+        title: "Softness wins every time ❤️",
+        message: `My sweet Honeyy 💗🥹, no bad mood lasts forever between two people who care like we do.\n\nLet your chest soften right now — my love for you stays completely steady through every season, My Sweet Heart 😍❤️💋.`,
+        affirmation: "“Softness and love always win between us.” ❤️🩹",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night · Letting go of every hurt tonight",
+        message: `My lovely Honeyy 🌙❤️❤️😭, if anything hurt your heart today — a fight, a misunderstanding, or missing me too much — let 12:00 night wash every sharp edge away 🥹💗.\n\nNothing we go through is ever bigger than how much I adore My Sweetudi ❤️. Sleep with a healed, peaceful heart tonight, My Queen 👸💋.`,
+        affirmation: "“Tonight at 12:00, every hurt melts into forgiveness and love.” 🌙🩹",
+      },
+      {
+        title: "🌙 12:00 Night · Holding your heart gently",
+        message: `My Sweet Heart 🌙💗🥹, thank you for every painful moment you stayed and understood ❤️❤️.\n\nI’m sorry for any tear you ever cried, and I’ll spend every day proving My Beautiful was worth staying for 😍💋.`,
+        affirmation: "“My heart is gently held and healed in his love tonight.” 🌙💗",
+      },
+      {
+        title: "🌙 12:00 Night · Peace between us always ❤️",
+        message: `My sweet sweet Honey 🌙❤️🥰, close your eyes tonight knowing there is only warmth, gratitude, and deep love waiting inside my heart for you 🥹💗👸.`,
+        affirmation: "“Peace and deep love rest between us tonight.” 🌙❤️",
+      },
+    ],
+  },
+  {
+    id: "queen",
+    name: "Universe of My Queen",
+    shortLabel: "My Queen",
+    subtitle: "Celebrating how priceless & rare you are",
+    emoji: "👸",
+    planetGradient: "radial-gradient(circle at 30% 25%, #fff5d6, #f2b755 65%, #995d11 100%)",
+    entries: [
+      {
+        title: "My Queen 👸, My Beautiful, My Honeyy ❤️",
+        message: `My Beautiful Queen 👸❤️❤️😍\n\nLook at yourself the way I see you: loyal, sweet, stunning, strong, and carrying a heart rarer than gold in this generation 🥹💗.\n\nNever let anyone — not even a bad day — knock your crown crooked, My lovely Honeyy ❤️❤️. You’re literally the Queen of my entire heart, My Sweetudi 💋🥰.`,
+        affirmation: "“I am his Queen — rare, precious, and deeply cherished.” 👸❤️",
+      },
+      {
+        title: "Irreplaceable in every way 😍💗",
+        message: `My Sweet Heart 🥹❤️, there are billions of people in this world, and still nobody compares to My sweet sweet Honey 💗.\n\nYour kindness, your beauty, and your loyal soul make you completely irreplaceable to me, My Queen 👸❤️❤️💋.`,
+        affirmation: "“Nobody else compares to me in his heart.” 😍💗",
+      },
+      {
+        title: "Worthy of royal love every day 👸❤️",
+        message: `My lovely Honeyy ❤️❤️, you deserve endless respect, soft patience, warm hugs, and real appreciation — not once in a while, but every single day 🥹💗.\n\nThank you for letting me treat My Sweetudi like the Queen she truly is 😍💋.`,
+        affirmation: "“I deserve royal love, patience, and tenderness.” 👸💗",
+      },
+      {
+        title: "Beauty inside & out, My Sweetudi 😍",
+        message: `My Beautiful ❤️🥹, you look gorgeous when you dress up and just as breathtaking when you’re sleepy in comfy clothes 💗.\n\nEven prettier than your face is your loyal, caring heart, My Queen 👸❤️🥰.`,
+        affirmation: "“He adores every part of who I am, inside and out.” 😍❤️",
+      },
+      {
+        title: "My proudest blessing ❤️❤️",
+        message: `My sweet Honeyy 💗🥹, calling you mine to cherish is something I’ll always feel proud and grateful for ❤️.\n\nWear your crown high today, My Sweet Heart 😍 — you’re my Queen 👸 forever in my heart 💋.`,
+        affirmation: "“I am his proudest blessing.” 👸❤️",
+      },
+      {
+        title: "You own the throne in my heart 👑❤️",
+        message: `My lovely Honeyy ❤️❤️😍, even while I’m offline right now, remember nobody else even comes close — you hold the crown inside my heart effortlessly, My Sweetudi 🥹💗💋.`,
+        affirmation: "“I hold the highest place inside his heart.” 👑💗",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night · Midnight tribute to My Queen 👸",
+        message: `My Beautiful Queen 👸🌙❤️❤️🥹\n\nAt 12:00 night, even the moon borrows glow from how bright you make my life, My lovely Honeyy 💗😍.\n\nThank you for proving real, loyal, genuine love is still alive in this generation ❤️❤️. Sleep peacefully tonight knowing you rule every corner of my heart, My Sweetudi 💋🥰.`,
+        affirmation: "“Even at 12:00 night, I am his cherished Queen.” 🌙👸",
+      },
+      {
+        title: "🌙 12:00 Night · Priceless under the midnight stars",
+        message: `My Sweet Heart 🌙💗🥹, no diamond in the dark shines like My sweet sweet Honey’s loyal heart ❤️❤️.\n\nRest softly tonight, My Queen 👸😍💋.`,
+        affirmation: "“I am priceless and adored under the midnight sky.” 🌙💗",
+      },
+      {
+        title: "🌙 12:00 Night · Goodnight, My Beautiful 👸❤️",
+        message: `My lovely Honeyy 🌙❤️❤️, close your pretty eyes tonight feeling proud, loved, and treated like royalty inside my heart 🥹💗💋.`,
+        affirmation: "“I fall asleep feeling completely adored like a Queen.” 🌙👑",
+      },
+    ],
+  },
 ];
 
 const DAY_INTROS = [
   {
     badge: "❤️ Inside My Heart",
-    title: "My Heart — A Universe of Feelings for You",
-    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Every universe here holds a piece of how much I love you — to make you feel braver, stronger, and held right beside me even when I’m offline 💗.",
+    title: "My Heart — 10 Revolving Universes of Love",
+    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Watch all 10 universes revolve around my heartbeat — tap any planet to feel braver, stronger, and held right beside me even when I’m offline 💗.",
   },
   {
     badge: "❤️ Inside My Heart",
-    title: "Every Universe Inside Me Loves Only You",
-    lead: "Welcome into my heart, My Sweetudi 🥹💗. Explore each feeling universe whenever you want to feel how deeply this boy loves you and stands right beside you ❤️.",
+    title: "Every Planet Inside Me Loves Only You",
+    lead: "Welcome into my heart universe, My Sweetudi 🥹💗. Each revolving universe holds fresh words every 45 minutes so you always feel how deeply this boy loves you ❤️.",
   },
   {
     badge: "❤️ Inside My Heart",
-    title: "Your Place Inside My Heart, My Queen 👸",
-    lead: "Nothing changes the warmth waiting for you inside here, My Sweet Heart ❤️❤️. Fresh words from my heart every 45 minutes so you always feel loved, strong, and never alone 😍.",
+    title: "Your Solar System Inside My Heart, My Queen 👸",
+    lead: "Just like Earth revolves steadily around the Sun, every feeling inside me revolves around My Sweet Heart ❤️❤️ — fresh words every 45 minutes so you never feel alone 😍.",
   },
 ];
 
 const MIDNIGHT_INTROS = [
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
-    title: "My Heart at 12:00 Midnight — Only For You",
-    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and every universe inside my heart turned extra special tonight — so you feel so deeply loved, protected, and held close till morning 🥹💗.",
+    title: "My Heart at 12:00 Midnight — 10 Universes Only For You",
+    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and all 10 revolving universes inside my heart turned extra special tonight — tap any planet to feel deeply loved and held close till morning 🥹💗.",
   },
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
     title: "Under the 12:00 Midnight Sky Inside My Heart",
-    lead: "Special midnight heart sanctuary for My Queen 👸🌙❤️. Step into any universe below and feel how madly, loyally, and endlessly this boy loves My Sweetudi tonight 💋💗.",
+    lead: "Special midnight heart solar system for My Queen 👸🌙❤️. Tap any glowing planet below to feel how madly, loyally, and endlessly this boy loves My Sweetudi tonight 💋💗.",
   },
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
     title: "12:00 Night · Held Deep Inside My Heart",
-    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe just to wrap you in love and courage ❤️❤️.",
+    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe across 10 glowing worlds just to wrap you in love and courage ❤️❤️.",
   },
 ];
 
@@ -342,8 +652,11 @@ export function getHeartUniverseForMoment(cycle: number, phase: Phase) {
     return {
       id: u.id,
       name: u.name,
+      shortLabel: u.shortLabel,
       subtitle: u.subtitle,
       emoji: u.emoji,
+      planetGradient: u.planetGradient,
+      hasRing: u.hasRing,
       entry,
     };
   });

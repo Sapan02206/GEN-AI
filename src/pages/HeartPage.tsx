@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Heart, Moon, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { HeartbeatHold } from "../components/HeartbeatHold";
+import { HeartOrbit } from "../components/HeartOrbit";
 import { getHeartUniverseForMoment, type FeelingUniverseId } from "../data/heartUniverse";
 import type { Phase } from "../logic/time";
 import { playSound } from "../sound";
@@ -116,9 +117,13 @@ export function HeartPage({ cycle = 0, phase = "day", ready = false, onRefresh, 
               ← All universes inside my heart
             </button>
 
-            <div className="flex items-center gap-3">
-              <span className="text-3xl" aria-hidden="true">
-                {selected.emoji}
+            <div className="flex items-center gap-3.5">
+              <span
+                className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full shadow-md"
+                style={{ background: selected.planetGradient }}
+                aria-hidden="true"
+              >
+                <span className="text-xl">{selected.emoji}</span>
               </span>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider opacity-75">{selected.name}</p>
@@ -144,51 +149,15 @@ export function HeartPage({ cycle = 0, phase = "day", ready = false, onRefresh, 
             </div>
           </motion.article>
         ) : (
-          <motion.div key="universe-grid" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
-            <p className="text-center text-sm text-muted">
-              Choose a universe inside my heart — each one changes every 45 minutes with loving words just for you.
-            </p>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {data.universes.map((u, i) => (
-                <motion.li
-                  key={u.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05, duration: 0.4 }}
-                  className={i === 0 ? "sm:col-span-2" : undefined}
-                >
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedId(u.id);
-                      playSound("soft");
-                    }}
-                    className="surface flex w-full items-center gap-4 p-5 text-left transition-transform hover:-translate-y-0.5"
-                    style={{
-                      background: isMidnight
-                        ? "radial-gradient(120% 90% at 100% 0%, rgba(255, 105, 160, 0.2), transparent 65%), rgba(38, 11, 34, 0.88)"
-                        : "radial-gradient(120% 90% at 100% 0%, rgba(255, 175, 200, 0.36), transparent 65%), rgba(255, 245, 248, 0.94)",
-                      borderColor: isMidnight ? "rgba(255, 130, 175, 0.35)" : "rgba(230, 92, 135, 0.26)",
-                      color: isMidnight ? "#fff2f6" : "#3d152a",
-                    }}
-                  >
-                    <span
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl"
-                      style={{
-                        background: isMidnight ? "rgba(255, 107, 152, 0.2)" : "rgba(230, 92, 135, 0.12)",
-                      }}
-                      aria-hidden="true"
-                    >
-                      {u.emoji}
-                    </span>
-                    <span className="min-w-0">
-                      <span className="heading block text-[1.3rem] leading-tight">{u.name}</span>
-                      <span className="mt-0.5 block text-xs opacity-75">{u.subtitle}</span>
-                    </span>
-                  </button>
-                </motion.li>
-              ))}
-            </ul>
+          <motion.div key="universe-orbit" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
+            <HeartOrbit
+              universes={data.universes}
+              isMidnight={isMidnight}
+              onSelect={(id) => {
+                setSelectedId(id);
+                playSound("soft");
+              }}
+            />
           </motion.div>
         )}
       </AnimatePresence>

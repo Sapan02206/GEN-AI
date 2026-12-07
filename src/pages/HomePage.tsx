@@ -173,8 +173,8 @@ export function HomePage({ exp, phase, onNavigate }: Props) {
         </span>
         <span className="mt-1 block text-sm opacity-80">
           {isMidnight
-            ? "Special 12:00 night heart theme & 5 midnight universes of courage, devotion, and closeness."
-            : "Step inside my heart — 5 universes to make you feel braver, stronger, and deeply loved every 45 minutes."}
+            ? "Special 12:00 night heart theme & 10 revolving midnight universes of courage, love, and closeness."
+            : "Step inside my heart — 10 revolving universes to make you feel braver, stronger, and deeply loved every 45 minutes."}
         </span>
         <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: isMidnight ? "#ff9ec0" : "#b83260" }}>
           Enter My Heart <ArrowRight size={15} aria-hidden="true" />

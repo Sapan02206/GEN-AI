@@ -170,7 +170,8 @@ describe("content library", () => {
     const h0 = getHeartUniverseForMoment(0, "day");
     const h1 = getHeartUniverseForMoment(1, "day");
     const hMid = getHeartUniverseForMoment(0, "midnight");
-    expect(h0.universes).toHaveLength(feelingUniverses.length);
+    expect(feelingUniverses.length).toBe(10);
+    expect(h0.universes).toHaveLength(10);
     expect(hMid.isMidnight).toBe(true);
     for (let i = 0; i < feelingUniverses.length; i++) {
       expect(h0.universes[i].entry.message).not.toBe(h1.universes[i].entry.message);
