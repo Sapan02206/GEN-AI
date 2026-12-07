@@ -1,0 +1,149 @@
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, Gift, HeartHandshake, Sparkles, Star } from "lucide-react";
+import { useState } from "react";
+import { CooldownIndicator } from "../components/CooldownIndicator";
+import { ExperienceCard } from "../components/ExperienceCard";
+import { MidnightMode } from "../components/MidnightMode";
+import { TimeGreeting } from "../components/TimeGreeting";
+import { personalization, siteCopy } from "../config/personalization";
+import { pocketReminders } from "../data/pocketReminders";
+import { compliments, funnyMessages, smileReasons } from "../data/surprises";
+import type { useExperience } from "../hooks";
+import { dayKeys, type Phase } from "../logic/time";
+import { personalize } from "../logic/personalize";
+import { playSound } from "../sound";
+import type { Route } from "../types";
+
+interface Props {
+  exp: ReturnType<typeof useExperience>;
+  phase: Phase;
+  onNavigate: (route: Route, param?: string) => void;
+}
+
+function pickRandom<T>(items: T[], avoid?: T): T {
+  if (items.length <= 1) return items[0];
+  let x = items[Math.floor(Math.random() * items.length)];
+  while (x === avoid) x = items[Math.floor(Math.random() * items.length)];
+  return x;
+}
+
+export function HomePage({ exp, phase, onNavigate }: Props) {
+  const [reminder, setReminder] = useState<string | null>(null);
+  const [surprise, setSurprise] = useState<{ label: string; text: string } | null>(null);
+
+  const keys = dayKeys(exp.now);
+  const today = personalization.specialDates.filter((d) => d.date === keys.monthDay || d.date === keys.full);
+  const welcome = personalization.personalWelcome.trim();
+
+  const giveReminder = () => {
+    setReminder((r) => pickRandom(pocketReminders, r ?? undefined));
+    playSound("reveal");
+  };
+
+  const giveSurprise = () => {
+    const kinds = [
+      { label: "A compliment", list: compliments },
+      { label: "Something silly", list: funnyMessages },
+      { label: "A reason to smile", list: smileReasons },
+    ];
+    const k = pickRandom(kinds);
+    setSurprise({ label: k.label, text: pickRandom(k.list) });
+    playSound("reveal");
+  };
+
+  return (
+    <div className="space-y-6">
+      <section className="px-1 pt-2 text-center">
+        <TimeGreeting now={exp.now} variant="hero" />
+        <p className="mx-auto mt-3 max-w-md text-[0.98rem] text-muted">{siteCopy.tagline}</p>
+        <p className="mx-auto mt-1 max-w-md text-sm text-muted">{siteCopy.secondary}</p>
+      </section>
+
+      {welcome && (
+        <section className="surface tint-blush p-5 text-center sm:p-6" aria-label="A note for you">
+          <p className="heading whitespace-pre-line text-[1.35rem] leading-snug">{personalize(welcome, personalization)}</p>
+        </section>
+      )}
+
+      {today.map((d) => (
+        <section key={d.label + d.date} className="surface tint-dusk p-5 sm:p-6" aria-label={d.label}>
+          <p className="chip mb-2">
+            <Gift size={14} aria-hidden="true" /> {d.label}
+          </p>
+          <p className="heading text-[1.4rem] leading-snug">{personalize(d.message, personalization)}</p>
+        </section>
+      ))}
+
+      <button
+        type="button"
+        onClick={() => onNavigate("story")}
+        className="surface tint-dusk relative block w-full overflow-hidden p-6 text-left transition-transform hover:-translate-y-0.5"
+      >
+        <span className="chip mb-2">
+          <Star size={13} aria-hidden="true" /> Made for you
+        </span>
+        <span className="heading block text-[1.7rem] leading-tight">Our story, told by the stars</span>
+        <span className="mt-1 block text-sm text-muted">A short walk through something I wanted you to feel. Takes about three minutes.</span>
+        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+          Begin <ArrowRight size={15} aria-hidden="true" />
+        </span>
+      </button>
+
+      <ExperienceCard experience={exp.experience} shownAt={exp.state.shownAt} isNew={exp.isNew} onNavigate={onNavigate} />
+
+      <CooldownIndicator now={exp.now} shownAt={exp.state.shownAt} nextAt={exp.nextAt} ready={exp.ready} onReveal={exp.reveal} />
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <button type="button" className="btn" onClick={giveReminder}>
+          <HeartHandshake size={18} aria-hidden="true" /> I need a little reminder.
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={giveSurprise}>
+          <Sparkles size={18} aria-hidden="true" /> Surprise me.
+        </button>
+      </div>
+
+      <div aria-live="polite" className="space-y-3">
+        <AnimatePresence mode="wait">
+          {reminder && (
+            <motion.div key={reminder} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="surface p-5 text-center">
+              <p className="chip mb-2">A little reminder</p>
+              <p className="heading text-[1.5rem] leading-snug">{reminder}</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
+        <AnimatePresence mode="wait">
+          {surprise && (
+            <motion.div key={surprise.text} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="surface tint-blush p-5 text-center">
+              <p className="chip mb-2">{surprise.label}</p>
+              <p className="heading text-[1.5rem] leading-snug">{surprise.text}</p>
+              <button type="button" className="btn btn-ghost mt-4 !min-h-[40px] !text-sm" onClick={() => onNavigate("surprises")}>
+                More surprises
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      <MidnightMode phase={phase} onNavigate={onNavigate} />
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <button type="button" className="surface p-4 text-left" onClick={() => onNavigate("slow")}>
+          <span className="heading block text-[1.2rem]">Let’s slow those thoughts down</span>
+          <span className="text-xs text-muted">Breathing, grounding, a worry sorter.</span>
+        </button>
+        <button type="button" className="surface p-4 text-left" onClick={() => onNavigate("letters")}>
+          <span className="heading block text-[1.2rem]">Open when…</span>
+          <span className="text-xs text-muted">Letters for different moments.</span>
+        </button>
+        <button type="button" className="surface p-4 text-left" onClick={() => onNavigate("surprises")}>
+          <span className="heading block text-[1.2rem]">Little surprises</span>
+          <span className="text-xs text-muted">Compliments, hugs, flowers, a jar of reminders.</span>
+        </button>
+        <button type="button" className="surface p-4 text-left" onClick={() => onNavigate("keepsakes")}>
+          <span className="heading block text-[1.2rem]">Keepsakes</span>
+          <span className="text-xs text-muted">Your notes, wishes and privacy.</span>
+        </button>
+      </div>
+    </div>
+  );
+}
