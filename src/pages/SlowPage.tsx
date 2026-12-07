@@ -4,6 +4,7 @@ import { BreathingExercise } from "../components/BreathingExercise";
 import { GroundingExercise } from "../components/GroundingExercise";
 import { JournalPad } from "../components/JournalPad";
 import { WorrySorter } from "../components/WorrySorter";
+import { composeSectionComfortNote } from "../data/loveEngine";
 import type { Phase } from "../logic/time";
 import type { Route } from "../types";
 
@@ -48,7 +49,7 @@ export function SlowPage({ section, cycle = 0, phase = "day", onNavigate }: Prop
 
   const isMidnight = phase === "midnight";
   const pool = isMidnight ? SLOW_MIDNIGHT_NOTES : SLOW_LOVE_NOTES;
-  const note = pool[((cycle % pool.length) + pool.length) % pool.length];
+  const note = cycle >= 0 && cycle < pool.length ? pool[cycle] : composeSectionComfortNote("slow", cycle, phase);
 
   return (
     <div className="space-y-10">

@@ -1,4 +1,5 @@
 import type { Phase } from "../logic/time";
+import { composePocketReminders } from "./loveEngine";
 
 /**
  * Short, pocket-sized reminders in a warm, loving voice.
@@ -102,6 +103,8 @@ const BATCH_SIZE = 6;
 export function getPocketRemindersForCycle(cycle: number, phase: Phase = "day"): string[] {
   const source = phase === "midnight" ? midnightPocketReminders : pocketReminders;
   const batches = Math.max(1, Math.floor(source.length / BATCH_SIZE));
-  const idx = ((cycle % batches) + batches) % batches;
-  return source.slice(idx * BATCH_SIZE, (idx + 1) * BATCH_SIZE);
+  if (cycle >= 0 && cycle < batches) {
+    return source.slice(cycle * BATCH_SIZE, (cycle + 1) * BATCH_SIZE);
+  }
+  return composePocketReminders(cycle, phase);
 }

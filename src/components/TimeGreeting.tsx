@@ -1,4 +1,5 @@
 import { personalization } from "../config/personalization";
+import { composeGreeting } from "../data/loveEngine";
 import { personalize } from "../logic/personalize";
 import { timeSlot } from "../logic/time";
 import type { TimeTag } from "../types";
@@ -81,7 +82,7 @@ export function TimeGreeting({ now, variant, cycle = 0 }: Props) {
   }
 
   const lines = HERO_LINES[slot];
-  const idx = ((cycle % lines.length) + lines.length) % lines.length;
-  const line = personalize(lines[idx], personalization);
+  const raw = cycle >= 0 && cycle < lines.length ? lines[cycle] : composeGreeting(slot, cycle);
+  const line = personalize(raw, personalization);
   return <p className="heading text-[1.75rem] sm:text-4xl">{line}</p>;
 }

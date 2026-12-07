@@ -5,6 +5,7 @@ import { getPocketRemindersForCycle } from "./pocketReminders";
 import { getSurprisesForCycle } from "./surprises";
 import { getStoryForMoment, midnightStoryEditions, storyEditions } from "../config/story";
 import { feelingUniverses, getHeartUniverseForMoment } from "./heartUniverse";
+import { composeGreeting, composeHomeTagline, composeOverflowMarriageLetter } from "./loveEngine";
 import { daySiteThemes, getSiteTheme, heartUniverseDayTheme, heartUniverseMidnightTheme, midnightSiteThemes } from "../logic/bgThemes";
 import type { CategoryId } from "../types";
 
@@ -182,5 +183,51 @@ describe("content library", () => {
         expect(`${e.title} ${e.message} ${e.affirmation}`).not.toMatch(/anniversary/i);
       }
     }
+  });
+
+  it("provides 500+ non-repeating love possibilities across every section without anniversary text", () => {
+    const N = 550;
+    const lettersSeen = new Set<string>();
+    const surprisesSeen = new Set<string>();
+    const remindersSeen = new Set<string>();
+    const heartSeen = new Set<string>();
+    const storiesSeen = new Set<string>();
+    const greetingsSeen = new Set<string>();
+    const taglinesSeen = new Set<string>();
+    const marriageSeen = new Set<string>();
+
+    for (let c = 0; c < N; c++) {
+      const letter = getLettersForCycle(c, "day")[0].body;
+      expect(letter).not.toMatch(/anniversary/i);
+      lettersSeen.add(letter);
+
+      const surp = getSurprisesForCycle(c, "day");
+      surprisesSeen.add(surp.compliments.join("|"));
+
+      const rem = getPocketRemindersForCycle(c, "day");
+      remindersSeen.add(rem.join("|"));
+
+      const hu = getHeartUniverseForMoment(c, "day");
+      heartSeen.add(hu.universes[0].entry.message);
+
+      const st = getStoryForMoment({ cycle: c, phase: "day" });
+      storiesSeen.add(st.story.chapters.map((ch) => ch.lines.join(" ")).join("|"));
+
+      greetingsSeen.add(composeGreeting("afternoon", c));
+      taglinesSeen.add(composeHomeTagline(c, "day"));
+
+      const m = composeOverflowMarriageLetter(c, "day");
+      expect(m.body).not.toMatch(/anniversary/i);
+      marriageSeen.add(m.body);
+    }
+
+    expect(lettersSeen.size).toBeGreaterThanOrEqual(500);
+    expect(surprisesSeen.size).toBeGreaterThanOrEqual(500);
+    expect(remindersSeen.size).toBeGreaterThanOrEqual(500);
+    expect(heartSeen.size).toBeGreaterThanOrEqual(500);
+    expect(storiesSeen.size).toBeGreaterThanOrEqual(500);
+    expect(greetingsSeen.size).toBeGreaterThanOrEqual(500);
+    expect(taglinesSeen.size).toBeGreaterThanOrEqual(500);
+    expect(marriageSeen.size).toBeGreaterThanOrEqual(500);
   });
 });

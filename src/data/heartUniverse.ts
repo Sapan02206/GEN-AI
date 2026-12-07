@@ -1,4 +1,5 @@
 import type { Phase } from "../logic/time";
+import { composeHeartUniverseEntry } from "./loveEngine";
 
 export type FeelingUniverseId =
   | "courage"
@@ -648,7 +649,7 @@ export function getHeartUniverseForMoment(cycle: number, phase: Phase) {
 
   const universes = feelingUniverses.map((u) => {
     const pool = isMidnight ? u.midnightEntries : u.entries;
-    const entry = pool[((cycle % pool.length) + pool.length) % pool.length];
+    const entry = cycle >= 0 && cycle < pool.length ? pool[cycle] : composeHeartUniverseEntry(u.id, cycle, phase);
     return {
       id: u.id,
       name: u.name,

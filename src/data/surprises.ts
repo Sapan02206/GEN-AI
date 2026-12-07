@@ -1,4 +1,5 @@
 import type { Phase } from "../logic/time";
+import { composeCompliments, composeCuteQuestions, composeFunnyMessages, composeSmileReasons } from "./loveEngine";
 
 export const compliments: string[] = [
   // Cycle 0
@@ -399,15 +400,16 @@ function cycleSlice<T>(items: T[], cycle: number, size: number): T[] {
 
 export function getSurprisesForCycle(cycle: number, phase: Phase = "day") {
   if (phase === "midnight") {
+    const useHandcrafted = cycle >= 0 && cycle < 2;
     return {
-      compliments: cycleSlice(midnightCompliments, cycle, 4),
-      cuteQuestions: midnightCuteQuestions,
+      compliments: useHandcrafted ? cycleSlice(midnightCompliments, cycle, 4) : composeCompliments(cycle, phase),
+      cuteQuestions: cycle === 0 ? midnightCuteQuestions : composeCuteQuestions(cycle, phase),
       challenges: midnightChallenges,
-      funnyMessages: midnightFunnyMessages,
+      funnyMessages: cycle === 0 ? midnightFunnyMessages : composeFunnyMessages(cycle, phase),
       flowers: cycleSlice(flowers, cycle, 4),
       allFlowers: flowers,
       hugMessages: midnightHugMessageSet,
-      smileReasons: midnightSmileReasons,
+      smileReasons: cycle === 0 ? midnightSmileReasons : composeSmileReasons(cycle, phase),
       wishReplies: [
         "🌙 12:00 Night · Wish tucked safely under the midnight stars for My lovely Honeyy ❤️🥹. Sweetest dreams 💗.",
         ...wishReplies,
@@ -418,14 +420,14 @@ export function getSurprisesForCycle(cycle: number, phase: Phase = "day") {
   const hugSet = hugMessageSets[((cycle % hugMessageSets.length) + hugMessageSets.length) % hugMessageSets.length];
   const wishReply = wishReplies[((cycle % wishReplies.length) + wishReplies.length) % wishReplies.length];
   return {
-    compliments: cycleSlice(compliments, cycle, 4),
-    cuteQuestions: cycleSlice(cuteQuestions, cycle, 3),
+    compliments: cycle >= 0 && cycle < 8 ? cycleSlice(compliments, cycle, 4) : composeCompliments(cycle, phase),
+    cuteQuestions: cycle >= 0 && cycle < 8 ? cycleSlice(cuteQuestions, cycle, 3) : composeCuteQuestions(cycle, phase),
     challenges: cycleSlice(challenges, cycle, 3),
-    funnyMessages: cycleSlice(funnyMessages, cycle, 3),
+    funnyMessages: cycle >= 0 && cycle < 8 ? cycleSlice(funnyMessages, cycle, 3) : composeFunnyMessages(cycle, phase),
     flowers: flowerBatch,
     allFlowers: flowers,
     hugMessages: hugSet,
-    smileReasons: cycleSlice(smileReasons, cycle, 3),
+    smileReasons: cycle >= 0 && cycle < 8 ? cycleSlice(smileReasons, cycle, 3) : composeSmileReasons(cycle, phase),
     wishReplies: [wishReply, ...wishReplies.filter((r) => r !== wishReply)],
   };
 }

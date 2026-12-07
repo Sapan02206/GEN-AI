@@ -3,6 +3,7 @@ import { useState } from "react";
 import { formatWhen, KIND_LABEL } from "../components/JournalPad";
 import { Modal } from "../components/Modal";
 import { personalization } from "../config/personalization";
+import { composeSectionComfortNote } from "../data/loveEngine";
 import type { Phase } from "../logic/time";
 import { eraseAll, gardenStore, journalStore, usePersistent, wishStore } from "../state";
 
@@ -33,7 +34,7 @@ export function KeepsakesPage({ cycle = 0, phase = "day" }: Props) {
 
   const isMidnight = phase === "midnight";
   const pool = isMidnight ? KEEPSAKE_MIDNIGHT_NOTES : KEEPSAKE_LOVE_NOTES;
-  const loveNote = pool[((cycle % pool.length) + pool.length) % pool.length];
+  const loveNote = cycle >= 0 && cycle < pool.length ? pool[cycle] : composeSectionComfortNote("keepsakes", cycle, phase);
 
   const download = () => {
     const text = entries

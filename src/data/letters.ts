@@ -1,5 +1,6 @@
 import type { Phase } from "../logic/time";
 import type { Letter, VisualStyle } from "../types";
+import { composeLetter } from "./loveEngine";
 
 export interface LetterVariant {
   title: string;
@@ -1353,7 +1354,7 @@ Thank you for your sweet heart, your patience, and your real love ❤️. Goodni
 export function getLettersForCycle(cycle: number, phase: Phase = "day"): Letter[] {
   return rotatingLetters.map((item) => {
     const pool = phase === "midnight" ? item.midnightVariants : item.variants;
-    const v = pool[((cycle % pool.length) + pool.length) % pool.length];
+    const v = cycle >= 0 && cycle < pool.length ? pool[cycle] : composeLetter(item.id, cycle, phase);
     return {
       id: item.id,
       occasion: item.occasion,

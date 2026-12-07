@@ -8,6 +8,7 @@ import { TimeGreeting } from "../components/TimeGreeting";
 import { personalization } from "../config/personalization";
 import { getStoryForMoment } from "../config/story";
 import { getHeartUniverseForMoment } from "../data/heartUniverse";
+import { composeHomeTagline } from "../data/loveEngine";
 import { getPocketRemindersForCycle } from "../data/pocketReminders";
 import { getSurprisesForCycle } from "../data/surprises";
 import type { useExperience } from "../hooks";
@@ -64,7 +65,10 @@ export function HomePage({ exp, phase, onNavigate }: Props) {
 
   const isMidnight = phase === "midnight";
   const taglinePool = isMidnight ? MIDNIGHT_HOME_TAGLINES : HOME_TAGLINES;
-  const activeTagline = taglinePool[((exp.cycle % taglinePool.length) + taglinePool.length) % taglinePool.length];
+  const activeTagline =
+    exp.cycle >= 0 && exp.cycle < taglinePool.length
+      ? taglinePool[exp.cycle]
+      : composeHomeTagline(exp.cycle, phase);
 
   const giveReminder = () => {
     setReminder((r) => pickRandom(cycleReminders, r ?? undefined));

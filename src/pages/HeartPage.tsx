@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Heart, Moon, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { HeartbeatHold } from "../components/HeartbeatHold";
+import { HeartFillLetter } from "../components/HeartFillLetter";
 import { HeartOrbit } from "../components/HeartOrbit";
 import { getHeartUniverseForMoment, type FeelingUniverseId } from "../data/heartUniverse";
 import type { Phase } from "../logic/time";
@@ -161,6 +162,9 @@ export function HeartPage({ cycle = 0, phase = "day", ready = false, onRefresh, 
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Big Step-by-Step Filling Heart + Overflow Marriage Love Letter */}
+      <HeartFillLetter cycle={cycle} phase={phase} />
 
       {/* Interactive heartbeat inside his heart universe */}
       <section
