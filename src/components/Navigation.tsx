@@ -1,4 +1,4 @@
-import { Home, Mail, Sparkles, Star, Wind, type LucideIcon } from "lucide-react";
+import { Heart, Home, Mail, Sparkles, Star, Wind, type LucideIcon } from "lucide-react";
 import type { Route } from "../types";
 
 interface Item {
@@ -9,6 +9,7 @@ interface Item {
 
 const ITEMS: Item[] = [
   { route: "home", label: "Home", Icon: Home },
+  { route: "heart", label: "My Heart", Icon: Heart },
   { route: "story", label: "Our story", Icon: Star },
   { route: "slow", label: "Slow down", Icon: Wind },
   { route: "letters", label: "Letters", Icon: Mail },
@@ -25,7 +26,7 @@ export function Navigation({ route, onNavigate }: Props) {
   return (
     <nav
       aria-label="Main"
-      className="surface fixed inset-x-3 z-40 mx-auto max-w-md rounded-full p-1.5 md:static md:mt-3 md:max-w-xl"
+      className="surface fixed inset-x-3 z-40 mx-auto max-w-md rounded-full p-1.5 md:static md:mt-3 md:max-w-2xl"
       style={{ bottom: "max(0.75rem, env(safe-area-inset-bottom))" }}
     >
       <ul className="flex items-stretch justify-between gap-1">

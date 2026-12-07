@@ -4,6 +4,8 @@ import { getLettersForCycle, rotatingLetters } from "./letters";
 import { getPocketRemindersForCycle } from "./pocketReminders";
 import { getSurprisesForCycle } from "./surprises";
 import { getStoryForMoment, midnightStoryEditions, storyEditions } from "../config/story";
+import { feelingUniverses, getHeartUniverseForMoment } from "./heartUniverse";
+import { daySiteThemes, getSiteTheme, heartUniverseDayTheme, heartUniverseMidnightTheme, midnightSiteThemes } from "../logic/bgThemes";
 import type { CategoryId } from "../types";
 
 const words = (s: string) => new Set(s.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter((w) => w.length > 3));
@@ -148,6 +150,36 @@ describe("content library", () => {
     for (const ed of [...storyEditions, ...midnightStoryEditions]) {
       const text = [ed.intro.kicker, ed.intro.title, ...ed.chapters.flatMap((c) => [c.title, ...c.lines]), ...ed.finale.lines].join(" ");
       expect(text).not.toMatch(/anniversary/i);
+    }
+  });
+
+  it("rotates site background themes every cycle while keeping Heart Universe fixed until 12:00 midnight", () => {
+    const dayIds = new Set(Array.from({ length: daySiteThemes.length }, (_, c) => getSiteTheme({ cycle: c, phase: "day", route: "home" }).id));
+    expect(dayIds.size).toBe(daySiteThemes.length);
+    expect(daySiteThemes.length).toBeGreaterThanOrEqual(8);
+
+    const midIds = new Set(
+      Array.from({ length: midnightSiteThemes.length }, (_, c) => getSiteTheme({ cycle: c, phase: "midnight", route: "home" }).id),
+    );
+    expect(midIds.size).toBe(midnightSiteThemes.length);
+
+    expect(getSiteTheme({ cycle: 0, phase: "day", route: "heart" }).id).toBe(heartUniverseDayTheme.id);
+    expect(getSiteTheme({ cycle: 3, phase: "day", route: "heart" }).id).toBe(heartUniverseDayTheme.id);
+    expect(getSiteTheme({ cycle: 0, phase: "midnight", route: "heart" }).id).toBe(heartUniverseMidnightTheme.id);
+
+    const h0 = getHeartUniverseForMoment(0, "day");
+    const h1 = getHeartUniverseForMoment(1, "day");
+    const hMid = getHeartUniverseForMoment(0, "midnight");
+    expect(h0.universes).toHaveLength(feelingUniverses.length);
+    expect(hMid.isMidnight).toBe(true);
+    for (let i = 0; i < feelingUniverses.length; i++) {
+      expect(h0.universes[i].entry.message).not.toBe(h1.universes[i].entry.message);
+      expect(hMid.universes[i].entry.message).not.toBe(h0.universes[i].entry.message);
+    }
+    for (const u of feelingUniverses) {
+      for (const e of [...u.entries, ...u.midnightEntries]) {
+        expect(`${e.title} ${e.message} ${e.affirmation}`).not.toMatch(/anniversary/i);
+      }
     }
   });
 });

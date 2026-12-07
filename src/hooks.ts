@@ -101,7 +101,7 @@ export interface HashRoute {
   param?: string;
 }
 
-const ROUTES: Route[] = ["home", "story", "slow", "letters", "surprises", "keepsakes"];
+const ROUTES: Route[] = ["home", "story", "slow", "letters", "surprises", "heart", "keepsakes"];
 
 function parseHash(): HashRoute {
   const parts = window.location.hash.replace(/^#\/?/, "").split("/");

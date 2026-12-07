@@ -6,6 +6,7 @@ import { Navigation } from "./components/Navigation";
 import { useExperience, useHashRoute, useTheme } from "./hooks";
 import { isPreview } from "./logic/clock";
 import { HomePage } from "./pages/HomePage";
+import { HeartPage } from "./pages/HeartPage";
 import { KeepsakesPage } from "./pages/KeepsakesPage";
 import { LettersPage } from "./pages/LettersPage";
 import { SlowPage } from "./pages/SlowPage";
@@ -24,14 +25,14 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if ((route === "letters" || route === "surprises" || route === "story") && exp.ready) {
+    if ((route === "letters" || route === "surprises" || route === "story" || route === "heart") && exp.ready) {
       exp.reveal();
     }
   }, [route, exp.ready, exp.reveal]);
 
   return (
     <>
-      <Ambient midnight={phase === "midnight"} />
+      <Ambient midnight={phase === "midnight"} cycle={exp.cycle} phase={phase} route={route} />
       <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-4 pb-32 pt-4 md:pb-12">
         <Header now={exp.now} />
         <Navigation route={route} onNavigate={(r) => go(r)} />
@@ -49,6 +50,7 @@ export default function App() {
             <AnimatePresence mode="wait">
               <motion.div key={route} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
                 {route === "home" && <HomePage exp={exp} phase={phase} onNavigate={go} />}
+                {route === "heart" && <HeartPage cycle={exp.cycle} phase={phase} ready={exp.ready} onRefresh={exp.reveal} onNavigate={go} />}
                 {route === "slow" && <SlowPage section={param} cycle={exp.cycle} phase={phase} onNavigate={go} />}
                 {route === "letters" && <LettersPage openId={param} cycle={exp.cycle} phase={phase} ready={exp.ready} onRefresh={exp.reveal} />}
                 {route === "surprises" && <SurprisesPage onNavigate={go} cycle={exp.cycle} phase={phase} ready={exp.ready} onRefresh={exp.reveal} />}

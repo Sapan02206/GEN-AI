@@ -1,8 +1,14 @@
 import { useMemo } from "react";
+import { getSiteTheme } from "../logic/bgThemes";
+import type { Phase } from "../logic/time";
+import type { Route } from "../types";
 
 interface Props {
   /** True from 00:00 to 06:00: bigger moon, slower, more intimate. */
   midnight: boolean;
+  cycle?: number;
+  phase?: Phase;
+  route?: Route;
 }
 
 function mulberry32(seed: number) {
@@ -21,7 +27,9 @@ function mulberry32(seed: number) {
  * with --night, twinkling stars, a few tiny rising hearts, soft glowing orbs,
  * and (at night) a moon. Everything is decorative and aria-hidden.
  */
-export function Ambient({ midnight }: Props) {
+export function Ambient({ midnight, cycle = 0, phase = "day", route = "home" }: Props) {
+  const siteTheme = useMemo(() => getSiteTheme({ cycle, phase, route }), [cycle, phase, route]);
+  const isHeartRoute = route === "heart";
   const { stars, hearts, orbs } = useMemo(() => {
     const r = mulberry32(2026);
     return {
@@ -32,8 +40,8 @@ export function Ambient({ midnight }: Props) {
         delay: r() * 6,
         dur: 3 + r() * 4,
       })),
-      hearts: Array.from({ length: 8 }, (_, i) => ({
-        x: 6 + (i * 12 + r() * 8),
+      hearts: Array.from({ length: 10 }, (_, i) => ({
+        x: 5 + (i * 10 + r() * 6),
         size: 10 + r() * 10,
         delay: r() * 22,
         dur: 20 + r() * 14,
@@ -51,8 +59,11 @@ export function Ambient({ midnight }: Props) {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div className="absolute inset-0 bg-day" />
-      <div className="absolute inset-0 bg-night" style={{ opacity: "var(--night)" }} />
+      <div className="absolute inset-0 bg-day" style={{ background: siteTheme.dayBg, transition: "background 1.4s ease" }} />
+      <div
+        className="absolute inset-0 bg-night"
+        style={{ opacity: "var(--night)", background: siteTheme.nightBg, transition: "background 1.4s ease" }}
+      />
 
       {/* Soft glowing orbs */}
       {orbs.map((o, i) => (
@@ -64,8 +75,7 @@ export function Ambient({ midnight }: Props) {
             top: `${o.y}%`,
             width: o.size,
             height: o.size,
-            background:
-              "radial-gradient(circle, rgba(192,166,230,0.35) 0%, rgba(245,174,190,0.18) 45%, transparent 70%)",
+            background: `radial-gradient(circle, ${siteTheme.orbColor} 0%, transparent 70%)`,
             filter: "blur(18px)",
             opacity: "calc(0.85 - var(--night) * 0.4)",
             animationName: "drift",
@@ -107,8 +117,10 @@ export function Ambient({ midnight }: Props) {
           style={{
             left: `${h.x}%`,
             bottom: -30,
-            fill: "none",
-            stroke: "rgba(233,138,163,0.75)",
+            fill: isHeartRoute ? siteTheme.heartColor : "none",
+            fillOpacity: isHeartRoute ? 0.25 : 0,
+            stroke: siteTheme.heartColor,
+            strokeOpacity: isHeartRoute ? 0.85 : 0.75,
             strokeWidth: 1.8,
             animationName: "rise",
             animationTimingFunction: "linear",

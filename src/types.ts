@@ -1,4 +1,4 @@
-export type Route = "home" | "story" | "slow" | "letters" | "surprises" | "keepsakes";
+export type Route = "home" | "story" | "slow" | "letters" | "surprises" | "heart" | "keepsakes";
 
 export type CategoryId =
   | "little-reminders"

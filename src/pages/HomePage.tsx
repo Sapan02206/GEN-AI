@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Gift, HeartHandshake, Moon, Sparkles, Star } from "lucide-react";
+import { ArrowRight, Gift, Heart, HeartHandshake, Moon, Sparkles, Star } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { CooldownIndicator } from "../components/CooldownIndicator";
 import { ExperienceCard } from "../components/ExperienceCard";
@@ -7,6 +7,7 @@ import { MidnightMode } from "../components/MidnightMode";
 import { TimeGreeting } from "../components/TimeGreeting";
 import { personalization } from "../config/personalization";
 import { getStoryForMoment } from "../config/story";
+import { getHeartUniverseForMoment } from "../data/heartUniverse";
 import { getPocketRemindersForCycle } from "../data/pocketReminders";
 import { getSurprisesForCycle } from "../data/surprises";
 import type { useExperience } from "../hooks";
@@ -50,6 +51,7 @@ export function HomePage({ exp, phase, onNavigate }: Props) {
   const cycleReminders = useMemo(() => getPocketRemindersForCycle(exp.cycle, phase), [exp.cycle, phase]);
   const cycleSurprises = useMemo(() => getSurprisesForCycle(exp.cycle, phase), [exp.cycle, phase]);
   const currentStory = useMemo(() => getStoryForMoment({ cycle: exp.cycle, phase }), [exp.cycle, phase]);
+  const heartUniverse = useMemo(() => getHeartUniverseForMoment(exp.cycle, phase), [exp.cycle, phase]);
 
   useEffect(() => {
     setReminder(null);
@@ -148,6 +150,34 @@ export function HomePage({ exp, phase, onNavigate }: Props) {
         </span>
         <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
           {currentStory.story.intro.button} <ArrowRight size={15} aria-hidden="true" />
+        </span>
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onNavigate("heart")}
+        className="surface relative block w-full overflow-hidden p-6 text-left transition-transform hover:-translate-y-0.5"
+        style={{
+          background: isMidnight
+            ? "radial-gradient(120% 90% at 100% 0%, rgba(255, 100, 155, 0.28), transparent 65%), rgba(42, 11, 36, 0.88)"
+            : "radial-gradient(120% 90% at 100% 0%, rgba(255, 165, 195, 0.42), transparent 65%), rgba(255, 242, 246, 0.94)",
+          borderColor: isMidnight ? "rgba(255, 130, 175, 0.4)" : "rgba(230, 92, 135, 0.3)",
+          color: isMidnight ? "#fff2f6" : "#42162d",
+        }}
+      >
+        <span className="chip mb-2" style={{ color: isMidnight ? "#ff9ec0" : "#b83260", background: isMidnight ? "rgba(255,107,152,0.18)" : "rgba(230,92,135,0.12)" }}>
+          <Heart size={13} fill="currentColor" aria-hidden="true" /> {heartUniverse.intro.badge}
+        </span>
+        <span className="heading block text-[1.7rem] leading-tight">
+          {heartUniverse.intro.title}
+        </span>
+        <span className="mt-1 block text-sm opacity-80">
+          {isMidnight
+            ? "Special 12:00 night heart theme & 5 midnight universes of courage, devotion, and closeness."
+            : "Step inside my heart — 5 universes to make you feel braver, stronger, and deeply loved every 45 minutes."}
+        </span>
+        <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: isMidnight ? "#ff9ec0" : "#b83260" }}>
+          Enter My Heart <ArrowRight size={15} aria-hidden="true" />
         </span>
       </button>
 
