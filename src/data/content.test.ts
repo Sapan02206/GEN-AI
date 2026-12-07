@@ -140,6 +140,8 @@ describe("content library", () => {
     const stMid = getStoryForMoment({ cycle: 0, phase: "midnight" });
     expect(storyEditions.length).toBeGreaterThanOrEqual(6);
     expect(midnightStoryEditions.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(storyEditions.map((e) => e.theme)).size).toBe(storyEditions.length);
+    expect(new Set(midnightStoryEditions.map((e) => e.theme)).size).toBe(midnightStoryEditions.length);
     expect(st0.story.intro.title).not.toBe(st1.story.intro.title);
     expect(stMid.isMidnightSpecial).toBe(true);
     expect(stMid.story.intro.title).not.toBe(st0.story.intro.title);

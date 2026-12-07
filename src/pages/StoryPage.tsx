@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Mail, RotateCcw, Sparkles, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { ConstellationHeart } from "../components/ConstellationHeart";
+import { StoryMotif } from "../components/StoryMotif";
 import { HeartbeatHold } from "../components/HeartbeatHold";
 import { personalization } from "../config/personalization";
 import { getStoryForMoment } from "../config/story";
@@ -142,25 +142,32 @@ export function StoryPage({ onNavigate, cycle = 0, phase = "day", ready = false,
       role="main"
       aria-label="Our story"
     >
-      {/* twinkling stars */}
+      {/* themed ambient backdrop */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0">
-        {STARS.map((s, i) => (
-          <span
-            key={i}
-            className="anim absolute rounded-full"
-            style={{
-              left: `${s.x}%`,
-              top: `${s.y}%`,
-              width: s.s,
-              height: s.s,
-              background: "#fff6e0",
-              boxShadow: "0 0 6px 1px rgba(255,244,214,.7)",
-              animationName: "twinkle",
-              animationDelay: `${s.delay}s`,
-              ["--d" as string]: `${s.d}s`,
-            }}
-          />
-        ))}
+        {STARS.map((s, i) => {
+          const warm = story.theme === "sunset" || story.theme === "lanterns" || story.theme === "petals" || story.theme === "midnight-rose";
+          const cool = story.theme === "raindrops" || story.theme === "aurora";
+          const bg = warm ? "#ffd8e4" : cool ? "#cbe8ff" : "#fff6e0";
+          const size = warm ? s.s * 1.4 : s.s;
+          return (
+            <span
+              key={i}
+              className="anim absolute rounded-full"
+              style={{
+                left: `${s.x}%`,
+                top: `${s.y}%`,
+                width: size,
+                height: size,
+                background: bg,
+                opacity: warm ? 0.55 : 0.9,
+                boxShadow: `0 0 6px 1px ${bg}`,
+                animationName: "twinkle",
+                animationDelay: `${s.delay}s`,
+                ["--d" as string]: `${s.d}s`,
+              }}
+            />
+          );
+        })}
       </div>
 
       <button
@@ -180,7 +187,7 @@ export function StoryPage({ onNavigate, cycle = 0, phase = "day", ready = false,
               <p className="mb-3 text-sm tracking-wide text-white/75">{P(story.intro.kicker)}</p>
               <h1 className="heading mb-10 text-[2.4rem] leading-tight sm:text-5xl">{P(story.intro.title)}</h1>
               <div className="mb-10 flex justify-center">
-                <ConstellationHeart total={n + 1} lit={sameEdition && progress.finished ? n + 1 : Math.max(0, resumeAt)} size={190} />
+                <StoryMotif theme={story.theme} total={n + 1} lit={sameEdition && progress.finished ? n + 1 : Math.max(0, resumeAt)} size={190} />
               </div>
               <div className="flex flex-col items-center gap-3">
                 {ready && onRefresh && (
@@ -204,7 +211,7 @@ export function StoryPage({ onNavigate, cycle = 0, phase = "day", ready = false,
                 )}
                 {sameEdition && progress.finished && (
                   <button type="button" className="btn btn-ghost !text-white" onClick={() => go(n)}>
-                    Go to the last star
+                    {story.lastActionLabel}
                   </button>
                 )}
               </div>
@@ -223,7 +230,7 @@ export function StoryPage({ onNavigate, cycle = 0, phase = "day", ready = false,
               className="w-full"
             >
               <div className="mb-8 flex justify-center">
-                <ConstellationHeart total={n + 1} lit={step + 1} size={130} />
+                <StoryMotif theme={story.theme} total={n + 1} lit={step + 1} size={130} />
               </div>
               <p className="mb-2 text-center text-xs uppercase tracking-[0.2em] text-white/70">
                 Chapter {step + 1} of {n}
@@ -245,7 +252,7 @@ export function StoryPage({ onNavigate, cycle = 0, phase = "day", ready = false,
               <div className="mt-8 flex justify-center" aria-live="polite">
                 {lastLine ? (
                   <button type="button" className="btn !bg-white !text-[#2a1d52]" onClick={() => go(step + 1)}>
-                    {step === n - 1 ? "Light the last star" : "Next chapter"} <ArrowRight size={18} aria-hidden="true" />
+                    {step === n - 1 ? story.finishLabel : "Next chapter"} <ArrowRight size={18} aria-hidden="true" />
                   </button>
                 ) : (
                   <button type="button" className="btn btn-ghost !text-white" onClick={advance}>
@@ -267,7 +274,7 @@ export function StoryPage({ onNavigate, cycle = 0, phase = "day", ready = false,
           {step === n && (
             <motion.div key="finale" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 1 }} className="w-full text-center">
               <div className="mb-6 flex justify-center">
-                <ConstellationHeart total={n + 1} lit={n + 1} size={210} />
+                <StoryMotif theme={story.theme} total={n + 1} lit={n + 1} size={210} />
               </div>
               <h2 className="heading mb-6 text-[2.2rem] sm:text-5xl">{P(story.finale.title)}</h2>
               <div className="mb-8 space-y-4">

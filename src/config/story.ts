@@ -1,8 +1,9 @@
+import type { StoryTheme } from "../components/StoryMotif";
 import type { Phase } from "../logic/time";
 
 /**
  * ─────────────────────────────────────────────────────────────
- *  OUR STORY — rotating star-story editions + 12:00 midnight specials.
+ *  OUR STORY — rotating story editions + 12:00 midnight specials.
  * ─────────────────────────────────────────────────────────────
  */
 
@@ -17,6 +18,9 @@ export interface Chapter {
 }
 
 export interface StoryConfig {
+  theme: StoryTheme;
+  finishLabel: string;
+  lastActionLabel: string;
   intro: { kicker: string; title: string; button: string };
   chapters: Chapter[];
   finale: { title: string; lines: string[] };
@@ -33,6 +37,9 @@ export interface StoryConfig {
 export const storyEditions: StoryConfig[] = [
   // Edition 0
   {
+    theme: "stars",
+    finishLabel: "Light the last star",
+    lastActionLabel: "Go to the last star",
     intro: {
       kicker: "For My lovely Honeyy ❤️❤️",
       title: "How you became my favourite feeling",
@@ -110,6 +117,9 @@ export const storyEditions: StoryConfig[] = [
 
   // Edition 1
   {
+    theme: "petals",
+    finishLabel: "Bloom the final petal",
+    lastActionLabel: "Go to the bloom",
     intro: {
       kicker: "Written for My Queen 👸💗",
       title: "Why my heart chose only you",
@@ -176,6 +186,9 @@ export const storyEditions: StoryConfig[] = [
 
   // Edition 2
   {
+    theme: "sunset",
+    finishLabel: "Reach the golden glow",
+    lastActionLabel: "Go to the sunset",
     intro: {
       kicker: "For My Sweetudi 🥰❤️❤️",
       title: "Little truths I never say enough",
@@ -242,6 +255,9 @@ export const storyEditions: StoryConfig[] = [
 
   // Edition 3
   {
+    theme: "lanterns",
+    finishLabel: "Release the last lantern",
+    lastActionLabel: "Go to the final lantern",
     intro: {
       kicker: "For My Sweet Heart 💗💋",
       title: "Every reason I adore you",
@@ -308,6 +324,9 @@ export const storyEditions: StoryConfig[] = [
 
   // Edition 4
   {
+    theme: "heartbeat",
+    finishLabel: "Feel the last beat",
+    lastActionLabel: "Go to the final heart",
     intro: {
       kicker: "For My Beautiful 😍❤️",
       title: "What you proved to my heart",
@@ -374,6 +393,9 @@ export const storyEditions: StoryConfig[] = [
 
   // Edition 5
   {
+    theme: "raindrops",
+    finishLabel: "See the clear sky",
+    lastActionLabel: "Go to the clear sky",
     intro: {
       kicker: "For My sweet sweet Honey 🥰❤️",
       title: "A pocket of me, waiting for you",
@@ -445,6 +467,9 @@ export const storyEditions: StoryConfig[] = [
 export const midnightStoryEditions: StoryConfig[] = [
   // Midnight Special 0
   {
+    theme: "moonlight",
+    finishLabel: "Hold the midnight moon",
+    lastActionLabel: "Go to the midnight moon",
     intro: {
       kicker: "🌙 12:00 Night Special · For My lovely Honeyy ❤️❤️",
       title: "Our 12:00 Midnight Secret Under the Stars",
@@ -511,6 +536,9 @@ export const midnightStoryEditions: StoryConfig[] = [
 
   // Midnight Special 1
   {
+    theme: "aurora",
+    finishLabel: "Glow under the aurora",
+    lastActionLabel: "Go to the aurora",
     intro: {
       kicker: "🌙 12:00 Night Special · For My Queen 👸💗",
       title: "While the world sleeps, my heart holds you",
@@ -566,6 +594,9 @@ export const midnightStoryEditions: StoryConfig[] = [
 
   // Midnight Special 2
   {
+    theme: "midnight-rose",
+    finishLabel: "Keep the midnight rose",
+    lastActionLabel: "Go to the midnight rose",
     intro: {
       kicker: "🌙 12:00 Night Special · For My Sweet Heart ❤️🥹",
       title: "A midnight love letter written in stars",

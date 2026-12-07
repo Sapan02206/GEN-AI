@@ -143,8 +143,8 @@ export function HomePage({ exp, phase, onNavigate }: Props) {
         </span>
         <span className="mt-1 block text-sm text-muted">
           {currentStory.isMidnightSpecial
-            ? "A special midnight star-story written just for 12:00 night. Tap to read slowly."
-            : "A fresh lovely story chaptered under the stars — changes every 45 minutes."}
+            ? "A special 12:00 night love story with its own midnight theme. Tap to read slowly."
+            : "A fresh lovely story with a new theme and chapters every 45 minutes."}
         </span>
         <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
           {currentStory.story.intro.button} <ArrowRight size={15} aria-hidden="true" />
