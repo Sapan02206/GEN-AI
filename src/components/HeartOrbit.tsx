@@ -19,145 +19,261 @@ interface Props {
 }
 
 const RINGS = [
-  { diameterPct: 34, durationSec: 20, startDeg: 18 },
-  { diameterPct: 49, durationSec: 29, startDeg: 74 },
-  { diameterPct: 65, durationSec: 40, startDeg: 132 },
-  { diameterPct: 80, durationSec: 54, startDeg: 38 },
-  { diameterPct: 94, durationSec: 68, startDeg: 108 },
+  { diameterPct: 30, durationSec: 24, startDeg: 22 },
+  { diameterPct: 45, durationSec: 36, startDeg: 96 },
+  { diameterPct: 60, durationSec: 50, startDeg: 154 },
+  { diameterPct: 75, durationSec: 68, startDeg: 48 },
+  { diameterPct: 90, durationSec: 88, startDeg: 128 },
 ];
 
 const PLANET_TEXTURES: Record<
   FeelingUniverseId,
-  { glow: string; band: string; moon?: boolean; sizePx?: number }
+  { glow: string; band: string; moon?: { dur: string; dist: string; tint: string }; scale: number }
 > = {
-  courage: { glow: "rgba(255, 110, 155, 0.55)", band: "repeating-linear-gradient(-18deg, rgba(255,255,255,0.16) 0 3px, transparent 3px 7px)", sizePx: 34 },
-  devotion: { glow: "rgba(255, 80, 125, 0.65)", band: "radial-gradient(circle at 65% 60%, rgba(255,210,225,0.38), transparent 48%)", moon: true, sizePx: 38 },
-  presence: { glow: "rgba(255, 150, 110, 0.55)", band: "radial-gradient(circle at 38% 42%, rgba(255,235,210,0.35), transparent 50%)", sizePx: 34 },
-  loyalty: { glow: "rgba(185, 140, 255, 0.58)", band: "repeating-linear-gradient(-12deg, rgba(255,245,255,0.22) 0 2px, transparent 2px 6px)", sizePx: 38 },
-  peace: { glow: "rgba(120, 195, 255, 0.58)", band: "radial-gradient(circle at 42% 35%, rgba(255,255,255,0.45), transparent 45%), radial-gradient(circle at 68% 66%, rgba(160,230,200,0.3), transparent 40%)", moon: true, sizePx: 36 },
-  trust: { glow: "rgba(255, 210, 145, 0.55)", band: "repeating-linear-gradient(-15deg, rgba(255,250,230,0.2) 0 3px, transparent 3px 8px)", sizePx: 34 },
-  smile: { glow: "rgba(255, 175, 115, 0.58)", band: "radial-gradient(circle at 60% 35%, rgba(255,248,215,0.4), transparent 52%)", sizePx: 34 },
-  future: { glow: "rgba(135, 130, 255, 0.62)", band: "repeating-linear-gradient(-14deg, rgba(215,220,255,0.24) 0 2px, transparent 2px 7px)", sizePx: 40 },
-  understanding: { glow: "rgba(110, 225, 185, 0.55)", band: "radial-gradient(circle at 35% 60%, rgba(210,255,240,0.35), transparent 48%)", sizePx: 34 },
-  queen: { glow: "rgba(255, 210, 110, 0.62)", band: "repeating-linear-gradient(-20deg, rgba(255,250,220,0.25) 0 3px, transparent 3px 7px)", sizePx: 38 },
+  courage: {
+    glow: "rgba(255, 110, 155, 0.58)",
+    band: "repeating-linear-gradient(-18deg, rgba(255,255,255,0.18) 0 3px, transparent 3px 7px)",
+    scale: 0.94,
+  },
+  devotion: {
+    glow: "rgba(255, 80, 125, 0.68)",
+    band: "radial-gradient(circle at 65% 60%, rgba(255,210,225,0.42), transparent 48%)",
+    moon: { dur: "5.2s", dist: "clamp(22px, 3.8vw, 37px)", tint: "#ffd6e6" },
+    scale: 1.08,
+  },
+  presence: {
+    glow: "rgba(255, 150, 110, 0.58)",
+    band: "radial-gradient(circle at 38% 42%, rgba(255,235,210,0.38), transparent 50%)",
+    scale: 0.96,
+  },
+  loyalty: {
+    glow: "rgba(185, 140, 255, 0.62)",
+    band: "repeating-linear-gradient(-12deg, rgba(255,245,255,0.24) 0 2px, transparent 2px 6px)",
+    scale: 1.06,
+  },
+  peace: {
+    glow: "rgba(120, 195, 255, 0.6)",
+    band: "radial-gradient(circle at 42% 35%, rgba(255,255,255,0.48), transparent 45%), radial-gradient(circle at 68% 66%, rgba(160,230,200,0.34), transparent 40%)",
+    moon: { dur: "6.4s", dist: "clamp(21px, 3.6vw, 35px)", tint: "#d8f0ff" },
+    scale: 1.02,
+  },
+  trust: {
+    glow: "rgba(255, 210, 145, 0.58)",
+    band: "repeating-linear-gradient(-15deg, rgba(255,250,230,0.22) 0 3px, transparent 3px 8px)",
+    scale: 0.95,
+  },
+  smile: {
+    glow: "rgba(255, 175, 115, 0.6)",
+    band: "radial-gradient(circle at 60% 35%, rgba(255,248,215,0.42), transparent 52%)",
+    scale: 0.96,
+  },
+  future: {
+    glow: "rgba(135, 130, 255, 0.65)",
+    band: "repeating-linear-gradient(-14deg, rgba(215,220,255,0.26) 0 2px, transparent 2px 7px)",
+    moon: { dur: "7.8s", dist: "clamp(24px, 4.1vw, 40px)", tint: "#e3dcff" },
+    scale: 1.12,
+  },
+  understanding: {
+    glow: "rgba(110, 225, 185, 0.58)",
+    band: "radial-gradient(circle at 35% 60%, rgba(210,255,240,0.38), transparent 48%)",
+    scale: 0.96,
+  },
+  queen: {
+    glow: "rgba(255, 210, 110, 0.68)",
+    band: "repeating-linear-gradient(-20deg, rgba(255,250,220,0.28) 0 3px, transparent 3px 7px)",
+    moon: { dur: "6.8s", dist: "clamp(23px, 4vw, 38px)", tint: "#fff1c2" },
+    scale: 1.1,
+  },
 };
 
 /**
- * Realistic cosmic solar system inside "My Heart": deep-space nebula, twinkling starfield,
- * glowing Heart Sun with solar corona, and 10 textured 3D planets revolving along 5 orbits.
+ * Expansive, unboxed cosmic solar system inside "My Heart":
+ * - Fluid full-bleed cosmic stage with softly feathered radial edge glow (no fixed boxed frame)
+ * - 125 multi-depth twinkling stars, drifting nebula clouds, Milky Way dust & rotating asteroid belt
+ * - Central pulsing Heart Sun with solar corona
+ * - 10 textured 3D planets with atmosphere rims, tilted rings, and live orbiting moonlets
  */
 export function HeartOrbit({ universes, isMidnight, onSelect }: Props) {
   const spaceStars = useMemo(
     () =>
-      Array.from({ length: 76 }, (_, i) => {
-        const s1 = ((i * 73 + 19) % 1000) / 10;
-        const s2 = ((i * 137 + 43) % 1000) / 10;
-        const size = i % 9 === 0 ? 2.6 : i % 3 === 0 ? 1.7 : 1.1;
-        const tint = i % 7 === 0 ? "#cfe6ff" : i % 5 === 0 ? "#ffe5ba" : "#ffffff";
+      Array.from({ length: 125 }, (_, i) => {
+        const angle = ((i * 137.508) % 360) * (Math.PI / 180);
+        const radius = 10 + Math.sqrt((i + 1) / 126) * 38;
+        const x = 50 + radius * Math.cos(angle);
+        const y = 50 + radius * Math.sin(angle);
+        const size = i % 11 === 0 ? 3 : i % 4 === 0 ? 1.9 : 1.1;
+        const tint = i % 7 === 0 ? "#cfe6ff" : i % 5 === 0 ? "#ffe5ba" : i % 9 === 0 ? "#ffd4e8" : "#ffffff";
         return {
-          x: s1,
-          y: s2,
+          x,
+          y,
           size,
           tint,
           delay: ((i * 17) % 60) / 10,
-          dur: 2.4 + ((i * 11) % 36) / 10,
+          dur: 2.2 + ((i * 11) % 38) / 10,
         };
       }),
     [],
   );
 
-  const ringColor = isMidnight ? "rgba(255, 165, 205, 0.24)" : "rgba(255, 205, 225, 0.24)";
+  const asteroidBelt = useMemo(
+    () =>
+      Array.from({ length: 44 }, (_, i) => {
+        const deg = (i * 360) / 44 + ((i * 13) % 7) - 3;
+        const rad = (deg * Math.PI) / 180;
+        const jitterR = 49 + ((i * 17) % 5) * 0.45;
+        return {
+          leftPct: 50 + jitterR * Math.cos(rad),
+          topPct: 50 + jitterR * Math.sin(rad),
+          size: i % 5 === 0 ? 2.6 : 1.5,
+          opacity: 0.35 + ((i * 19) % 45) / 100,
+        };
+      }),
+    [],
+  );
+
+  const ringColor = isMidnight ? "rgba(255, 170, 210, 0.25)" : "rgba(255, 210, 230, 0.28)";
 
   return (
-    <div className="space-y-4">
-      {/* Deep-Space Cosmic Solar System Viewport */}
-      <div
-        className="orbit-stage relative mx-auto aspect-square w-full max-w-[560px] overflow-hidden rounded-[2rem] select-none"
-        style={{
-          background: isMidnight
-            ? "radial-gradient(ellipse at 30% 25%, rgba(185, 50, 120, 0.24), transparent 55%), radial-gradient(ellipse at 72% 76%, rgba(80, 75, 195, 0.26), transparent 58%), radial-gradient(circle at 50% 50%, #1d0821 0%, #090514 70%, #04030b 100%)"
-            : "radial-gradient(ellipse at 28% 24%, rgba(235, 85, 145, 0.25), transparent 56%), radial-gradient(ellipse at 74% 75%, rgba(125, 90, 210, 0.26), transparent 58%), radial-gradient(circle at 50% 50%, #270b2b 0%, #10071f 72%, #070412 100%)",
-          boxShadow: isMidnight
-            ? "inset 0 0 80px rgba(0,0,0,0.85), 0 24px 70px -18px rgba(255, 75, 140, 0.42)"
-            : "inset 0 0 70px rgba(0,0,0,0.75), 0 22px 60px -18px rgba(170, 50, 105, 0.45)",
-          border: isMidnight ? "1px solid rgba(255, 140, 190, 0.36)" : "1px solid rgba(235, 120, 165, 0.34)",
-        }}
-      >
-        {/* Faint Milky Way Dust Band */}
+    <div className="space-y-5">
+      {/* Unboxed Fluid Cosmic Stage — expands wider than content column and blends seamlessly into space */}
+      <div className="orbit-stage relative left-1/2 aspect-square w-[min(98vw,940px)] -translate-x-1/2 select-none">
+        {/* Softly Feathered Deep-Space Backdrop (no rectangular edges or fixed box frame) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-12 rotate-[-28deg]"
+          className="pointer-events-none absolute -inset-4 rounded-full sm:-inset-6"
           style={{
-            background:
-              "linear-gradient(180deg, transparent 25%, rgba(255, 185, 220, 0.06) 46%, rgba(190, 185, 255, 0.08) 54%, transparent 75%)",
-            filter: "blur(16px)",
+            background: isMidnight
+              ? "radial-gradient(circle at 36% 32%, rgba(205, 55, 130, 0.34), transparent 52%), radial-gradient(circle at 70% 72%, rgba(90, 82, 210, 0.34), transparent 54%), radial-gradient(circle at 50% 50%, #1c0722 0%, #0d051a 56%, rgba(8, 3, 18, 0.72) 76%, transparent 98%)"
+              : "radial-gradient(circle at 34% 30%, rgba(235, 80, 145, 0.32), transparent 52%), radial-gradient(circle at 72% 72%, rgba(125, 85, 215, 0.32), transparent 54%), radial-gradient(circle at 50% 50%, #2b0b2f 0%, #130724 58%, rgba(14, 6, 26, 0.65) 76%, transparent 98%)",
+            WebkitMaskImage:
+              "radial-gradient(closest-side, black 74%, rgba(0,0,0,0.82) 87%, rgba(0,0,0,0.28) 95%, transparent 100%)",
+            maskImage:
+              "radial-gradient(closest-side, black 74%, rgba(0,0,0,0.82) 87%, rgba(0,0,0,0.28) 95%, transparent 100%)",
           }}
-        />
+        >
+          {/* Drifting Nebula Swirl */}
+          <div
+            className="orbit-nebula absolute inset-6 rounded-full"
+            style={{
+              background:
+                "conic-gradient(from 40deg at 50% 50%, rgba(255,115,175,0.14), rgba(130,110,245,0.12), rgba(255,175,210,0.08), rgba(95,75,190,0.14), rgba(255,115,175,0.14))",
+              filter: "blur(28px)",
+            }}
+          />
 
-        {/* Deep-Space Starfield */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-          {spaceStars.map((st, idx) => (
+          {/* Diagonal Milky Way Dust Ribbon */}
+          <div
+            className="absolute inset-8 rotate-[-26deg]"
+            style={{
+              background:
+                "linear-gradient(180deg, transparent 24%, rgba(255, 190, 225, 0.08) 46%, rgba(190, 185, 255, 0.1) 54%, transparent 76%)",
+              filter: "blur(18px)",
+            }}
+          />
+
+          {/* Multi-Depth Cosmic Starfield */}
+          <div className="absolute inset-0">
+            {spaceStars.map((st, idx) => (
+              <span
+                key={idx}
+                className="anim absolute rounded-full"
+                style={{
+                  left: `${st.x}%`,
+                  top: `${st.y}%`,
+                  width: st.size,
+                  height: st.size,
+                  background: st.tint,
+                  boxShadow: st.size > 2 ? `0 0 8px ${st.tint}` : undefined,
+                  animationName: "twinkle",
+                  animationDelay: `${st.delay}s`,
+                  ["--d" as string]: `${st.dur}s`,
+                }}
+              />
+            ))}
+          </div>
+
+          {/* Occasional Shooting Stars */}
+          <span
+            className="anim absolute"
+            style={{
+              right: "22%",
+              top: "18%",
+              width: 96,
+              height: 1.5,
+              background: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,245,228,0.95))",
+              animationName: "shoot",
+              animationTimingFunction: "ease-out",
+              ["--d" as string]: "12s",
+            }}
+          />
+          <span
+            className="anim absolute"
+            style={{
+              left: "34%",
+              bottom: "24%",
+              width: 72,
+              height: 1.25,
+              background: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,210,235,0.85))",
+              animationName: "shoot",
+              animationDelay: "5.5s",
+              animationTimingFunction: "ease-out",
+              ["--d" as string]: "15s",
+            }}
+          />
+        </div>
+
+        {/* Slowly Rotating Stardust / Asteroid Belt (between orbits 2 & 3) */}
+        <div
+          aria-hidden="true"
+          className="orbit-ring pointer-events-none absolute inset-[17%] rounded-full"
+          style={{ ["--orbit-d" as string]: "110s", zIndex: 8 }}
+        >
+          {asteroidBelt.map((grain, idx) => (
             <span
               key={idx}
-              className="anim absolute rounded-full"
+              className="absolute rounded-full bg-rose-100"
               style={{
-                left: `${st.x}%`,
-                top: `${st.y}%`,
-                width: st.size,
-                height: st.size,
-                background: st.tint,
-                boxShadow: st.size > 2 ? `0 0 6px ${st.tint}` : undefined,
-                animationName: "twinkle",
-                animationDelay: `${st.delay}s`,
-                ["--d" as string]: `${st.dur}s`,
+                left: `${grain.leftPct}%`,
+                top: `${grain.topPct}%`,
+                width: grain.size,
+                height: grain.size,
+                opacity: grain.opacity,
               }}
             />
           ))}
         </div>
 
-        {/* Occasional Shooting Star */}
-        <span
-          aria-hidden="true"
-          className="anim pointer-events-none absolute"
-          style={{
-            right: "18%",
-            top: "14%",
-            width: 82,
-            height: 1.5,
-            background: "linear-gradient(90deg, rgba(255,255,255,0), rgba(255,240,220,0.95))",
-            animationName: "shoot",
-            animationTimingFunction: "ease-out",
-            ["--d" as string]: "13s",
-          }}
-        />
-
         {/* Solar Corona + Central Beating Heart Star */}
         <div
-          className="pointer-events-none absolute left-1/2 top-1/2 z-20 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
+          aria-hidden="true"
+          className="orbit-corona pointer-events-none absolute left-1/2 top-1/2 z-20 rounded-full"
           style={{
+            width: "clamp(108px, 18vw, 168px)",
+            height: "clamp(108px, 18vw, 168px)",
             background:
-              "radial-gradient(circle, rgba(255,145,185,0.45) 0%, rgba(255,95,145,0.18) 46%, transparent 74%)",
+              "radial-gradient(circle, rgba(255,155,195,0.48) 0%, rgba(255,90,145,0.22) 45%, transparent 74%)",
+          }}
+        />
+        <div
+          className="pointer-events-none absolute left-1/2 top-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full"
+          style={{
+            width: "clamp(58px, 10.5vw, 88px)",
+            height: "clamp(58px, 10.5vw, 88px)",
+            background:
+              "radial-gradient(circle at 34% 30%, #fff2f6 0%, #ff8cb4 36%, #df336e 78%, #850d39 100%)",
+            boxShadow:
+              "0 0 34px 8px rgba(255, 110, 160, 0.76), 0 0 80px 20px rgba(255, 70, 130, 0.36), inset -5px -5px 12px rgba(90, 0, 35, 0.55)",
           }}
         >
-          <div
-            className="flex h-16 w-16 flex-col items-center justify-center rounded-full sm:h-[72px] sm:w-[72px]"
-            style={{
-              background:
-                "radial-gradient(circle at 35% 30%, #fff0f5 0%, #ff8cb4 35%, #df336e 78%, #850d39 100%)",
-              boxShadow:
-                "0 0 28px 6px rgba(255, 110, 160, 0.72), 0 0 64px 16px rgba(255, 70, 130, 0.35), inset -4px -4px 10px rgba(90, 0, 35, 0.55)",
-            }}
-          >
-            <span className="anim inline-flex" style={{ animationName: "heartbeat", ["--d" as string]: "2.2s" }} aria-hidden="true">
-              <Heart size={24} fill="#fff7fa" stroke="#fff7fa" />
-            </span>
-            <span className="mt-0.5 text-[0.58rem] font-semibold tracking-wider text-white sm:text-[0.64rem]">
-              MY HEART
-            </span>
-          </div>
+          <span className="anim inline-flex" style={{ animationName: "heartbeat", ["--d" as string]: "2.2s" }} aria-hidden="true">
+            <Heart className="h-5 w-5 sm:h-7 sm:w-7" fill="#fff7fa" stroke="#fff7fa" />
+          </span>
+          <span className="mt-0.5 text-[0.5rem] font-semibold tracking-wider text-white sm:text-[0.68rem]">
+            MY HEART
+          </span>
         </div>
 
-        {/* 5 Concentric Revolving Orbits (2 Textured Planets per Orbit = 10 Universes) */}
+        {/* 5 Concentric Revolving Orbits (2 Textured 3D Planets per Orbit = 10 Feeling Universes) */}
         {RINGS.map((ring, rIdx) => {
           const pair = universes.slice(rIdx * 2, rIdx * 2 + 2);
           const half = ring.diameterPct / 2;
@@ -171,7 +287,7 @@ export function HeartOrbit({ universes, isMidnight, onSelect }: Props) {
                 marginLeft: `-${half}%`,
                 marginTop: `-${half}%`,
                 border: `1px solid ${ringColor}`,
-                boxShadow: `0 0 10px ${isMidnight ? "rgba(255,130,185,0.08)" : "rgba(255,180,210,0.06)"}`,
+                boxShadow: `0 0 12px ${isMidnight ? "rgba(255,130,185,0.1)" : "rgba(255,180,210,0.08)"}`,
                 ["--orbit-d" as string]: `${ring.durationSec}s`,
                 zIndex: 10 + (RINGS.length - rIdx),
               }}
@@ -182,7 +298,6 @@ export function HeartOrbit({ universes, isMidnight, onSelect }: Props) {
                 const leftPct = 50 + 50 * Math.sin(rad);
                 const topPct = 50 - 50 * Math.cos(rad);
                 const tex = PLANET_TEXTURES[planet.id];
-                const px = tex.sizePx ?? 34;
 
                 return (
                   <button
@@ -200,14 +315,16 @@ export function HeartOrbit({ universes, isMidnight, onSelect }: Props) {
                     >
                       {/* Realistic 3D Planet Sphere */}
                       <div className="relative flex items-center justify-center">
-                        {/* Back planetary ring half */}
+                        {/* Tilted planetary ring */}
                         {planet.hasRing && (
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute h-4 w-14 -rotate-12 rounded-full border-2 sm:h-[18px] sm:w-16"
+                            className="pointer-events-none absolute -rotate-12 rounded-full border-2"
                             style={{
-                              borderColor: "rgba(255, 232, 245, 0.45)",
-                              boxShadow: "0 0 8px rgba(255, 220, 245, 0.25)",
+                              width: "clamp(46px, 7.6vw, 76px)",
+                              height: "clamp(14px, 2.2vw, 22px)",
+                              borderColor: "rgba(255, 232, 245, 0.5)",
+                              boxShadow: "0 0 10px rgba(255, 220, 245, 0.28)",
                             }}
                           />
                         )}
@@ -215,40 +332,42 @@ export function HeartOrbit({ universes, isMidnight, onSelect }: Props) {
                         <span
                           className="relative flex items-center justify-center overflow-hidden rounded-full"
                           style={{
-                            width: px,
-                            height: px,
+                            width: `calc(clamp(28px, 4.6vw, 48px) * ${tex.scale})`,
+                            height: `calc(clamp(28px, 4.6vw, 48px) * ${tex.scale})`,
                             background: planet.planetGradient,
-                            boxShadow: `inset -7px -7px 12px rgba(0,0,0,0.62), inset 3px 3px 7px rgba(255,255,255,0.42), 0 0 14px ${tex.glow}`,
+                            boxShadow: `inset -8px -8px 14px rgba(0,0,0,0.64), inset 3px 3px 8px rgba(255,255,255,0.45), 0 0 18px ${tex.glow}`,
                           }}
                         >
-                          {/* Surface texture bands / cloud swirls */}
+                          {/* Surface cloud bands / texture swirls */}
                           <span
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 rounded-full"
                             style={{ background: tex.band }}
                           />
-                          {/* Subtle night-side terminator shadow */}
+                          {/* Atmospheric night-side terminator shadow */}
                           <span
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 rounded-full"
                             style={{
                               background:
-                                "radial-gradient(circle at 28% 26%, transparent 45%, rgba(5, 2, 16, 0.58) 92%)",
+                                "radial-gradient(circle at 28% 26%, transparent 44%, rgba(5, 2, 16, 0.6) 92%)",
                             }}
                           />
-                          <span className="relative z-10 text-xs leading-none drop-shadow sm:text-sm" aria-hidden="true">
+                          <span className="relative z-10 text-xs leading-none drop-shadow sm:text-base" aria-hidden="true">
                             {planet.emoji}
                           </span>
                         </span>
 
-                        {/* Tiny orbiting moonlet */}
+                        {/* Live Orbiting Moonlet */}
                         {tex.moon && (
                           <span
                             aria-hidden="true"
-                            className="pointer-events-none absolute -right-2 -top-1 h-2 w-2 rounded-full"
+                            className="orbit-moon pointer-events-none absolute left-1/2 top-1/2 -ml-1 -mt-1 h-2 w-2 rounded-full sm:h-2.5 sm:w-2.5"
                             style={{
-                              background: "radial-gradient(circle at 30% 30%, #ffffff, #b8c2d8)",
-                              boxShadow: "0 0 5px rgba(255,255,255,0.8)",
+                              background: `radial-gradient(circle at 30% 30%, #ffffff, ${tex.moon.tint})`,
+                              boxShadow: `0 0 7px ${tex.moon.tint}`,
+                              ["--moon-d" as string]: tex.moon.dur,
+                              ["--moon-r" as string]: tex.moon.dist,
                             }}
                           />
                         )}
@@ -256,10 +375,10 @@ export function HeartOrbit({ universes, isMidnight, onSelect }: Props) {
 
                       {/* Crisp Cosmic Label Pill */}
                       <span
-                        className="mt-1 whitespace-nowrap rounded-full px-1.5 py-0.5 text-[0.58rem] font-semibold leading-none sm:px-2 sm:text-[0.65rem]"
+                        className="mt-1 whitespace-nowrap rounded-full px-1.5 py-0.5 text-[0.55rem] font-semibold leading-none sm:px-2.5 sm:py-1 sm:text-[0.68rem]"
                         style={{
-                          background: "rgba(12, 6, 22, 0.78)",
-                          border: "1px solid rgba(255, 200, 225, 0.34)",
+                          background: "rgba(12, 6, 22, 0.8)",
+                          border: "1px solid rgba(255, 200, 225, 0.36)",
                           color: "#fff4f8",
                           backdropFilter: "blur(6px)",
                         }}
@@ -276,7 +395,7 @@ export function HeartOrbit({ universes, isMidnight, onSelect }: Props) {
       </div>
 
       <p className="text-center text-xs text-muted">
-        Hover or touch to pause the orbit · tap any revolving planet (or pick below) to explore that universe
+        Hover or hold to pause the orbit · tap any revolving planet (or pick below) to explore that universe
       </p>
 
       {/* Quick Planet Directory */}
