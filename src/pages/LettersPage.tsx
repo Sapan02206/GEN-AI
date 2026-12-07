@@ -1,25 +1,27 @@
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { Moon, Sparkles } from "lucide-react";
 import { useCallback, useMemo } from "react";
 import { LoveLetter } from "../components/LoveLetter";
 import { personalization } from "../config/personalization";
 import { getLettersForCycle } from "../data/letters";
+import type { Phase } from "../logic/time";
 import { openedLettersStore, usePersistent } from "../state";
 import type { Letter } from "../types";
 
 interface Props {
   openId?: string;
   cycle?: number;
+  phase?: Phase;
   ready?: boolean;
   onRefresh?: () => void;
 }
 
-export function LettersPage({ openId, cycle = 0, ready = false, onRefresh }: Props) {
+export function LettersPage({ openId, cycle = 0, phase = "day", ready = false, onRefresh }: Props) {
   const [opened, setOpened] = usePersistent(openedLettersStore);
 
   const all: Letter[] = useMemo(
     () => [
-      ...getLettersForCycle(cycle),
+      ...getLettersForCycle(cycle, phase),
       ...personalization.customLetters.map<Letter>((c) => ({
         id: `custom-${c.id}`,
         occasion: c.occasion,
@@ -29,10 +31,10 @@ export function LettersPage({ openId, cycle = 0, ready = false, onRefresh }: Pro
         custom: true,
       })),
     ],
-    [cycle],
+    [cycle, phase],
   );
 
-  const openedKey = useCallback((l: Letter) => (l.custom ? l.id : `${l.id}@${cycle}`), [cycle]);
+  const openedKey = useCallback((l: Letter) => (l.custom ? l.id : `${l.id}@${phase}@${cycle}`), [cycle, phase]);
 
   const markOpened = useCallback(
     (id: string) => {
@@ -43,13 +45,21 @@ export function LettersPage({ openId, cycle = 0, ready = false, onRefresh }: Pro
     [all, openedKey, setOpened],
   );
 
+  const isMidnight = phase === "midnight";
+
   return (
     <div className="space-y-6">
       <div>
+        {isMidnight && (
+          <p className="chip mb-3">
+            <Moon size={13} aria-hidden="true" /> 12:00 Night Special Letters
+          </p>
+        )}
         <h1 className="heading text-[2.2rem] sm:text-5xl">Open when…</h1>
         <p className="mt-3 max-w-prose text-muted">
-          Letters for different moments, refreshed every 45 minutes so you always feel me right beside you. Pick the one that sounds like right
-          now.
+          {isMidnight
+            ? "Special 12:00 midnight letters written just for these quiet hours — so My lovely Honeyy always feels me right beside her."
+            : "Letters for different moments, refreshed every 45 minutes with something new so you always feel me right beside you."}
         </p>
       </div>
       {ready && onRefresh && (
@@ -62,7 +72,7 @@ export function LettersPage({ openId, cycle = 0, ready = false, onRefresh }: Pro
       <ul className="space-y-3">
         {all.map((l, i) => (
           <motion.li
-            key={`${l.id}-${cycle}`}
+            key={`${l.id}-${phase}-${cycle}`}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.04, duration: 0.4 }}

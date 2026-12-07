@@ -11,6 +11,7 @@ import {
   type Flower,
   type HugMessageSet,
 } from "../data/surprises";
+import type { Phase } from "../logic/time";
 import {
   addJournalEntry,
   challengeStore,
@@ -520,38 +521,39 @@ function WishCard({ wishReplies }: { wishReplies: string[] }) {
 interface Props {
   onNavigate: (route: Route, param?: string) => void;
   cycle?: number;
+  phase?: Phase;
 }
 
-export function SurpriseGenerator({ onNavigate, cycle = 0 }: Props) {
+export function SurpriseGenerator({ onNavigate, cycle = 0, phase = "day" }: Props) {
   const [active, setActive] = useState<CardId | null>(null);
   const current = CARDS.find((c) => c.id === active);
-  const batch = useMemo(() => getSurprisesForCycle(cycle), [cycle]);
-  const reminders = useMemo(() => getPocketRemindersForCycle(cycle), [cycle]);
+  const batch = useMemo(() => getSurprisesForCycle(cycle, phase), [cycle, phase]);
+  const reminders = useMemo(() => getPocketRemindersForCycle(cycle, phase), [cycle, phase]);
 
   const body = (id: CardId) => {
     switch (id) {
       case "compliment":
-        return <PickOne key={`c-${cycle}`} items={batch.compliments} intro="Something true and loving from my heart." button="Give me a compliment" />;
+        return <PickOne key={`c-${phase}-${cycle}`} items={batch.compliments} intro="Something true and loving from my heart." button="Give me a compliment" />;
       case "question":
-        return <QuestionCard key={`q-${cycle}`} questions={batch.cuteQuestions} />;
+        return <QuestionCard key={`q-${phase}-${cycle}`} questions={batch.cuteQuestions} />;
       case "needs":
         return <NeedsQuiz onNavigate={onNavigate} />;
       case "fact":
         return <FactQuiz />;
       case "challenge":
-        return <ChallengeCard key={`ch-${cycle}`} items={batch.challenges} />;
+        return <ChallengeCard key={`ch-${phase}-${cycle}`} items={batch.challenges} />;
       case "funny":
-        return <PickOne key={`f-${cycle}`} items={batch.funnyMessages} intro="Sweet, silly little smiles just for you." button="Make me smile" />;
+        return <PickOne key={`f-${phase}-${cycle}`} items={batch.funnyMessages} intro="Sweet, silly little smiles just for you." button="Make me smile" />;
       case "hug":
-        return <HugCard key={`h-${cycle}`} hugMessages={batch.hugMessages} />;
+        return <HugCard key={`h-${phase}-${cycle}`} hugMessages={batch.hugMessages} />;
       case "flower":
-        return <FlowerCard key={`fl-${cycle}`} activeFlowers={batch.flowers} />;
+        return <FlowerCard key={`fl-${phase}-${cycle}`} activeFlowers={batch.flowers} />;
       case "jar":
-        return <JarCard key={`j-${cycle}`} reminders={reminders} />;
+        return <JarCard key={`j-${phase}-${cycle}`} reminders={reminders} />;
       case "wish":
         return <WishCard wishReplies={batch.wishReplies} />;
       case "smile":
-        return <PickOne key={`s-${cycle}`} items={batch.smileReasons} intro="One warm, genuine reason to smile." button="Give me a reason" />;
+        return <PickOne key={`s-${phase}-${cycle}`} items={batch.smileReasons} intro="One warm, genuine reason to smile." button="Give me a reason" />;
     }
   };
 

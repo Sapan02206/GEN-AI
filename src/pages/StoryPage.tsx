@@ -1,13 +1,13 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Mail, RotateCcw, X } from "lucide-react";
+import { ArrowRight, Mail, RotateCcw, Sparkles, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { ConstellationHeart } from "../components/ConstellationHeart";
 import { HeartbeatHold } from "../components/HeartbeatHold";
 import { personalization } from "../config/personalization";
-import { story } from "../config/story";
+import { getStoryForMoment } from "../config/story";
 import { getNow } from "../logic/clock";
 import { personalize } from "../logic/personalize";
-import { dayKeys, kolkataToMs } from "../logic/time";
+import { dayKeys, kolkataToMs, type Phase } from "../logic/time";
 import { playSound } from "../sound";
 import { persistent, usePersistent } from "../state";
 import type { Route } from "../types";
@@ -15,6 +15,7 @@ import type { Route } from "../types";
 interface Progress {
   step: number; // -1 = not started, 0..n-1 = chapter, n = finale
   finished: boolean;
+  editionId?: string;
 }
 export const storyStore = persistent<Progress>(
   "story.v1",
@@ -44,8 +45,8 @@ function Line({ text, instant }: { text: string; instant: boolean }) {
   );
 }
 
-function daysTogether(): number | null {
-  const s = story.togetherSince.trim();
+function daysTogether(since: string): number | null {
+  const s = since.trim();
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
   if (!m) return null;
   const start = kolkataToMs(Number(m[1]), Number(m[2]), Number(m[3]));
@@ -65,29 +66,44 @@ const STARS = Array.from({ length: 40 }, (_, i) => ({
 
 interface Props {
   onNavigate: (route: Route, param?: string) => void;
+  cycle?: number;
+  phase?: Phase;
+  ready?: boolean;
+  onRefresh?: () => void;
 }
 
-export function StoryPage({ onNavigate }: Props) {
+export function StoryPage({ onNavigate, cycle = 0, phase = "day", ready = false, onRefresh }: Props) {
   const reduced = useReducedMotion() ?? false;
   const [progress, setProgress] = usePersistent(storyStore);
+  const { story, editionId, isMidnightSpecial } = useMemo(() => getStoryForMoment({ cycle, phase }), [cycle, phase]);
   const chapters = story.chapters;
   const n = chapters.length;
   const [step, setStep] = useState(-1);
   const [shown, setShown] = useState(1);
 
-  const resumeAt = progress.finished ? -1 : progress.step;
-  const days = useMemo(daysTogether, []);
+  useEffect(() => {
+    setStep(-1);
+    setShown(1);
+  }, [editionId]);
+
+  const sameEdition = progress.editionId === editionId;
+  const resumeAt = !sameEdition || progress.finished ? -1 : Math.min(progress.step, n - 1);
+  const days = useMemo(() => daysTogether(story.togetherSince), [story.togetherSince]);
 
   const lines = useMemo(() => {
     if (step >= 0 && step < n) return [...chapters[step].lines, ...chapters[step].yourLines].map(P);
     if (step === n) return story.finale.lines.map(P);
     return [];
-  }, [step, chapters, n]);
+  }, [step, chapters, n, story.finale.lines]);
 
   const go = (next: number) => {
     setStep(next);
     setShown(1);
-    setProgress({ step: Math.min(next, n), finished: next >= n || progress.finished });
+    setProgress({
+      step: Math.min(next, n),
+      finished: next >= n || (sameEdition && progress.finished),
+      editionId,
+    });
     window.scrollTo({ top: 0 });
     playSound("soft");
   };
@@ -107,7 +123,16 @@ export function StoryPage({ onNavigate }: Props) {
     return () => document.removeEventListener("keydown", onKey);
   }, [onNavigate]);
 
-  const sky: [string, string] = step >= 0 && step < n ? chapters[step].sky : step === n ? ["#1d1450", "#8a4a9a"] : ["#0e1229", "#2a1d52"];
+  const sky: [string, string] =
+    step >= 0 && step < n
+      ? chapters[step].sky
+      : step === n
+        ? isMidnightSpecial
+          ? ["#090c26", "#582c72"]
+          : ["#1d1450", "#8a4a9a"]
+        : isMidnightSpecial
+          ? ["#050716", "#1d1847"]
+          : ["#0e1229", "#2a1d52"];
   const lastLine = shown >= lines.length;
 
   return (
@@ -151,13 +176,18 @@ export function StoryPage({ onNavigate }: Props) {
         <AnimatePresence mode="wait">
           {/* ───────── Gate ───────── */}
           {step === -1 && (
-            <motion.div key="gate" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }} className="text-center">
+            <motion.div key={`gate-${editionId}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }} className="text-center">
               <p className="mb-3 text-sm tracking-wide text-white/75">{P(story.intro.kicker)}</p>
               <h1 className="heading mb-10 text-[2.4rem] leading-tight sm:text-5xl">{P(story.intro.title)}</h1>
               <div className="mb-10 flex justify-center">
-                <ConstellationHeart total={n + 1} lit={progress.finished ? n + 1 : Math.max(0, resumeAt)} size={190} />
+                <ConstellationHeart total={n + 1} lit={sameEdition && progress.finished ? n + 1 : Math.max(0, resumeAt)} size={190} />
               </div>
               <div className="flex flex-col items-center gap-3">
+                {ready && onRefresh && (
+                  <button type="button" className="btn btn-ghost !border-white/25 !text-white" onClick={onRefresh}>
+                    <Sparkles size={16} aria-hidden="true" /> A new story is ready. Open it
+                  </button>
+                )}
                 {resumeAt > 0 ? (
                   <>
                     <button type="button" className="btn !bg-white !text-[#2a1d52]" onClick={() => go(resumeAt)}>
@@ -169,10 +199,10 @@ export function StoryPage({ onNavigate }: Props) {
                   </>
                 ) : (
                   <button type="button" className="btn !bg-white !text-[#2a1d52]" onClick={() => go(0)}>
-                    {progress.finished ? "Read it again" : story.intro.button} <ArrowRight size={18} aria-hidden="true" />
+                    {sameEdition && progress.finished ? "Read it again" : story.intro.button} <ArrowRight size={18} aria-hidden="true" />
                   </button>
                 )}
-                {progress.finished && (
+                {sameEdition && progress.finished && (
                   <button type="button" className="btn btn-ghost !text-white" onClick={() => go(n)}>
                     Go to the last star
                   </button>

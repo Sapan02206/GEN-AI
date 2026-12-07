@@ -3,6 +3,7 @@ import { categoryLabels, experiences } from "./experiences";
 import { getLettersForCycle, rotatingLetters } from "./letters";
 import { getPocketRemindersForCycle } from "./pocketReminders";
 import { getSurprisesForCycle } from "./surprises";
+import { getStoryForMoment, midnightStoryEditions, storyEditions } from "../config/story";
 import type { CategoryId } from "../types";
 
 const words = (s: string) => new Set(s.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter((w) => w.length > 3));
@@ -98,27 +99,53 @@ describe("content library", () => {
     expect(experiences.filter((e) => e.times?.includes("midnight")).length).toBeGreaterThanOrEqual(20);
   });
 
-  it("rotates letters, surprises, and pocket reminders across cycles without anniversary text", () => {
-    const l0 = getLettersForCycle(0);
-    const l1 = getLettersForCycle(1);
-    expect(l0).toHaveLength(rotatingLetters.length);
-    for (let i = 0; i < l0.length; i++) {
-      expect(l0[i].id).toBe(l1[i].id);
-      expect(l0[i].body).not.toBe(l1[i].body);
-      expect(l0[i].body).not.toMatch(/anniversary/i);
-      expect(l1[i].body).not.toMatch(/anniversary/i);
+  it("rotates letters, stories, surprises, and reminders across cycles with special 12:00 midnight content and no anniversary text", () => {
+    const seenBodies = new Set<string>();
+    for (let c = 0; c < 8; c++) {
+      const l = getLettersForCycle(c, "day");
+      expect(l).toHaveLength(rotatingLetters.length);
+      for (const item of l) {
+        expect(item.body).not.toMatch(/anniversary/i);
+        seenBodies.add(item.body);
+      }
+    }
+    expect(seenBodies.size).toBe(rotatingLetters.length * 8);
+
+    const midL0 = getLettersForCycle(0, "midnight");
+    const dayL0 = getLettersForCycle(0, "day");
+    for (let i = 0; i < midL0.length; i++) {
+      expect(midL0[i].body).not.toBe(dayL0[i].body);
+      expect(midL0[i].body).not.toMatch(/anniversary/i);
     }
 
-    const s0 = getSurprisesForCycle(0);
-    const s1 = getSurprisesForCycle(1);
+    const s0 = getSurprisesForCycle(0, "day");
+    const s1 = getSurprisesForCycle(1, "day");
+    const sMid = getSurprisesForCycle(0, "midnight");
     expect(s0.compliments).not.toEqual(s1.compliments);
     expect(s0.cuteQuestions).not.toEqual(s1.cuteQuestions);
     expect(s0.funnyMessages).not.toEqual(s1.funnyMessages);
     expect(s0.smileReasons).not.toEqual(s1.smileReasons);
     expect(s0.hugMessages).not.toEqual(s1.hugMessages);
+    expect(sMid.compliments).not.toEqual(s0.compliments);
+    expect(sMid.hugMessages).not.toEqual(s0.hugMessages);
 
-    const r0 = getPocketRemindersForCycle(0);
-    const r1 = getPocketRemindersForCycle(1);
+    const r0 = getPocketRemindersForCycle(0, "day");
+    const r1 = getPocketRemindersForCycle(1, "day");
+    const rMid = getPocketRemindersForCycle(0, "midnight");
     expect(r0).not.toEqual(r1);
+    expect(rMid).not.toEqual(r0);
+
+    const st0 = getStoryForMoment({ cycle: 0, phase: "day" });
+    const st1 = getStoryForMoment({ cycle: 1, phase: "day" });
+    const stMid = getStoryForMoment({ cycle: 0, phase: "midnight" });
+    expect(storyEditions.length).toBeGreaterThanOrEqual(6);
+    expect(midnightStoryEditions.length).toBeGreaterThanOrEqual(3);
+    expect(st0.story.intro.title).not.toBe(st1.story.intro.title);
+    expect(stMid.isMidnightSpecial).toBe(true);
+    expect(stMid.story.intro.title).not.toBe(st0.story.intro.title);
+    for (const ed of [...storyEditions, ...midnightStoryEditions]) {
+      const text = [ed.intro.kicker, ed.intro.title, ...ed.chapters.flatMap((c) => [c.title, ...c.lines]), ...ed.finale.lines].join(" ");
+      expect(text).not.toMatch(/anniversary/i);
+    }
   });
 });

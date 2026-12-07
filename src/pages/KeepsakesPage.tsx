@@ -1,16 +1,39 @@
-import { Download, ShieldCheck, Trash2 } from "lucide-react";
+import { Download, Heart, Moon, ShieldCheck, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { formatWhen, KIND_LABEL } from "../components/JournalPad";
 import { Modal } from "../components/Modal";
 import { personalization } from "../config/personalization";
+import type { Phase } from "../logic/time";
 import { eraseAll, gardenStore, journalStore, usePersistent, wishStore } from "../state";
 
-export function KeepsakesPage() {
+interface Props {
+  cycle?: number;
+  phase?: Phase;
+}
+
+const KEEPSAKE_LOVE_NOTES: string[] = [
+  "Every wish you plant and every feeling you keep here belongs to My lovely Honeyy ❤️ — safe, private, and treasured 💗.",
+  "Thank you for keeping your heart honest and gentle, My Sweetudi 🥹. You make every memory worth holding forever ❤️.",
+  "My Queen 👸💗: whether today was soft or messy, I’m always grateful to walk beside you in life 😍.",
+  "Even when I’m offline, My Sweet Heart ❤️, your little wishes and planted flowers stay growing right here for you 🥰.",
+];
+
+const KEEPSAKE_MIDNIGHT_NOTES: string[] = [
+  "🌙 12:00 Night · Every midnight wish written here by My lovely Honeyy ❤️ is held warmly in my heart too 🥹💗.",
+  "🌙 12:00 Night · Looking back at your notes under the 12:00 night sky, remember how deeply My Queen 👸 is adored ❤️💋.",
+  "🌙 12:00 Night · Sleep softly after writing down whatever sits on your chest, My Sweetudi 💗 — tomorrow is gentler ❤️.",
+];
+
+export function KeepsakesPage({ cycle = 0, phase = "day" }: Props) {
   const [entries, setEntries] = usePersistent(journalStore);
   const [wishes] = usePersistent(wishStore);
   const [garden] = usePersistent(gardenStore);
   const [confirm, setConfirm] = useState(false);
   const memories = personalization.memories;
+
+  const isMidnight = phase === "midnight";
+  const pool = isMidnight ? KEEPSAKE_MIDNIGHT_NOTES : KEEPSAKE_LOVE_NOTES;
+  const loveNote = pool[((cycle % pool.length) + pool.length) % pool.length];
 
   const download = () => {
     const text = entries
@@ -29,6 +52,20 @@ export function KeepsakesPage() {
       <div>
         <h1 className="heading text-[2.2rem] sm:text-5xl">Keepsakes.</h1>
         <p className="mt-3 max-w-prose text-muted">Everything you’ve chosen to keep, plus a few things that are just for you.</p>
+        <div className={`surface mt-5 p-4 sm:p-5 ${isMidnight ? "tint-midnight" : "tint-blush"}`}>
+          <p className="chip mb-2">
+            {isMidnight ? (
+              <>
+                <Moon size={13} aria-hidden="true" /> 12:00 Night Note
+              </>
+            ) : (
+              <>
+                <Heart size={13} aria-hidden="true" /> A note for My Sweetudi
+              </>
+            )}
+          </p>
+          <p className="heading text-[1.2rem] leading-snug">{loveNote}</p>
+        </div>
       </div>
 
       <section aria-labelledby="mem-h">

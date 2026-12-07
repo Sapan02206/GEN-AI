@@ -1,3 +1,4 @@
+import type { Phase } from "../logic/time";
 import type { Letter, VisualStyle } from "../types";
 
 export interface LetterVariant {
@@ -10,12 +11,15 @@ export interface RotatingLetter {
   occasion: string;
   accent: VisualStyle;
   variants: LetterVariant[];
+  midnightVariants: LetterVariant[];
 }
 
 /**
- * The ten "Open when…" letters, each with multiple heartfelt variants that rotate
- * every 45 minutes alongside the rest of the site. Tokens like {name}, {nickname}
- * and {signoff} are filled in from src/config/personalization.ts.
+ * The ten "Open when…" letters.
+ * - Daytime / evening rotates through 8 distinct loving variants per letter (80 total)
+ *   so she doesn't see repeats every 45 minutes.
+ * - At 12:00 night (`phase === "midnight"`), each letter switches to special 12:00 AM
+ *   midnight love variants (30 total) written specifically for the late night hours.
  */
 export const rotatingLetters: RotatingLetter[] = [
   {
@@ -27,11 +31,11 @@ export const rotatingLetters: RotatingLetter[] = [
         title: "Right here with you, even offline",
         body: `My lovely Honeyy❤️❤️❤️
 
-If you’re opening this right now, it means you’re missing me, My Sweetudi💗, and I just want to wrap my arms around you and pull you close. Even if I’m offline or not available to reply this second, please never think you’re alone for even one moment — my heart is literally right there beside you🥹❤️.
+If you’re opening this right now, it means you’re missing me, My Sweetudi💗, and I wish I could pull you straight into a tight hug. Even if I’m offline or not available to reply this second, never think you’re alone — my heart is right there beside you🥹❤️.
 
-You are the one who filled that quiet, empty space in my life with real, genuine understanding. Knowing someone like you misses me makes me smile with the softest feeling in the world😍😍.
+Before you, something true and gentle was missing from my life. Knowing someone like you misses me makes me smile with the softest feeling in the world😍😍.
 
-Close your eyes for a few seconds, My Sweet Heart💗, put on a song you love, and feel me holding your hand. Save every tiny thing you want to tell me — the second I’m back, I want to hear all of it, My Queen 👸❤️❤️.
+Put on a song you like, take a deep breath, and feel me holding your hand, My Queen 👸❤️❤️.
 
 {signoff}`,
       },
@@ -39,11 +43,11 @@ Close your eyes for a few seconds, My Sweet Heart💗, put on a song you love, a
         title: "Offline on screen, never in my heart",
         body: `My sweet sweet Honey❤️❤️🥹
 
-I know how heavy it feels when you want to talk to me and my phone is quiet. Believe me, My Beautiful😍, being away or unavailable never means you slipped out of my mind. Not for a second.
+I know how quiet it feels when you want to talk to me and I’m away from my phone. Believe me, My Beautiful😍, being busy never means you slipped out of my mind for even one second.
 
-Even when the world keeps me busy or offline, a part of me is always sitting right next to you, smiling just thinking about how sweet and genuine you are💗💗. You are my Sweetudi, the one who understands even when words aren’t being sent right away.
+Even while I’m unavailable, a part of me is always sitting next to you, smiling just thinking about how sweet and genuine you are💗💗.
 
-Take a deep breath, My Sweet Heart❤️, hug your pillow tight and imagine it’s me. I’m still right here with you, always rooting for your smile🥰💋.
+Hug your pillow tight and pretend it’s me, My Sweet Heart❤️. I’m still right here with you, always loving you🥰💋.
 
 {signoff}`,
       },
@@ -51,11 +55,11 @@ Take a deep breath, My Sweet Heart❤️, hug your pillow tight and imagine it�
         title: "My heart never logs off",
         body: `Hey My Queen 👸❤️❤️
 
-If the distance or the silence feels a little too loud right now, read this slowly: I’m still right here with you, My lovely Honeyy💗🥹. Phones go offline, work and days get busy, but what I feel for you doesn’t have an off switch.
+If the silence feels a little too loud right now, read this slowly: I’m still right here with you, My lovely Honeyy💗🥹. Phones go offline and days get busy, but my love doesn’t have an off switch.
 
-Before you, I never thought someone could love and understand this deeply, this loyally. You proved me wrong in the sweetest way, My Sweetudi😍😍. Every single day with you makes my life feel special.
+You proved to me that genuine, loyal love is real in this generation, My Sweetudi😍😍. Every day with you makes my life special.
 
-Until I’m back in your messages, keep this little kiss 💋 and remember how deeply loved you are, My Sweet Heart❤️❤️❤️.
+Keep this little kiss 💋 until I’m back in your messages, My Sweet Heart❤️❤️❤️.
 
 {signoff}`,
       },
@@ -63,11 +67,97 @@ Until I’m back in your messages, keep this little kiss 💋 and remember how d
         title: "Counting the moments back to you",
         body: `My Beautiful {nickname}❤️❤️🥰
 
-Missing me just proves how real and special what we share is, My sweet Honeyy💗. I hate that I can’t always pick up the second you reach for me, so I left this letter here to sit with you instead.
+Missing me only shows how real what we have is, My sweet Honeyy💗. I left this letter here to sit with you whenever I can’t pick up right away.
 
-Though I’m not available right this minute, my thoughts still wander straight to you, My Sweetudi🥹❤️. You’re my best life partner, the loyal, warm-hearted girl who stays and understands through everything.
+Though I’m offline right this minute, my thoughts keep wandering straight back to you, My Sweetudi🥹❤️. You’re my best life partner — the loyal girl who understands everything.
 
-Drink a glass of water, play something comforting, and hold onto this: you are on my mind, in my heart, and completely loved right now💗💋❤️.
+Drink some water and hold onto this: you are deeply loved right now💗💋❤️.
+
+{signoff}`,
+      },
+      {
+        title: "Closer than any screen",
+        body: `My Sweetudi❤️❤️😍
+
+Distance and busy hours can keep my phone quiet, My lovely Honeyy💗, but they can never move me away from your heart.
+
+Whenever you miss me, look at how much love I tucked inside this space just for you🥹. You’re my Sweet Heart, my comfort, and my favourite person in the entire world❤️.
+
+Smile softly for me — I’m coming right back to you as soon as I’m free🥰💋.
+
+{signoff}`,
+      },
+      {
+        title: "A warm hug waiting here",
+        body: `My Queen 👸💗❤️
+
+I hate making my Sweetudi wait for a reply when she’s missing me🥹. So while I’m tied up right now, let these words wrap around you like my arms.
+
+You made my life feel full and special in ways nobody else ever could, My Beautiful😍😍. Even on quiet offline hours, you mean everything to me.
+
+Save all your little stories for me — I can’t wait to hear every single one, My lovely Honeyy❤️❤️💋.
+
+{signoff}`,
+      },
+      {
+        title: "In my thoughts all day",
+        body: `My Sweet Heart❤️❤️🥹
+
+Even when I’m away and can’t text, your name still pops into my head and makes me smile out of nowhere, My sweet sweet Honey💗.
+
+That’s what happens when you find someone genuinely sweet and loyal in this generation — someone like My Queen 👸😍😍.
+
+Be gentle with yourself until we talk next, My Sweetudi. My heart is right beside yours❤️🥰.
+
+{signoff}`,
+      },
+      {
+        title: "Never truly apart",
+        body: `My lovely Honeyy💗❤️
+
+Missing someone you love is a soft little ache, My Beautiful🥹. I wish I could drop everything and hug you right this second.
+
+Remember how we’ve always understood each other even through distance, fights, and tough days? Nothing changes that, My Sweetudi❤️❤️.
+
+Stay cozy, play your favourite music, and feel my love sitting right next to you, My Sweet Heart😍💋.
+
+{signoff}`,
+      },
+    ],
+    midnightVariants: [
+      {
+        title: "🌙 12:00 Night · Missing me under the moon",
+        body: `My lovely Honeyy🌙❤️❤️❤️
+
+It’s past 12:00 night, and if you’re missing me in the quiet dark right now, My Sweetudi🥹💗, come rest straight inside my heart.
+
+Midnight makes everything feel deeper and quieter, doesn’t it? Even if I’m offline or sleeping tonight, my love is wide awake wrapping itself around you like a warm blanket❤️❤️.
+
+Look at the dark ceiling and imagine my hand holding yours gently, My Sweet Heart😍. You are my Queen 👸, my midnight comfort, and my whole world. Close your eyes knowing I’m right beside you all night💋🥰.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · My heart stays awake with you",
+        body: `My Sweetudi🌙💗🥹
+
+If it’s 12:00 night and you wish I was texting you right now, My Beautiful❤️, please feel how close I am to you in spirit.
+
+You’re the loyal, sweet girl who proved to me that real understanding exists — and on quiet nights like this, I feel even more thankful for you😍😍.
+
+Put your phone down softly after this, My sweet sweet Honey❤️. Imagine me kissing your forehead 💋 and staying right next to your pillow until morning, My Queen 👸💗.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Never lonely in the dark",
+        body: `My Sweet Heart🌙❤️❤️
+
+No matter how late the clock gets tonight, My lovely Honeyy🥹, you are not alone under this sky.
+
+Even while I’m unavailable at 12:00 night, my thoughts and prayers sit right beside your bed keeping you safe and warm💗🥰. You made my life special in ways I’ll never stop thanking you for.
+
+Hug your blanket close, My Sweetudi😍, and pretend it’s me holding you tight till sunrise💋❤️.
 
 {signoff}`,
       },
@@ -82,11 +172,11 @@ Drink a glass of water, play something comforting, and hold onto this: you are o
         title: "Let me quiet those thoughts for you",
         body: `My Sweetudi❤️❤️🥹
 
-I can already picture your sweet head spinning with a hundred little scenarios right now. Come here, My lovely Honeyy💗 — let’s slow everything down together. Even if I’m offline right now, I’m right here holding your hand through this.
+I can picture your sweet head spinning with a hundred scenarios right now. Come here, My lovely Honeyy💗 — let’s slow everything down together. Even if I’m offline right now, I’m holding your hand through this.
 
-First: a scary thought is NOT the truth, My Sweet Heart❤️. When you feel tired or miss me, your mind starts painting dark pictures over blank spaces. Don’t believe those guesses over what you know is real between us.
+A scary thought is NOT the truth, My Sweet Heart❤️. When you feel tired or miss me, your mind paints dark pictures over empty spaces. Don’t trust anxious guesses over what is real between us.
 
-You’ve understood me through fights, pain, and messy days, and I love you so deeply for your genuine heart😍😍. If your worry is about us, ask me directly when I’m back — never argue with an imaginary fear alone, My Queen 👸💗.
+You’ve understood me through fights and pain, and I love your genuine heart deeply😍😍. Ask me directly when I’m back — never fight an imaginary fear alone, My Queen 👸💗.
 
 {signoff}`,
       },
@@ -94,11 +184,11 @@ You’ve understood me through fights, pain, and messy days, and I love you so d
         title: "You don’t have to carry it alone",
         body: `Hey My Sweet Heart💗❤️
 
-Stop and breathe with me for a moment, My lovely Honeyy🥹. Even when I’m away from my phone and can’t reassure you live, I’m still right here with you in spirit, telling you gently: you are safe, and you are deeply loved🥰.
+Stop and breathe with me for a second, My lovely Honeyy🥹. Even when I’m away from my phone and can’t reassure you live, I’m right here telling you gently: you are safe, and you are deeply loved🥰.
 
-Overthinking loves silence, and it tries to fill my quiet hours with doubts. Please don’t let it lie to you, My Beautiful😍. My silence is never anger and never distance in my heart — it’s just life keeping my hands busy for a bit.
+Overthinking tries to fill my quiet hours with doubts, My Beautiful😍. My silence is never anger — it’s just life keeping my hands busy for a bit.
 
-You only need to take care of the next ten minutes, My Sweetudi❤️. Try the ‘Slow down’ space, and save your real questions for me. I’m always glad to listen to you💗💋.
+Take care of only the next ten minutes, My Sweetudi❤️. Try the ‘Slow down’ page, and ask me any real question when I return💗💋.
 
 {signoff}`,
       },
@@ -106,11 +196,11 @@ You only need to take care of the next ten minutes, My Sweetudi❤️. Try the �
         title: "Real love over loud worries",
         body: `My sweet sweet Honey❤️❤️🥹
 
-Your mind is working overtime right now, isn’t it? Let me remind you of something true, My Queen 👸💗: you are the loyal, understanding, beautiful soul who made me believe in genuine love again. Nothing a random anxious thought whispers can erase that.
+Your brain is working overtime right now, isn’t it? Let me remind My Queen 👸💗 of what is true: you are the loyal, understanding, beautiful girl who made me believe in real love again. No anxious thought can change that.
 
-Even if I’m not available right this second, I haven’t gone anywhere in my heart❤️. Let the overthinking sit outside the door for a little while.
+Even if I’m unavailable right this second, I haven’t gone anywhere in my heart❤️.
 
-Put your shoulders down, take one slow breath, and trust what you’ve felt with me, My Sweetudi😍🥰. Everything is gentler than your thoughts are making it sound❤️❤️.
+Drop your shoulders, take one slow breath, and trust what you’ve felt with me, My Sweetudi😍🥰.
 
 {signoff}`,
       },
@@ -118,11 +208,95 @@ Put your shoulders down, take one slow breath, and trust what you’ve felt with
         title: "Close a few tabs, My Beautiful",
         body: `My lovely {nickname}💗❤️
 
-I wish I could be right in front of you to kiss your forehead 💋 and tell those noisy thoughts to hush. Since I’m offline right now, let these words hold you instead, My Sweetudi🥹❤️.
+I wish I could kiss your forehead 💋 and tell those noisy thoughts to hush. Since I’m offline right now, let these words hold you instead, My Sweetudi🥹❤️.
 
-You don’t have to figure out everything tonight or predict every outcome. Your heart cares deeply, which is why your brain gets loud — and honestly, I adore how deeply you care, My Sweet Heart😍😍.
+You don’t need to solve everything today or predict every tomorrow. Your heart cares deeply, which is why your mind gets loud — and I adore how deeply you care, My Sweet Heart😍😍.
 
-Just stay with right now, My Queen 👸. Drink some water, breathe slow, and remember I’m still right beside you even through the screen💗🥰.
+Drink water, breathe slow, and remember I’m right beside you, My Queen 👸💗🥰.
+
+{signoff}`,
+      },
+      {
+        title: "Stop guessing, My Sweetudi",
+        body: `My lovely Honeyy❤️❤️
+
+When your thoughts start inventing worst-case stories while I’m offline, pause right here, My Sweetudi🥹💗.
+
+Remember how many times we worked through hard conversations and came out closer? You don’t need to guess what’s in my heart — my heart is completely yours, My Beautiful😍.
+
+Park the worry in the journal for now and breathe easily, My Queen 👸❤️💋.
+
+{signoff}`,
+      },
+      {
+        title: "A gentle pause for your mind",
+        body: `Hey My Queen 👸💗
+
+Loud thoughts lie when you’re exhausted, My sweet Honeyy🥹. Just because a worry keeps repeating doesn’t make it real.
+
+Look at the truth you already know: I’m thankful for you, I adore your loyal soul, and you make my life special ❤️❤️.
+
+Let the noisy thoughts pass like clouds while I sit gently beside you, My Sweet Heart😍😍.
+
+{signoff}`,
+      },
+      {
+        title: "Breathe past the what-ifs",
+        body: `My Beautiful {nickname}🥹❤️
+
+Every time a ‘what if’ scares you today, replace it softly with: ‘what if he loves me even more than I think?’ Because I truly do, My Sweetudi💗🥰.
+
+Even when I can’t answer messages immediately, my care for you stays steady and warm❤️❤️.
+
+Unclench your jaw, take three slow breaths, and feel safe with me, My lovely Honeyy💋.
+
+{signoff}`,
+      },
+      {
+        title: "Your peace matters to me",
+        body: `My Sweet Heart❤️💗
+
+Don’t let overthinking steal the peace you deserve today, My Queen 👸🥹. You’re carrying enough without fighting imaginary problems too.
+
+Whenever you doubt anything between us while I’m offline, save the question for me — I’d always rather talk with love than have My Sweetudi hurting silently😍😍.
+
+Rest your mind a little right now, My sweet sweet Honey❤️❤️💋.
+
+{signoff}`,
+      },
+    ],
+    midnightVariants: [
+      {
+        title: "🌙 12:00 Night · Don’t trust midnight worries",
+        body: `My Sweetudi🌙❤️❤️🥹
+
+It’s 12:00 night, and late-night brains love turning small worries into giant monsters, My lovely Honeyy💗. Please don’t listen to what your tired mind whispers after midnight.
+
+Right now at 12:00 night, here is the only fact that matters: you are my loyal Queen 👸, my best life partner, and I adore you deeply❤️❤️.
+
+Put those loud thoughts down beside your bed until morning light, My Sweet Heart😍. Even offline tonight, I’m holding your hand through the dark💋🥰.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Hush that busy head",
+        body: `My lovely Honeyy🌙💗🥹
+
+Still awake overthinking at 12:00 night, My Beautiful❤️? Come rest your head right against my heart for a minute.
+
+Nothing gets fixed cleanly at midnight — everything looks ten times scarier in the dark. Whatever feels heavy right now, we’ll face it gently together in daylight😍😍.
+
+Breathe in slowly, drop your shoulders, and trust my love tonight, My Sweetudi👸❤️💋.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Safe in my heart tonight",
+        body: `My sweet sweet Honey🌙❤️❤️
+
+When 12:00 night brings lonely or anxious thoughts, remember who stood beside me through pain and fights and proved real love is true — YOU, My Queen 👸💗🥹.
+
+No midnight doubt is stronger than the bond we built. Let your mind rest tonight, My Sweet Heart🥰. I’m still right here with you till morning❤️💋.
 
 {signoff}`,
       },
@@ -137,11 +311,11 @@ Just stay with right now, My Queen 👸. Drink some water, breathe slow, and rem
         title: "No effort needed today, My Sweetudi",
         body: `My Sweetudi❤️❤️🥹
 
-Today feels heavy, doesn’t it? Come rest right here with me, My lovely Honeyy💗. Even if I’m offline or unreachable right now, please feel me sitting quietly beside you, asking nothing of you at all.
+Today feels heavy, doesn’t it? Come rest right here with me, My lovely Honeyy💗. Even if I’m offline or unreachable right now, feel me sitting quietly beside you, asking nothing of you at all.
 
-You don’t have to act cheerful, strong, or put-together for anyone — especially not for me, My Sweet Heart❤️. You’ve been so strong, so understanding, and so patient through so much. Today it’s okay to just breathe and be held softly.
+You don’t have to act cheerful or strong — especially not for me, My Sweet Heart❤️. Today it’s okay to just breathe and be held softly.
 
-Have a sip of water, put on something cozy, and let yourself be gentle with the girl I adore so much😍😍. I’m so grateful you’re in my life, My Queen 👸💗❤️.
+Drink a sip of water and be gentle with the girl I adore so much😍😍, My Queen 👸💗❤️.
 
 {signoff}`,
       },
@@ -149,11 +323,11 @@ Have a sip of water, put on something cozy, and let yourself be gentle with the 
         title: "When the day feels too heavy",
         body: `My lovely Honeyy💗🥹
 
-I’m really sorry today is weighing on your heart, My Beautiful❤️. If I could teleport right next to you, I’d pull you into the longest hug and let you rest your head on my shoulder without saying a single word.
+I’m sorry today is weighing on your heart, My Beautiful❤️. If I could teleport next to you right now, I’d pull you into the longest hug and let you rest on my shoulder without a single word.
 
-Even while I’m unavailable on my phone, my care for you is right here wrapped around you, My Sweet Heart🥰🥰. Low days don’t change how precious you are to me — you’re still my sweet sweet Honey, my best partner in everything❤️❤️.
+Even while I’m unavailable, my care wraps around you, My Sweet Heart🥰🥰. Low days don’t shrink how precious you are to me.
 
-If it feels like a lot to carry, lean on someone close to you in person too, okay? Be extra soft with yourself today, My Sweetudi💗💋.
+Be extra soft with yourself today, My Sweetudi💗💋.
 
 {signoff}`,
       },
@@ -161,11 +335,11 @@ If it feels like a lot to carry, lean on someone close to you in person too, oka
         title: "Just let me hold space for you",
         body: `My Queen 👸❤️🥹
 
-Low days are real and tiring, My lovely Honeyy💗, and you don’t have to explain why you feel this way. Sometimes your heart just gets exhausted from carrying too much at once.
+Low days are real and exhausting, My lovely Honeyy💗, and you don’t have to explain why you feel heavy.
 
-I’m still right there with you even when I’m offline, cheering softly for you and loving every piece of you — not only on your bright days, but on your quiet, tired days too😍😍❤️.
+I’m still right there with you even offline, cheering softly and loving every piece of you — not only on bright days, but on quiet, tired days too😍😍❤️.
 
-Do just one tiny kind thing for yourself right now, My Sweetudi🥰. You mean more to me than words can hold💗💗.
+Do just one tiny kind thing for yourself right now, My Sweetudi🥰💗.
 
 {signoff}`,
       },
@@ -173,11 +347,91 @@ Do just one tiny kind thing for yourself right now, My Sweetudi🥰. You mean mo
         title: "My heart is sitting next to yours",
         body: `My sweet {nickname}❤️❤️💗
 
-If tears or tiredness are visiting you today, let them come without judging yourself, My Sweet Heart🥹. The girl who has understood me through pain, fights, and hard moments deserves endless gentleness right back.
+If tears or tiredness visit today, let them come without judging yourself, My Sweet Heart🥹. You’ve understood me through pain and hard moments — you deserve endless gentleness right back.
 
-Even though I’m not available to call or text this moment, I haven’t left your side in spirit, My lovely Honeyy❤️❤️. Wrap yourself in a warm blanket and let today be slow.
+Even though I’m not available to call this moment, I haven’t left your side in spirit, My lovely Honeyy❤️❤️.
 
-You are so deeply cherished, My Beautiful😍👸. Rest your heart for a bit — I’m right here with you💗💋.
+Wrap up warm and rest your heart — I’m right here with you, My Beautiful😍👸💗💋.
+
+{signoff}`,
+      },
+      {
+        title: "Softness for My Beautiful",
+        body: `My Beautiful 😍❤️
+
+Some days take all your energy just to exist, My Sweetudi🥹💗. On those days, remember you never have to impress me or earn my love.
+
+You’re already my Queen 👸, my best partner, and my favourite person — even wrapped in a blanket doing nothing at all❤️❤️.
+
+Take things one tiny breath at a time, My lovely Honeyy🥰💋.
+
+{signoff}`,
+      },
+      {
+        title: "Even heavy days pass, My Queen",
+        body: `Hey My Sweet Heart💗🥹
+
+When your mood drops low and everything feels grey, lean gently on what’s true: you are deeply loved by someone who values every piece of your heart❤️.
+
+Even offline right now, I’m wishing I could hold your face in my hands and kiss away the sadness, My sweet Honeyy💋😍.
+
+Please rest and take care of yourself for me today, My Sweetudi❤️❤️.
+
+{signoff}`,
+      },
+      {
+        title: "Zero pressure from me",
+        body: `My lovely Honeyy❤️❤️🥹
+
+You don’t need to reply fast, smile for anyone, or fix everything today, My Queen 👸💗.
+
+Let the world slow down for an hour while you rest. Thank you for always being so strong and loyal — today let me be the quiet comfort holding you, My Beautiful😍😍❤️.
+
+{signoff}`,
+      },
+      {
+        title: "Still my brightest blessing",
+        body: `My sweet sweet Honey💗❤️
+
+A sad or tired day doesn’t make you weak, My Sweetudi🥹. It just means your gentle heart carried a lot recently.
+
+If it feels bigger than you can carry alone, talk to someone close in person too, okay? And know that even offline, my whole heart is wrapping you in love, My Sweet Heart👸❤️❤️🥰.
+
+{signoff}`,
+      },
+    ],
+    midnightVariants: [
+      {
+        title: "🌙 12:00 Night · Holding you through late sadness",
+        body: `My lovely Honeyy🌙❤️❤️🥹
+
+Feeling low at 12:00 night hurts extra quietly, My Sweetudi💗. Wish I was right beside your bed pulling you onto my chest so you wouldn’t have to cry or feel heavy alone.
+
+Even though I’m offline at midnight, please feel my love wrapped all around you right now❤️❤️. You mean everything to me, My Sweet Heart😍.
+
+Let tomorrow look after itself. Tonight at 12:00, just rest softly in my love, My Queen 👸💋💗.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · You don’t have to be strong tonight",
+        body: `My Sweetudi🌙💗😭
+
+If today ended heavy and it’s already 12:00 night, let go of holding everything together, My Beautiful❤️.
+
+You have understood my pain, stood beside me through fights, and loved me loyally — tonight let me quietly hold your heart in return🥹💗.
+
+Close your eyes softly, My sweet sweet Honey🥰. Tomorrow brings fresh light, and I’m right beside you through the night❤️❤️💋.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Soft warmth in the dark",
+        body: `My Queen 👸🌙❤️
+
+Midnight sadness lies by making you feel small and alone, My lovely Honeyy🥹. Never believe that for a second — you’re the brightest, most precious part of my life💗.
+
+Even offline at 12:00 night, I’m sending a quiet, endless hug straight to your heart😍😍. Rest gently tonight, My Sweet Heart❤️💋.
 
 {signoff}`,
       },
@@ -192,11 +446,11 @@ You are so deeply cherished, My Beautiful😍👸. Rest your heart for a bit —
         title: "Soft night, My Sweet Heart",
         body: `My lovely Honeyy🌙❤️❤️
 
-Still awake when the whole world is quiet? I wish I could be right next to you humming softly until your eyes got heavy, My Sweetudi🥹💗. Even though I’m offline tonight, my heart is keeping watch beside you.
+Still awake when the world is quiet? I wish I could be right next to you until your eyes got heavy, My Sweetudi🥹💗. Even though I’m offline tonight, my heart is keeping watch beside you.
 
-Lower your screen brightness now, My Sweet Heart❤️. Let your shoulders drop, unclench your jaw, and take three slow breaths — in for four, out for six.
+Lower your screen brightness now, My Sweet Heart❤️. Let your shoulders drop and breathe in for four, out for six.
 
-Nothing needs to be solved under the midnight ceiling, My Queen 👸. Rest counts even while sleep takes its time. Goodnight, My sweet sweet Honey🥰💋💗.
+Rest counts even while sleep takes its time. Goodnight, My sweet sweet Honey🥰💋💗.
 
 {signoff}`,
       },
@@ -204,11 +458,11 @@ Nothing needs to be solved under the midnight ceiling, My Queen 👸. Rest count
         title: "Under the same quiet sky",
         body: `My Sweetudi🌙💗🥹
 
-Look at the hour, My Beautiful😍 — your sweet mind is wide awake when it really deserves peace. Even if I’m asleep or offline right now, we’re still under the exact same night sky, and I’m sending all my warmth straight to your pillow❤️❤️.
+Look at the hour, My Beautiful😍 — your sweet mind is wide awake when it deserves peace. Even if I’m asleep or offline right now, we’re under the same sky and I’m sending warmth straight to your pillow❤️❤️.
 
-Set your phone face down after reading this, My lovely Honeyy. Let the thoughts wait until morning light — morning-you and I will handle anything together.
+Set your phone face down after reading this, My lovely Honeyy.
 
-Close your eyes gently, My Sweet Heart❤️. Imagine my hand resting softly over yours. Sweet dreams, My Queen 👸💗💋.
+Close your eyes gently, My Sweet Heart❤️. Sweet dreams, My Queen 👸💗💋.
 
 {signoff}`,
       },
@@ -216,11 +470,11 @@ Close your eyes gently, My Sweet Heart❤️. Imagine my hand resting softly ove
         title: "A quiet goodnight hug",
         body: `Hey My sweet sweet Honey🌙❤️❤️
 
-If sleep is playing hide-and-seek with you tonight, don’t fight it, My Sweetudi🥹. Just lie back comfortably, pull the blanket up to your chin, and pretend I’m right there hugging you close💗🥰.
+If sleep is playing hide-and-seek tonight, don’t fight it, My Sweetudi🥹. Pull the blanket up to your chin and pretend I’m hugging you close💗🥰.
 
-I’m so thankful for you — for your patience, your loyalty, and the peace you bring to my life😍. Now let me give a tiny bit of that peace back to you tonight.
+I’m so thankful for your patience, loyalty, and the peace you bring my life😍. Now let me give some peace back to you.
 
-Breathe slow, My Sweet Heart❤️. Rest your eyes, My Beautiful. I’m still right here with you through the night❤️❤️👸.
+Breathe slow, My Sweet Heart❤️. I’m still right here with you through the night❤️❤️👸.
 
 {signoff}`,
       },
@@ -228,11 +482,95 @@ Breathe slow, My Sweet Heart❤️. Rest your eyes, My Beautiful. I’m still ri
         title: "Leave the worries for morning",
         body: `My {nickname}🌙💗❤️
 
-Midnight makes little worries look giant, My lovely Honeyy🥹. Don’t trust what your tired mind whispers at this hour. Whatever feels messy right now will look softer once the sun comes up.
+Nighttime makes tiny worries look giant, My lovely Honeyy🥹. Whatever feels messy right now will look softer once the sun comes up.
 
-Even while I’m not available right now, my love for you stays awake and warm beside you, My Sweetudi❤️❤️. Let your eyes close slowly and give your body permission to rest.
+Even while I’m not available right now, my love stays awake beside you, My Sweetudi❤️❤️. Give your body permission to rest.
 
-Goodnight, My Sweet Heart💗, My Queen 👸😍. Talk to you soon, My sweet Honeyy💋.
+Goodnight, My Sweet Heart💗, My Queen 👸😍💋.
+
+{signoff}`,
+      },
+      {
+        title: "Closing your eyes gently",
+        body: `My Beautiful Queen 👸🌙❤️
+
+Let your forehead soften, unclench your teeth, and sink deep into your pillow, My lovely Honeyy💗.
+
+You worked hard just getting through today, and now you deserve softness, My Sweetudi🥹. Imagine me brushing your hair softly until you drift off😍.
+
+Goodnight, My sweet Honeyy❤️💋.
+
+{signoff}`,
+      },
+      {
+        title: "Cozy blanket, calm heart",
+        body: `My Sweet Heart🌙💗🥹
+
+Even when I can’t talk late into the night, my affection never sleeps on you, My Beautiful❤️.
+
+Leave tomorrow’s tasks for tomorrow morning — tonight belongs purely to rest and comfort, My Sweetudi🥰.
+
+Sending soft goodnight kisses 💋💋 across the dark to My Queen 👸❤️❤️.
+
+{signoff}`,
+      },
+      {
+        title: "Counting soft breaths",
+        body: `My lovely Honeyy🌙❤️
+
+Try counting down slowly from ten with every long exhale, My Sweetudi💗. No rush at all.
+
+Think of one peaceful moment with me and keep it behind your eyelids as you drift off, My Sweet Heart🥹😍.
+
+I’m right beside you in spirit all night, My Queen 👸❤️💋.
+
+{signoff}`,
+      },
+      {
+        title: "Dream of something sweet",
+        body: `My sweet sweet Honey🌙💗❤️
+
+Rest your eyes now, My Beautiful🥹. Even lying still with eyes closed restores your body gently.
+
+Remember how deeply you’re loved before you fall asleep, My Sweetudi😍🥰 — by someone so thankful to call you his best partner❤️❤️.
+
+{signoff}`,
+      },
+    ],
+    midnightVariants: [
+      {
+        title: "🌙 12:00 Night · Lullaby from my heart",
+        body: `My lovely Honeyy🌙❤️❤️🥹
+
+It’s past 12:00 night, My Sweetudi💗 — the world is silent and I’m sending all my warmth straight to your bed.
+
+If sleep won’t visit yet, don’t stress, My Sweet Heart❤️. Just lie warm under your blanket and imagine my arms wrapped gently around you, keeping every worry outside the door😍😍.
+
+Breathe slow, close your pretty eyes, and let 12:00 night carry only peace for My Queen 👸💋💗.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Watching over your sleep",
+        body: `My Beautiful🌙💗❤️
+
+Even if I’m offline at 12:00 night, my heart stays awake watching over My Sweetudi’s peace🥹.
+
+Lower your brightness, put your phone aside after this sentence, and feel three soft forehead kisses 💋💋💋 landing gently right now.
+
+Goodnight, My sweet sweet Honey😍 — rest peacefully knowing how endlessly you’re adored, My Queen 👸❤️❤️.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Soft dreams, My Sweet Heart",
+        body: `My Queen 👸🌙❤️❤️
+
+At 12:00 night, I’m whispering a quiet thank you to the stars for putting you in my life, My lovely Honeyy🥹💗.
+
+Let your body melt completely into the pillow now, My Sweetudi. Nothing needs your energy until morning.
+
+Sweetest midnight sleep, My Sweet Heart🥰💋❤️.
 
 {signoff}`,
       },
@@ -247,11 +585,11 @@ Goodnight, My Sweet Heart💗, My Queen 👸😍. Talk to you soon, My sweet Hon
         title: "I notice every single thing you do",
         body: `My Queen 👸❤️❤️🥹
 
-If the world made you feel overlooked today, listen to me right now, My lovely Honeyy💗: I see you. Even when I’m offline or busy, I never stop noticing how much heart, loyalty, and care you pour into everything.
+If the world made you feel overlooked today, listen to me right now, My lovely Honeyy💗: I see you. Even when I’m offline or busy, I never stop noticing how much heart, loyalty, and care you pour out.
 
-You are the rarest kind of girl in this generation — someone genuinely sweet, deeply understanding, who stays even when things hurt and loves without keeping score😍😍❤️. That is priceless to me, My Sweetudi.
+You’re the rarest kind of girl in this generation — sweet, understanding, and steady even when things hurt😍😍❤️.
 
-Never doubt how much you are valued by me, My Sweet Heart💗. You made my life special, and I’m endlessly thankful for you🥰💋.
+Never doubt how deeply you are valued by me, My Sweet Heart💗🥰💋.
 
 {signoff}`,
       },
@@ -261,9 +599,9 @@ Never doubt how much you are valued by me, My Sweet Heart💗. You made my life 
 
 It hurts when you give your whole heart and people act like it’s ordinary. Nothing about you is ordinary, My Beautiful🥹💗.
 
-I see all the quiet efforts you make, the patience you’ve shown even through fights and tough days, and the genuine love you carry❤️. In a world where real loyalty feels almost impossible to find, you proved me wrong every single day, My Queen 👸.
+I see all the quiet efforts you make, the patience you’ve shown through fights and hard days, and the real love you carry❤️.
 
-Though I’m away from my phone right now, let this remind you loudly: you are appreciated, admired, and treasured beyond words, My Sweet Heart💗❤️💋.
+Even offline right now, hear this loudly: you are treasured beyond words, My Sweet Heart💗❤️💋.
 
 {signoff}`,
       },
@@ -271,9 +609,9 @@ Though I’m away from my phone right now, let this remind you loudly: you are a
         title: "Thank you for being my best partner",
         body: `My lovely Honeyy💗🥹❤️
 
-Please don’t shrink your own worth just because someone else forgot to say thank you today, My Sweetudi. You deserve flowers, appreciation, and endless love — not once in a while, but every day😍😍.
+Don’t shrink your worth just because someone forgot to say thank you today, My Sweetudi. You deserve flowers, appreciation, and endless love every single day😍😍.
 
-You are my Sweet Heart❤️, my best life partner, the one who understands everything even when I fall short of words. I’m so proud of you and so thankful for every gentle thing you do, My Beautiful🥰.
+You are my Sweet Heart❤️, my best life partner, the one who understands everything even when I fall short of words.
 
 Even offline, I’m cheering for you and grateful for you always, My Queen 👸💗❤️❤️.
 
@@ -283,11 +621,87 @@ Even offline, I’m cheering for you and grateful for you always, My Queen 👸�
         title: "Never invisible to my heart",
         body: `My {nickname}❤️❤️👸
 
-On the days you feel taken for granted, open this and let it sink in, My sweet Honeyy🥹: you could never be invisible to me.
+On days you feel taken for granted, let this sink in, My sweet Honeyy🥹: you could never be invisible to me.
 
-Every little kindness, every time you understood me when things got painful, every bit of your sweet, loyal soul — I carry all of it with so much gratitude in my heart💗💗. You changed my life just by being you, My Sweetudi😍.
+Every kindness, every time you stayed and understood me, every piece of your loyal soul — I carry all of it with gratitude💗💗, My Sweetudi😍.
 
-Take a moment to celebrate yourself today, My Sweet Heart❤️. I’m right here loving and appreciating you, even from afar🥰💋.
+I’m right here appreciating and loving you, even from afar, My Sweet Heart❤️🥰💋.
+
+{signoff}`,
+      },
+      {
+        title: "Every small effort matters to me",
+        body: `My Beautiful 😍❤️
+
+Notice how often you show up for others quietly without asking for applause, My Sweetudi🥹💗? I notice it every single time.
+
+You’re not just sweet — you’re irreplaceable, My lovely Honeyy❤️❤️. Life feels richer simply because you exist inside mine.
+
+Treat yourself gently today, My Queen 👸💋.
+
+{signoff}`,
+      },
+      {
+        title: "My favourite blessing every day",
+        body: `My Sweet Heart💗🥹
+
+Maybe nobody clapped for everything you handled today, My sweet Honeyy❤️. So let me clap loudest for you right here 😍.
+
+Thank you for loving purely, forgiving kindly, and sticking around when things weren’t easy. You’re truly one in a billion, My Sweetudi👸❤️❤️.
+
+{signoff}`,
+      },
+      {
+        title: "Deeply grateful for your heart",
+        body: `Hey My Queen 👸❤️❤️
+
+If today left you feeling unthanked, borrow my gratitude right now, My lovely Honeyy🥹💗.
+
+You proved me wrong about loyalty in this generation and showed me what genuine love feels like😍. I never take your sweet heart lightly, My Beautiful🥰💋.
+
+{signoff}`,
+      },
+      {
+        title: "You deserve the brightest flowers",
+        body: `My Sweetudi💗😍
+
+Every ounce of patience, warmth, and loyalty you give counts massively, My sweet sweet Honey❤️.
+
+Even while I’m offline and can’t hand you real flowers this minute, I’m endlessly thankful to call you My Sweet Heart and my best partner🥹👸❤️❤️.
+
+{signoff}`,
+      },
+    ],
+    midnightVariants: [
+      {
+        title: "🌙 12:00 Night · Thankful for you before sleep",
+        body: `My Queen 👸🌙❤️❤️
+
+At 12:00 night, before the day ends, I want My lovely Honeyy to hear what nobody said loud enough today: THANK YOU 🥹💗.
+
+Thank you for every fight you understood, every quiet sacrifice, and every drop of loyalty you’ve shown me❤️❤️. In this whole generation, there is nobody as genuine as My Sweetudi😍.
+
+Sleep knowing you are deeply appreciated and cherished tonight, My Sweet Heart💋🥰.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · You matter more than words",
+        body: `My sweet sweet Honey🌙💗🥹
+
+Don’t end this 12:00 night feeling unseen, My Beautiful❤️. Every single thing you do with your pure heart stays locked inside mine with gratitude😍😍.
+
+You’re my best life partner, My Sweetudi — never ordinary, never overlooked by me, My Queen 👸❤️💋.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Midnight gratitude for My Sweet Heart",
+        body: `My lovely Honeyy🌙❤️💗
+
+If today felt thankless, let 12:00 night wash that feeling away, My Sweet Heart🥹.
+
+I see you, I admire you, and I’m endlessly thankful for the way you love and stay ❤️❤️. Rest easy tonight, My Beautiful👸🥰💋.
 
 {signoff}`,
       },
@@ -302,14 +716,14 @@ Take a moment to celebrate yourself today, My Sweet Heart❤️. I’m right her
         title: "Mandatory smile delivery for My Sweetudi",
         body: `URGENT LOVE NOTICE FOR MY LOVELY HONEYY ❤️❤️❤️💋
 
-Even though I’m offline right now, I have officially dispatched an emergency smile mission directly to My Sweetudi’s face😍😍:
+Even though I’m offline right now, I sent an emergency smile mission directly to My Sweetudi’s face😍😍:
 
-1. One dramatic, adorable smile from My Queen 👸 (yes, right now, I can see you trying not to!).
+1. One cute smile from My Queen 👸 (yes, right now!).
 2. A giant imaginary squeeze from me 💗💗.
-3. Three kisses 💋💋💋 delivered straight to your cheeks.
-4. A reminder that you are literally the sweetest, cutest human being in this entire generation🥹❤️.
+3. Three kisses 💋💋💋 straight to your cheeks.
+4. A reminder that you are the sweetest, cutest girl in this whole generation🥹❤️.
 
-No advice here, My Sweet Heart — just me trying to make my favourite person giggle even when I’m not right next to her🥰🥰.
+No lectures here — just me making my favourite person giggle even from offline mode🥰🥰.
 
 {signoff}`,
       },
@@ -317,11 +731,11 @@ No advice here, My Sweet Heart — just me trying to make my favourite person gi
         title: "Stealing a giggle from My Queen",
         body: `Hey My sweet sweet Honey😍😍❤️
 
-If I’m not available to tease you and make you laugh in person right now, let this silly letter do my job for two minutes, My Sweetudi💗!
+If I’m not available to tease you in person right now, let this silly note do my job for two minutes, My Sweetudi💗!
 
-Fun fact: scientists (actually just me) have confirmed that My Beautiful’s smile is 1000% brighter than the sun and medically improves my entire day instantly🥹❤️. Also, you owe me at least one cute smile right after reading this sentence!
+Verified fact: My Beautiful’s smile is 1000% brighter than the sun and instantly fixes my entire mood🥹❤️. Also, you owe me one cute smile right now!
 
-Did it work? Even a tiny corner-of-the-mouth smile counts, My Queen 👸🥰. Sending you a thousand hugs and kisses even from offline mode ❤️❤️💋💋.
+Sending endless virtual hugs and kisses from offline land ❤️❤️💋💋.
 
 {signoff}`,
       },
@@ -329,11 +743,11 @@ Did it work? Even a tiny corner-of-the-mouth smile counts, My Queen 👸🥰. Se
         title: "Your daily dose of sweetness",
         body: `My Sweet Heart❤️❤️🥰
 
-Plot twist: I’m busy/offline right now and STILL plotting ways to make my lovely Honeyy smile! That’s how obsessed I am with your happiness, My Sweetudi😍💗.
+Plot twist: I’m busy right now and STILL plotting ways to make my lovely Honeyy smile! That’s how obsessed I am with your happiness, My Sweetudi😍💗.
 
-Right now, I want you to wiggle your shoulders, take a sip of something yummy, and remember how adorable you look when you’re happy🥹❤️. You’re my Queen 👸, my comfort, and my favourite notification even when I can’t check my phone yet.
+Wiggle your shoulders, sip something tasty, and remember how adorable you look when you’re happy🥹❤️, My Queen 👸.
 
-Go treat yourself to a little snack or your favourite song, My Beautiful💗💋. Keep that pretty smile on for me!
+Keep that gorgeous smile on for me, My Beautiful💗💋!
 
 {signoff}`,
       },
@@ -341,11 +755,88 @@ Go treat yourself to a little snack or your favourite song, My Beautiful💗💋
         title: "Official Honeyy Happiness Alert",
         body: `My lovely {nickname}😍❤️❤️
 
-Attention My Sweetudi!! Your smile is currently overdue and your boyfriend is filing a sweet complaint from offline land💗🥹.
+Attention My Sweetudi!! Your smile is currently overdue and your boyfriend is filing a cute complaint from offline land💗🥹.
 
-Please restore one (1) gorgeous smile immediately, paired with a cozy blanket and zero stress. Remember: you’re the cute, loyal, magical girl who stole my heart completely and still makes me grin like an idiot just thinking about you🥰❤️.
+Please restore one gorgeous smile immediately, paired with zero stress. Remember: you’re the loyal, magical girl who stole my whole heart🥰❤️.
 
-Sending endless virtual forehead kisses 💋💋💋 and staying right beside you in heart, My Queen 👸💗.
+Sending forehead kisses 💋💋💋 and staying right beside you, My Queen 👸💗.
+
+{signoff}`,
+      },
+      {
+        title: "The cutest girl in this generation",
+        body: `Hey My Beautiful 😍💗
+
+Quick question: why is My Sweet Heart so ridiculously cute even when she’s trying to look serious 😂❤️?
+
+Don’t fight it — smile a little right now! Even when I’m unavailable, thinking about your giggle makes my day ten times brighter, My Sweetudi🥹💋.
+
+{signoff}`,
+      },
+      {
+        title: "Boyfriend joke delivery",
+        body: `My sweet Honeyy ❤️❤️😂
+
+What do you call a Queen 👸 who is loyal, sweet, gorgeous, and stole my whole heart? My Sweetudi 😍💗!
+
+Okay okay, corny line — but admit it, at least the corner of your mouth moved up a tiny bit 🥹💋! Love you endlessly, My Beautiful❤️.
+
+{signoff}`,
+      },
+      {
+        title: "Snack & cuddle prescription",
+        body: `My Queen 👸💗❤️
+
+Doctor Boyfriend has officially prescribed My lovely Honeyy:
+- 1 yummy snack 🍫
+- 5 minutes wrapped in a blanket 🛋️
+- 100 imaginary kisses 💋💋💋
+
+Follow instructions immediately while I’m offline, My Sweetudi 😍🥹!
+
+{signoff}`,
+      },
+      {
+        title: "Smiling just thinking of you",
+        body: `My Sweet Heart ❤️🥰
+
+Fun truth: half the time I’m smiling randomly during the day, it’s literally because a cute memory of My Beautiful popped into my head 😍💗.
+
+Now it’s your turn to smile back at me across the screen, My sweet sweet Honey 🥹💋❤️!
+
+{signoff}`,
+      },
+    ],
+    midnightVariants: [
+      {
+        title: "🌙 12:00 Night · Midnight giggle delivery",
+        body: `My lovely Honeyy🌙😍❤️❤️
+
+Psst… it’s 12:00 night and I’m sneaking a cute smile straight onto My Sweetudi’s face under the blankets 🥹💗!
+
+Warning: smiling after midnight while reading a message from your boyfriend makes you 10x cuter instantly 💋💋.
+
+Now smile for me once, hug your pillow, and rest happy, My Queen 👸❤️🥰.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Cute midnight tax",
+        body: `My Sweet Heart🌙😍💋
+
+Official 12:00 night rule: before going to sleep, My Beautiful must pay a tax of one (1) tiny giggle and two (2) cozy yawns 😂💗.
+
+In exchange, I owe My Sweetudi a lifetime of forehead kisses and cuddles ❤️❤️🥹. Deal, My Queen 👸?
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Sweetest face in the moonlight",
+        body: `My sweet sweet Honey🌙❤️😍
+
+Even under 12:00 night shadows, your smile is still my favourite sight on earth, My Sweetudi 💗🥹.
+
+Sending sneaky midnight cheek kisses 💋💋💋 until your eyes get sleepy, My Beautiful ❤️❤️!
 
 {signoff}`,
       },
@@ -360,11 +851,9 @@ Sending endless virtual forehead kisses 💋💋💋 and staying right beside yo
         title: "Your feelings are safe with me",
         body: `My lovely Honeyy❤️❤️
 
-First: you’re completely allowed to be angry, My Sweetudi💗. I never want you to swallow your feelings or pretend everything is sweet when something genuinely hurt or frustrated you.
+You’re completely allowed to be angry, My Sweetudi💗. I never want you swallowing hurt or pretending everything is fine when something bothered you.
 
-Even if I’m offline right now and can’t hear your voice this second, I’m still right here on your side, My Sweet Heart🥹. Take a breath before sending anything in the heat of the moment, and let your shoulders drop a little.
-
-If what made you mad is something *I* did, tell me honestly when I’m back, My Queen 👸❤️. We’ve survived hard moments because we understand each other — I’d always rather hear your truth than lose your peace💗🥰.
+Even if I’m offline right now, I’m still on your team, My Sweet Heart🥹. Take a breath before texting in anger, and if it was something *I* did, tell me honestly when I’m back, My Queen 👸❤️.
 
 {signoff}`,
       },
@@ -372,11 +861,9 @@ If what made you mad is something *I* did, tell me honestly when I’m back, My 
         title: "Take a breath with me, My Queen",
         body: `Hey My Sweet Heart💗❤️
 
-I can feel how fired up or hurt you are right now, My Beautiful🥹. Let it out safely — write down every unfiltered word in Keepsakes if you need to, splash cool water on your face, and breathe slowly.
+I can feel how upset or hurt you are right now, My Beautiful🥹. Let it out safely — write unfiltered thoughts in Keepsakes if you need to, splash cool water on your face, and breathe slowly.
 
-Even when I’m unavailable right now, I care deeply about whatever upset you, My Sweetudi❤️. Your heart is so genuine and loyal; when you get angry, it’s because something mattered to you.
-
-When you’re ready, talk to me — I’m always here to listen, understand, and fix things together, My lovely Honeyy😍😍💗.
+Even when I’m unavailable, I care deeply about what upset My Sweetudi❤️. Talk to me when you’re ready — I want to listen and understand😍😍💗.
 
 {signoff}`,
       },
@@ -384,11 +871,9 @@ When you’re ready, talk to me — I’m always here to listen, understand, and
         title: "We’re a team, even on stormy days",
         body: `My sweet sweet Honey❤️❤️🥹
 
-Remember who we are, My Queen 👸: we’ve faced fights, hurt feelings, and tough moments before, and every single time, understanding and real love won💗. Being angry right now doesn’t change how deeply I love you.
+Remember who we are, My Queen 👸: we’ve faced fights and hurt feelings before, and every time, genuine understanding won💗. Anger right now doesn’t change how deeply I love you.
 
-Take ten quiet minutes away from whatever triggered this, My Sweetudi. Though I’m offline right this second, I’m right there holding space for you, waiting calmly until we can talk it through with love❤️.
-
-Your peace matters to me so much, My Beautiful😍🥰. Breathe, and let me hear your heart when I’m back💗💋.
+Step back for ten quiet minutes, My Sweetudi. Even offline, I’m waiting calmly to hear your heart with love❤️🥰💋.
 
 {signoff}`,
       },
@@ -396,11 +881,85 @@ Your peace matters to me so much, My Beautiful😍🥰. Breathe, and let me hear
         title: "Don’t carry the fire alone",
         body: `My {nickname}💗❤️
 
-Anger gets loud because something inside wants to be heard and respected, My lovely Honeyy. I respect your feelings — always have, always will, My Sweet Heart🥹❤️.
+Anger shows up when something inside wanted to be respected, My lovely Honeyy. I respect your feelings — always have, always will, My Sweet Heart🥹❤️.
 
-Let the sharp wave pass first before deciding anything. Drink cold water, step away from the screen for five minutes, and know that even offline, I’m still standing right beside my Sweetudi😍😍.
+Let the sharp wave pass first, drink cold water, and remember I’m standing beside My Sweetudi😍😍.
 
-No fight or bad mood is bigger than the genuine bond we share, My Queen 👸💗❤️.
+No fight is bigger than our genuine bond, My Queen 👸💗❤️.
+
+{signoff}`,
+      },
+      {
+        title: "I’d rather hear your truth",
+        body: `My Beautiful ❤️🥹
+
+Even if we disagreed or something hurt badly, My Sweetudi💗, I will always choose listening to your honest feelings over silent distance.
+
+Take five slow breaths so your chest loosens up first, My lovely Honeyy. When we talk, my goal is never to win against you — it’s always to understand you ❤️❤️.
+
+{signoff}`,
+      },
+      {
+        title: "Cool water, calm heart",
+        body: `My Queen 👸💗
+
+Before acting on anger, pause for a short walk or cold water, My sweet Honeyy❤️.
+
+You’re my best life partner, My Sweet Heart🥹 — your peace matters way more to me than any argument. I’m still right here with you even offline 😍💋.
+
+{signoff}`,
+      },
+      {
+        title: "Through fights, we still choose us",
+        body: `My Sweetudi❤️❤️🥹
+
+We’ve already proven we don’t break easily over fights or pain, My lovely Honeyy💗. You stayed and understood so much, and I’m committed to understanding you too❤️.
+
+Breathe through this storm gently, My Beautiful — I’m right on your side 😍👸.
+
+{signoff}`,
+      },
+      {
+        title: "Hold the sharp words, keep the truth",
+        body: `My sweet sweet Honey💗❤️
+
+It’s okay to feel furious right now, My Sweet Heart🥹. Just protect your own peace by waiting a few minutes before replying to anyone.
+
+Whenever you’re ready to talk to me, my ears and my heart are wide open for My Queen 👸❤️❤️💋.
+
+{signoff}`,
+      },
+    ],
+    midnightVariants: [
+      {
+        title: "🌙 12:00 Night · Don’t sleep angry alone",
+        body: `My lovely Honeyy🌙❤️❤️🥹
+
+Going into 12:00 night feeling angry or hurt feels awful, My Sweetudi💗. If I’m offline right now and couldn’t soothe this live, I’m so sorry.
+
+Please don’t carry burning anger into sleep, My Sweet Heart❤️. Take five deep breaths, drink cool water, and remember: no fight ever changes how much I adore My Queen 👸😍😍.
+
+We’ll talk softly with love in the morning, My Beautiful💋💗.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Peace before you sleep",
+        body: `My Sweetudi🌙💗😭
+
+Even if we argued or something hurt today, at 12:00 night I still want nothing more than your heart feeling safe and loved❤️❤️.
+
+Set the sharp feelings down beside your bed until daylight, My sweet sweet Honey🥹. You’re still my best partner and my Queen 👸🥰. Rest gently tonight💋.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Choosing love at midnight",
+        body: `My Sweet Heart🌙❤️💗
+
+Midnight makes hurt feel ten times sharper, My lovely Honeyy🥹. Breathe slow and let 12:00 night cool down the storm inside your chest.
+
+Remember how many hard moments we already survived with understanding ❤️❤️. I’m right beside you tonight, My Beautiful👸💋.
 
 {signoff}`,
       },
@@ -415,11 +974,9 @@ No fight or bad mood is bigger than the genuine bond we share, My Queen 👸💗
         title: "Look at yourself through my eyes",
         body: `My Beautiful Queen 👸❤️❤️🥹
 
-If you’re doubting yourself right now, borrow my eyes for one minute, My lovely Honeyy💗. Look at the person I see: someone endlessly sweet, strong through painful days, loyal in a generation where loyalty is rare, and capable of loving with her whole heart😍😍.
+Whenever you doubt yourself, borrow my eyes for a minute, My lovely Honeyy💗: I see someone sweet, strong through painful days, loyal in a rare generation, and loving with her whole heart😍😍.
 
-Even when I’m offline and can’t remind you out loud, please remember how much I believe in you, My Sweetudi❤️. Doubt only talks loud because you care so much about doing well.
-
-You’ve already overcome things you once thought would break you, My Sweet Heart🥰. Keep going — I’m right behind you cheering with all my heart💗❤️❤️.
+Even offline, I believe in you endlessly, My Sweetudi❤️. Keep going — I’m cheering right behind you, My Sweet Heart🥰💗❤️❤️.
 
 {signoff}`,
       },
@@ -427,11 +984,9 @@ You’ve already overcome things you once thought would break you, My Sweet Hear
         title: "You are stronger than your doubts",
         body: `My sweet sweet Honey💗🥹
 
-Self-doubt is such a liar, My Sweetudi❤️. It zooms in on every tiny flaw and hides all the amazing things you’ve carried with grace.
+Self-doubt is a liar, My Sweetudi❤️. It hides all the incredible things you’ve carried with grace.
 
-Do you know how rare and strong you are, My Beautiful😍? You proved to me that genuine, steadfast love is real! Anyone with a heart as courageous and steady as yours can handle whatever is sitting in front of you today, My Queen 👸❤️.
-
-Even though I’m not available right this second, my belief in you doesn’t blink for a moment💗🥰. Take the next tiny step — I’m right here with you💋❤️.
+You proved to me that genuine, steady love is real, My Beautiful😍! Anyone with a heart as courageous as yours can handle whatever sits in front of you today, My Queen 👸❤️💗🥰.
 
 {signoff}`,
       },
@@ -439,11 +994,9 @@ Even though I’m not available right this second, my belief in you doesn’t bl
         title: "My favourite person, even on shaky days",
         body: `Hey My Sweet Heart❤️❤️🥹
 
-You don’t need to feel 100% confident to keep moving forward, My lovely Honeyy💗. Half the bravest moments in life happen with shaky hands and a nervous heart.
+You don’t need 100% confidence to take the next step, My lovely Honeyy💗. Brave things are done with shaky hands all the time.
 
-Remember: you are my best life partner, the girl who understands everything and stands tall even when things hurt😍❤️. I’m endlessly proud of who you are, My Sweetudi — not just when you win, but while you’re trying.
-
-Even offline, I’m right there in your corner, holding your hand, My Queen 👸💗🥰.
+Remember you are my best life partner, the girl who stands tall even when things hurt😍❤️. Even offline, I’m right in your corner holding your hand, My Queen 👸💗🥰.
 
 {signoff}`,
       },
@@ -451,11 +1004,85 @@ Even offline, I’m right there in your corner, holding your hand, My Queen 👸
         title: "Evidence of how amazing you are",
         body: `My {nickname}💗❤️🥹
 
-Whenever your mind tells you “I’m not good enough,” remember this from me, My lovely Honeyy: you are more than enough — in fact, you’re everything I ever hoped existed and thought was impossible to find😍😍.
+When your mind says “I’m not good enough,” hear this from me, My lovely Honeyy: you are everything I ever hoped existed and doubted I’d find😍😍.
 
-Write down three hard things you already survived, My Sweetudi. Look at that list. That’s who you really are: resilient, warm, and unstoppable when it counts, My Sweet Heart❤️❤️.
+Look back at three hard things you already survived, My Sweetudi. That’s who you really are: resilient and unstoppable, My Sweet Heart❤️❤️.
 
-I’m proud of you today and always, My Queen 👸💗💋.
+Proud of you always, My Queen 👸💗💋.
+
+{signoff}`,
+      },
+      {
+        title: "My belief in you never blinks",
+        body: `My Sweetudi ❤️🥹
+
+You underestimate yourself so often, My lovely Honeyy💗, while I sit here in awe of how softly and strongly you handle life.
+
+Even when I’m unavailable to hype you up right now, remember I’m proud of you — of your heart, your mind, and your courage, My Beautiful😍😍❤️.
+
+{signoff}`,
+      },
+      {
+        title: "You are more than enough",
+        body: `My Queen 👸💗❤️
+
+Stop measuring yourself harshly, My sweet Honeyy🥹. Being imperfect doesn’t shrink your worth — you’re already extraordinary just being yourself 😍.
+
+Take one small step with kindness today, My Sweet Heart❤️🥰.
+
+{signoff}`,
+      },
+      {
+        title: "Doubt hates real proof",
+        body: `My Beautiful 😍❤️
+
+Write down two times people leaned on you and you showed up with care, My Sweetudi💗. Remember how you showed up for us too?
+
+That loyal, steady strength lives inside you every single day, My lovely Honeyy🥹👸❤️.
+
+{signoff}`,
+      },
+      {
+        title: "Always cheering for My Sweetudi",
+        body: `My Sweet Heart ❤️💗
+
+Even on days your knees shake and you feel unsure, my whole heart is backing you proudly, My sweet sweet Honey🥹😍.
+
+You’ve got this, My Queen 👸 — and even if you stumble, my love stays right beside you❤️❤️💋.
+
+{signoff}`,
+      },
+    ],
+    midnightVariants: [
+      {
+        title: "🌙 12:00 Night · Doubt shrinks in morning light",
+        body: `My Beautiful Queen 👸🌙❤️❤️
+
+At 12:00 night, self-doubt loves whispering lies when you’re already tired, My lovely Honeyy🥹💗. Don’t believe midnight criticism for even a second.
+
+Look at who you are to me: the girl who made my life special, who understood pain and stood loyal when others wouldn’t❤️❤️.
+
+Sleep peacefully tonight knowing how deeply I believe in My Sweetudi😍💋🥰.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Enough just as you are",
+        body: `My Sweet Heart🌙💗🥹
+
+Before you close your eyes at 12:00 night, hear this clearly, My sweet Honeyy❤️: you did enough today. You are enough today.
+
+Even offline right now, I’m so proud to love someone as genuine as My Beautiful👸😍😍. Let tomorrow wait calmly until sunrise💋.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Resting proud, My Sweetudi",
+        body: `My lovely Honeyy🌙❤️💗
+
+Leave every harsh thought about yourself outside tonight, My Sweetudi🥹. You carry a rare, golden soul in this generation ❤️❤️.
+
+Wrap up warm and sleep knowing your partner admires every piece of you, My Queen 👸🥰💋.
 
 {signoff}`,
       },
@@ -470,11 +1097,11 @@ I’m proud of you today and always, My Queen 👸💗💋.
         title: "One tiny step, My Queen",
         body: `My lovely Honeyy❤️❤️😍
 
-Zero pressure to move mountains right now, My Sweetudi💗. Even when you feel completely drained, just take the smallest possible first step — open one page, put away one thing, give it five gentle minutes.
+Zero pressure to move mountains right now, My Sweetudi💗. Take just the smallest first step — open one page, put away one thing, give it five gentle minutes.
 
-Even though I’m offline right now, picture me standing right behind you with my hands on your shoulders cheering, “You’ve got this, My Queen 👸🥹❤️!”
+Even though I’m offline right now, picture me cheering right behind you, “You’ve got this, My Queen 👸🥹❤️!”
 
-And if your body is truly begging for rest today, listen to it kindly, My Sweet Heart. You’re my best partner, and I want you cared for — not burnt out🥰💗💋.
+And if your body truly needs rest, listen kindly, My Sweet Heart🥰💗💋.
 
 {signoff}`,
       },
@@ -482,11 +1109,11 @@ And if your body is truly begging for rest today, listen to it kindly, My Sweet 
         title: "Cheering for you from right here",
         body: `Hey My sweet sweet Honey💗❤️
 
-Waiting for motivation to magically appear is exhausting, My Beautiful😍! Start tiny instead — just five minutes on whatever’s in front of you, and stop if you’re genuinely tired.
+Start tiny instead of waiting for energy to appear, My Beautiful😍! Five minutes on whatever sits in front of you, and pause if you’re tired.
 
-I admire how hard you try even on low-energy days, My Sweetudi🥹❤️. Just knowing you’re doing your best makes me so proud to call you my Sweet Heart, my Queen 👸.
+Just knowing you’re trying makes me so proud to call you My Sweet Heart and My Queen 👸🥹❤️.
 
-Though I’m away from my phone right now, I’m still your biggest fan, clapping quietly for every tiny step you take❤️❤️🥰.
+Offline or online, I’m always your biggest fan❤️❤️🥰.
 
 {signoff}`,
       },
@@ -494,11 +1121,11 @@ Though I’m away from my phone right now, I’m still your biggest fan, clappin
         title: "Small steps still count, My Sweetudi",
         body: `My Sweetudi❤️❤️🥹
 
-You don’t have to finish everything in one hour, My lovely Honeyy💗. Shrink the task down until it feels easy to touch, and be on your own side while you do it.
+You don’t need to finish everything in one sitting, My lovely Honeyy💗. Shrink the task until it feels easy to touch, and stay kind to yourself.
 
-Remember how you kept showing up for us even when things felt difficult? You have that same quiet strength inside you for everything else too, My Beautiful😍😍.
+You’ve already shown how loyal and steady you are in life and love, My Beautiful😍😍.
 
-Keep going softly, My Sweet Heart❤️. I’m still right here with you in spirit, proud of every bit of effort you give, My Queen 👸💗💋.
+I’m right here cheering softly for every step, My Queen 👸💗💋.
 
 {signoff}`,
       },
@@ -506,11 +1133,85 @@ Keep going softly, My Sweet Heart❤️. I’m still right here with you in spir
         title: "You’ve got my whole heart backing you",
         body: `My {nickname}💗❤️
 
-If energy is low today, take a sip of water, stretch your arms, and pick just ONE small thing to begin, My lovely Honeyy🥹. Five minutes is already a win.
+Sip some water, stretch your shoulders, and pick just ONE small thing to begin, My lovely Honeyy🥹. Five minutes is already a win.
 
-Even when I’m unavailable to hype you up on call right now, know that my heart is right beside you pushing away the overwhelm, My Sweetudi❤️❤️.
+Even when I’m unavailable right now, my heart is right beside you pushing away overwhelm, My Sweetudi❤️❤️.
 
-Do what you can with kindness, My Queen 👸😍, and let the rest wait calmly. Always proud of you, My Sweet Heart🥰💗.
+Always proud of you, My Sweet Heart, My Queen 👸😍🥰💗.
+
+{signoff}`,
+      },
+      {
+        title: "Five gentle minutes for me",
+        body: `My Beautiful 😍❤️
+
+Forget the giant to-do list for a second, My Sweetudi💗. Just give the easiest tiny piece five calm minutes right now, and celebrate doing it!
+
+Even offline, I’m smiling thinking how capable My lovely Honeyy is 🥹❤️💋.
+
+{signoff}`,
+      },
+      {
+        title: "Pace yourself kindly",
+        body: `My Queen 👸💗🥹
+
+Rest isn’t laziness, My sweet Honeyy❤️ — sometimes recharging is the smartest thing you can do.
+
+Do one gentle bit when ready, and never forget how proud I am of My Sweet Heart every single day😍😍.
+
+{signoff}`,
+      },
+      {
+        title: "I believe in your spark",
+        body: `My lovely Honeyy ❤️❤️
+
+Look how far you’ve already come, My Sweetudi💗. Even on slow days, your quiet effort builds something wonderful.
+
+Take one small step now — I’m holding your hand in spirit, My Beautiful🥹👸❤️.
+
+{signoff}`,
+      },
+      {
+        title: "Progress over perfection",
+        body: `My sweet sweet Honey 💗😍
+
+Half-done beats zero, and gentle beats stressed, My Sweetudi🥹. Do what you reasonably can today and leave the rest peacefully.
+
+Sending hugs and kisses for every tiny win, My Queen 👸❤️❤️💋.
+
+{signoff}`,
+      },
+    ],
+    midnightVariants: [
+      {
+        title: "🌙 12:00 Night · Permission to stop for tonight",
+        body: `My lovely Honeyy🌙❤️❤️🥹
+
+If you’re looking for motivation at 12:00 night, let me lovingly tell My Sweetudi the truth: it’s okay to STOP for tonight and rest 💗!
+
+Unless something is genuinely urgent, your tired eyes deserve sleep more than a checklist, My Sweet Heart❤️. Morning-you will move twice as fast after rest 😍.
+
+Close the books or screen soon, My Queen 👸 — I’m proud of you already💋🥰.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · One tiny finish, then sleep",
+        body: `My Beautiful🌙💗❤️
+
+If you must finish one last thing at 12:00 night, My Sweetudi🥹, keep it tiny — ten calm minutes, sip water, and then straight under the blankets!
+
+Even offline at midnight, I’m cheering softly beside you, My sweet sweet Honey😍👸❤️.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Rest is tonight’s win",
+        body: `My Queen 👸🌙❤️💗
+
+At 12:00 night, taking care of your sweet self IS the biggest achievement, My lovely Honeyy🥹.
+
+Wrap up whatever can finish in five minutes, park the rest for morning, and let my love tuck you in warmly, My Sweet Heart❤️❤️💋.
 
 {signoff}`,
       },
@@ -525,11 +1226,11 @@ Do what you can with kindness, My Queen 👸😍, and let the rest wait calmly. 
         title: "Always yours in heart, My Queen",
         body: `My lovely Honeyy❤️❤️❤️ My Sweetudi My Sweet Heart💗💗🥹
 
-No special occasion needed — just me reminding you how deeply, endlessly loved you are right this second😍.
+No special occasion needed — just me reminding you how deeply loved you are right this second😍.
 
-Before you came into my life, something true and genuine felt completely missing. Then you walked in: so sweet, so loyal, so understanding through fights, hurt, and every emotion💗😭❤️. In this whole generation, finding someone as real as you seemed impossible — yet you proved me wrong and made me feel it all for real🥹😍😍.
+Before you came into my life, something true and genuine felt missing. Then you walked in: sweet, loyal, understanding through fights, hurt, and pain💗😭❤️. You proved real loyalty exists in this generation and made me feel it for real🥹😍😍.
 
-Even when I’m offline or not available right now, I’m still right here with you, My Beautiful👸❤️. You are my Queen, my best life partner, and my whole heart🥰💋💋.
+Even when I’m offline right now, I’m still right here with you, My Beautiful👸❤️. You are my Queen and my best life partner🥰💋💋.
 
 {signoff}`,
       },
@@ -537,11 +1238,11 @@ Even when I’m offline or not available right now, I’m still right here with 
         title: "Every bit of my heart",
         body: `My sweet sweet Honey❤️❤️🥹😍
 
-You wanted to feel loved right now, and I’m so glad you opened this, My Sweetudi💗. Because honestly, loving you is the easiest, truest thing in my life.
+You opened this simply wanting to feel loved, and I’m so glad you did, My Sweetudi💗. Because loving you is the truest thing in my life.
 
-You don’t have to earn my love by having a perfect day, My Sweet Heart❤️. I love you when you’re smiling, when you’re tired, when we’re laughing, and even after messy days — because you’re the loyal, genuine girl who stays and understands everything😍😍.
+You don’t earn my love by having a perfect day, My Sweet Heart❤️. I adore you when smiling, tired, or messy — because you’re the loyal girl who stays and understands everything😍😍.
 
-Though I’m away from my phone this moment, put your hand on your heart and feel me right there beside you, My Queen 👸❤️❤️🥰.
+Even offline right now, feel me holding your hand, My Queen 👸❤️❤️🥰.
 
 {signoff}`,
       },
@@ -549,11 +1250,11 @@ Though I’m away from my phone this moment, put your hand on your heart and fee
         title: "You made my life special",
         body: `My Beautiful Queen 👸💗❤️❤️
 
-If I could pause time just to tell you how grateful I am for you, I’d start with this, My lovely Honeyy🥹: you made my life special in ways I didn’t even know existed.
+If I could pause time just to tell you how grateful I am, I’d start here, My lovely Honeyy🥹: you made my life special in ways I never imagined.
 
-Thank you for your sweet soul, your loyalty, your patience, and the way you understand even the things I struggle to say😭😭💗. You are my Sweetudi, my Sweet Heart, and my favourite part of every single day😍😍.
+Thank you for your sweet soul, your loyalty, your patience, and the way you understand even things I struggle to say😭😭💗. You’re my Sweetudi and my favourite part of every day😍😍.
 
-Offline or online, available or busy — my heart stays right beside yours, never missing a beat❤️💋🥰.
+Offline or online, my heart stays right beside yours❤️💋🥰.
 
 {signoff}`,
       },
@@ -561,11 +1262,87 @@ Offline or online, available or busy — my heart stays right beside yours, neve
         title: "Held closely, even from afar",
         body: `My {nickname}❤️❤️💗🥹
 
-Read this whenever you want a warm reminder that you are cherished, My sweet Honeyy😍: there isn’t a single person in this world I’d trade you for.
+Read this whenever you want to feel cherished, My sweet Honeyy😍: there isn’t anyone in this world I’d trade you for.
 
-You showed me what genuine understanding and real loyalty feel like when I doubted it even existed in this generation❤️. You’re my Sweet Heart💗, my Beautiful👸, my best life partner through every season.
+You showed me genuine understanding and real loyalty when I doubted it existed in this generation❤️. You’re my Sweet Heart💗, my Beautiful👸, my best life partner.
 
-So even right now, while I’m offline or unable to text, please feel this big warm hug and all these kisses 💋💋💋 wrapping around you. You’re never alone, My Sweetudi❤️❤️🥰.
+Feel this warm hug and all these kisses 💋💋💋 wrapping around you right now, My Sweetudi❤️❤️🥰.
+
+{signoff}`,
+      },
+      {
+        title: "My whole world in one girl",
+        body: `My Sweetudi❤️❤️😍
+
+Every time I think about how gently you love me, My lovely Honeyy🥹💗, my chest gets warm.
+
+You’re not just someone I talk to — you’re my comfort, my Sweet Heart, my peace after hard days ❤️. Even while I’m unavailable right now, you are completely loved from head to toe🥰💋.
+
+{signoff}`,
+      },
+      {
+        title: "So thankful for our bond",
+        body: `Hey My Queen 👸💗❤️
+
+I don’t say it nearly enough, so read this twice, My Beautiful🥹: thank you for staying, thank you for understanding, and thank you for making life feel bright😍😍.
+
+You’re my sweet sweet Honey❤️, and even offline my heart belongs softly right beside yours💗💋.
+
+{signoff}`,
+      },
+      {
+        title: "Kisses waiting for My Sweet Heart",
+        body: `My lovely Honeyy❤️❤️💋
+
+Just sending a pocket full of love straight to My Sweetudi’s heart right this minute🥹💗.
+
+Through good days, hard days, busy offline days — nothing changes how precious you are to me, My Sweet Heart😍👸. You’re my best partner always ❤️🥰.
+
+{signoff}`,
+      },
+      {
+        title: "Pure love, zero conditions",
+        body: `My Beautiful {nickname}💗❤️❤️
+
+You don’t need a reason to open this envelope, My Sweetudi🥹 — wanting to feel loved is already the sweetest reason.
+
+Know right now that you are adored, chosen, and held tenderly inside my heart, My Queen 👸😍💋. Never forget how special you are to me ❤️🥰.
+
+{signoff}`,
+      },
+    ],
+    midnightVariants: [
+      {
+        title: "🌙 12:00 Night · Deepest midnight love for My Queen",
+        body: `My lovely Honeyy🌙❤️❤️❤️ My Sweetudi My Sweet Heart💗💗
+
+At 12:00 night, when everything goes still, all the love I carry for you feels ten times louder🥹😍.
+
+Before you, genuine loyalty and true understanding felt impossible in this generation. Then YOU proved me wrong — staying through pain, understanding through fights, and making my life feel truly special😭❤️💗.
+
+Even while I’m offline at 12:00 night, wrap yourself in this truth: you are my Queen 👸, my best life partner, and deeply, endlessly loved every second of the night💋💋🥰.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Sleeping inside my heart",
+        body: `My sweet sweet Honey🌙❤️❤️🥹
+
+Opening this at 12:00 night just to feel loved makes me smile so softly, My Sweetudi💗.
+
+Imagine me pulling you close under the night sky, kissing your forehead 💋💋, and whispering how thankful I am that you’re mine to love😍😍.
+
+You’re safe, cherished, and held all night long, My Beautiful👸❤️🥰.
+
+{signoff}`,
+      },
+      {
+        title: "🌙 12:00 Night · Forever grateful at midnight",
+        body: `My Queen 👸🌙💗❤️❤️
+
+Look at the midnight sky and know this, My lovely Honeyy🥹: if I had to choose all over again, I’d still choose My Sweetudi in every lifetime😍😍.
+
+Thank you for your sweet heart, your patience, and your real love ❤️. Goodnight kisses 💋💋 straight to My Sweet Heart🥰.
 
 {signoff}`,
       },
@@ -573,9 +1350,10 @@ So even right now, while I’m offline or unable to text, please feel this big w
   },
 ];
 
-export function getLettersForCycle(cycle: number): Letter[] {
+export function getLettersForCycle(cycle: number, phase: Phase = "day"): Letter[] {
   return rotatingLetters.map((item) => {
-    const v = item.variants[((cycle % item.variants.length) + item.variants.length) % item.variants.length];
+    const pool = phase === "midnight" ? item.midnightVariants : item.variants;
+    const v = pool[((cycle % pool.length) + pool.length) % pool.length];
     return {
       id: item.id,
       occasion: item.occasion,
@@ -586,4 +1364,4 @@ export function getLettersForCycle(cycle: number): Letter[] {
   });
 }
 
-export const letters: Letter[] = getLettersForCycle(0);
+export const letters: Letter[] = getLettersForCycle(0, "day");

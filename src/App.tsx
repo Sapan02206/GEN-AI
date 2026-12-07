@@ -24,7 +24,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if ((route === "letters" || route === "surprises") && exp.ready) {
+    if ((route === "letters" || route === "surprises" || route === "story") && exp.ready) {
       exp.reveal();
     }
   }, [route, exp.ready, exp.reveal]);
@@ -49,10 +49,10 @@ export default function App() {
             <AnimatePresence mode="wait">
               <motion.div key={route} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
                 {route === "home" && <HomePage exp={exp} phase={phase} onNavigate={go} />}
-                {route === "slow" && <SlowPage section={param} onNavigate={go} />}
-                {route === "letters" && <LettersPage openId={param} cycle={exp.cycle} ready={exp.ready} onRefresh={exp.reveal} />}
-                {route === "surprises" && <SurprisesPage onNavigate={go} cycle={exp.cycle} ready={exp.ready} onRefresh={exp.reveal} />}
-                {route === "keepsakes" && <KeepsakesPage />}
+                {route === "slow" && <SlowPage section={param} cycle={exp.cycle} phase={phase} onNavigate={go} />}
+                {route === "letters" && <LettersPage openId={param} cycle={exp.cycle} phase={phase} ready={exp.ready} onRefresh={exp.reveal} />}
+                {route === "surprises" && <SurprisesPage onNavigate={go} cycle={exp.cycle} phase={phase} ready={exp.ready} onRefresh={exp.reveal} />}
+                {route === "keepsakes" && <KeepsakesPage cycle={exp.cycle} phase={phase} />}
               </motion.div>
             </AnimatePresence>
           )}
@@ -61,7 +61,9 @@ export default function App() {
           Stored only in this browser. Made with care, for you.
         </footer>
       </div>
-      {route === "story" && !loading && <StoryPage onNavigate={go} />}
+      {route === "story" && !loading && (
+        <StoryPage onNavigate={go} cycle={exp.cycle} phase={phase} ready={exp.ready} onRefresh={exp.reveal} />
+      )}
     </>
   );
 }

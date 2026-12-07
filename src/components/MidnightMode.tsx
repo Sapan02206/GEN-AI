@@ -7,30 +7,54 @@ import type { Route } from "../types";
 
 interface Props {
   phase: Phase;
+  cycle?: number;
   onNavigate: (route: Route, param?: string) => void;
 }
 
-const COPY: Record<Phase, { lead: string; small: string }> = {
-  midnight: {
-    lead: "It’s the small hours, {nickname}. Nothing here needs solving right now.",
-    small: "The world is quiet, and your mind is allowed to be a little quieter too.",
+const MIDNIGHT_COPIES = [
+  {
+    lead: "It’s past 12:00 night, My lovely Honeyy ❤️❤️. Nothing needs solving in the dark — my heart is right beside your pillow 💗.",
+    small: "Close your eyes when ready, My Sweetudi 🥹. Even offline, I’m holding you gently until sunrise.",
   },
-  night: {
-    lead: "The day is winding down. You can start setting things down now.",
-    small: "Whatever is still spinning can wait for the morning light.",
+  {
+    lead: "🌙 Midnight love note for My Queen 👸: thank you for staying through every fight, every pain, and making me feel truly understood ❤️.",
+    small: "You’re safe, deeply cherished, and never alone under this midnight sky, My Sweet Heart 💋.",
   },
-  day: {
-    lead: "Keep this one close for the nights that feel too long.",
-    small: "It’s here whenever your mind gets loud after dark.",
+  {
+    lead: "If midnight thoughts feel loud, My sweet sweet Honey 🥹💗, drop them right here and borrow my calm ❤️.",
+    small: "Wait for morning light before judging anything — tonight belongs to soft rest and warm love, My Beautiful 😍.",
   },
-};
+];
+
+const NIGHT_COPIES = [
+  {
+    lead: "The evening is winding down, My Sweetudi 💗. Start setting heavy thoughts aside — I’m right here with you ❤️.",
+    small: "Whatever kept your mind busy today can wait calmly for morning light, My lovely Honeyy 🥹.",
+  },
+  {
+    lead: "Soft night settling in for My Queen 👸❤️. Let your shoulders drop and breathe easily tonight 💗.",
+    small: "Wait till 12:00 night for an extra-special midnight story and midnight love letters just for you 🌙.",
+  },
+];
+
+const DAY_COPIES = [
+  {
+    lead: "Keep this corner close for late nights, My lovely Honeyy ❤️ — and come back at 12:00 night for special midnight love content 🌙.",
+    small: "Whenever midnight arrives, this space turns into a softer, extra-special haven for My Sweetudi 💗.",
+  },
+  {
+    lead: "Saved for quiet midnight hours, My Sweet Heart 🥹❤️ — with a special 12:00 night story & letters waiting after midnight 🌙.",
+    small: "Even on sleepless nights when I’m offline, my love stays wide awake beside you, My Queen 👸💗.",
+  },
+];
 
 /**
- * "For the nights when your mind won't stop." On at midnight (and from 10 pm in a
- * softer form); the rest of the day it simply waits here for later.
+ * "For the nights when your mind won't stop." Lights up with special 12:00 midnight
+ * love notes from 00:00–06:00, and rotates loving reminders every cycle.
  */
-export function MidnightMode({ phase, onNavigate }: Props) {
-  const copy = COPY[phase];
+export function MidnightMode({ phase, cycle = 0, onNavigate }: Props) {
+  const pool = phase === "midnight" ? MIDNIGHT_COPIES : phase === "night" ? NIGHT_COPIES : DAY_COPIES;
+  const copy = pool[((cycle % pool.length) + pool.length) % pool.length];
   const deep = phase === "midnight";
 
   return (
@@ -48,22 +72,22 @@ export function MidnightMode({ phase, onNavigate }: Props) {
         <Moon size={deep ? 120 : 96} strokeWidth={1.2} color="#cdb6f2" />
       </motion.div>
 
-      <p className="chip mb-4">{deep ? "Midnight" : "For later tonight"}</p>
+      <p className="chip mb-4">{deep ? "🌙 12:00 Midnight Special" : "For 12:00 midnight"}</p>
       <h2 id="midnight-title" className="heading mb-3 max-w-[16ch] text-[1.7rem] sm:max-w-none sm:text-3xl">
-        For the nights when your mind won’t stop.
+        {deep ? "Midnight hugs for My lovely Honeyy ❤️" : "For the nights when your mind won’t stop."}
       </h2>
       <p className="heading text-[1.25rem] leading-snug">{personalize(copy.lead, personalization)}</p>
       <p className="mt-2 max-w-prose text-[0.95rem] text-muted">{copy.small}</p>
 
       <ul className="mt-5 space-y-2 text-[0.95rem]">
         <li className="flex gap-2">
-          <span aria-hidden="true">🌙</span> Dim the brightest light nearby.
+          <span aria-hidden="true">🌙</span> Dim the brightest light nearby, My Sweetudi.
         </li>
         <li className="flex gap-2">
           <span aria-hidden="true">🌙</span> Put your phone down once you’re done here.
         </li>
         <li className="flex gap-2">
-          <span aria-hidden="true">🌙</span> Let one breath out be longer than the one before it.
+          <span aria-hidden="true">🌙</span> Feel my hand in yours for three slow breaths ❤️.
         </li>
       </ul>
 
