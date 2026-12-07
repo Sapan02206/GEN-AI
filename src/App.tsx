@@ -23,6 +23,12 @@ export default function App() {
     return () => window.clearTimeout(id);
   }, []);
 
+  useEffect(() => {
+    if ((route === "letters" || route === "surprises") && exp.ready) {
+      exp.reveal();
+    }
+  }, [route, exp.ready, exp.reveal]);
+
   return (
     <>
       <Ambient midnight={phase === "midnight"} />
@@ -44,8 +50,8 @@ export default function App() {
               <motion.div key={route} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
                 {route === "home" && <HomePage exp={exp} phase={phase} onNavigate={go} />}
                 {route === "slow" && <SlowPage section={param} onNavigate={go} />}
-                {route === "letters" && <LettersPage openId={param} />}
-                {route === "surprises" && <SurprisesPage onNavigate={go} />}
+                {route === "letters" && <LettersPage openId={param} cycle={exp.cycle} ready={exp.ready} onRefresh={exp.reveal} />}
+                {route === "surprises" && <SurprisesPage onNavigate={go} cycle={exp.cycle} ready={exp.ready} onRefresh={exp.reveal} />}
                 {route === "keepsakes" && <KeepsakesPage />}
               </motion.div>
             </AnimatePresence>

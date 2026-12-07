@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { experiences } from "../data/experiences";
 import type { Experience } from "../types";
 import { cooldownMinutes, isEligible, nextEligibleAt } from "./schedule";
-import { pickNext, resolveExperience, ROTATION_KEY, suitableFor } from "./rotation";
+import { CYCLE_KEY, pickNext, resolveCycle, resolveExperience, ROTATION_KEY, suitableFor } from "./rotation";
 import { memoryStore } from "./storage";
 import { kolkataToMs, nightProgress, phaseOf, timeSlot, wallTime } from "./time";
 
@@ -283,5 +283,21 @@ describe("time-of-day suitability", () => {
       if (e.times) tagged++;
     }
     expect(tagged / n).toBeGreaterThan(0.5);
+  });
+});
+
+describe("synchronized 45-minute cycle", () => {
+  it("keeps the same cycle within 45 minutes and increments when the experience rotates", () => {
+    const storage = memoryStore();
+    const t0 = at(14, 0);
+    const e0 = resolveExperience({ now: t0, library: experiences, storage });
+    expect(resolveCycle({ shownAt: e0.state.shownAt, storage })).toBe(0);
+
+    const eSame = resolveExperience({ now: t0 + 30 * MIN, library: experiences, storage });
+    expect(resolveCycle({ shownAt: eSame.state.shownAt, storage })).toBe(0);
+
+    const eNext = resolveExperience({ now: t0 + 45 * MIN, library: experiences, storage });
+    expect(resolveCycle({ shownAt: eNext.state.shownAt, storage })).toBe(1);
+    expect(JSON.parse(storage.getItem(CYCLE_KEY) as string).cycle).toBe(1);
   });
 });

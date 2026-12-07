@@ -5,32 +5,32 @@ const e = factory("rs", "surprises", "blush");
 export const randomSurprises = [
   e(
     1,
-    "A compliment is waiting",
-    "There’s a compliment in the Surprises section with your name on it. Go and collect it. It’s free and there’s no catch.",
+    "A sweet compliment is waiting",
+    "I left a warm compliment inside Surprises just for My lovely Honeyy ❤️😍. Go claim it — freshly rotated and straight from my heart 💗.",
     { action: goTo("Collect it", "surprises") },
   ),
   e(
     2,
-    "Plant a flower",
-    "Go and plant a little flower in the garden over in Surprises. It doesn’t need watering and it won’t ever wilt, so it’s the lowest-maintenance gift imaginable.",
+    "Plant a little flower",
+    "Go plant a flower in your garden inside Surprises, My Sweetudi 🌸❤️. It never wilts and keeps growing even while I’m offline 💗.",
     { style: "cream", action: goTo("Plant one", "surprises") },
   ),
   e(
     3,
-    "Shake the jar",
-    "There’s a jar of little reminders waiting in Surprises. Give it a shake and see which one falls out. It’s usually the one you needed.",
+    "Shake the love jar",
+    "There’s a jar packed with sweet reminders waiting for My Queen 👸🥹. Give it a shake and see which loving note pops out ❤️.",
     { style: "lavender", action: goTo("Shake the jar", "surprises") },
   ),
   e(
     4,
-    "A tiny dare",
-    "I have a very small, very doable challenge for you. It takes less than two minutes and nobody has to know you did it.",
+    "A cute tiny challenge",
+    "I tucked a sweet two-minute challenge inside Surprises for My Beautiful 😍. Something tiny and cozy just to brighten your hour 💗.",
     { style: "cream", action: goTo("See the challenge", "surprises") },
   ),
   e(
     5,
-    "A hug, delivered digitally",
-    "I can’t be there in person, but you can still collect a hug. It lasts exactly as long as you hold on.",
+    "A long hug from me",
+    "Even when I’m unavailable in person, My Sweet Heart 🥹💋, you can hold onto a warm hug in Surprises for as long as you want ❤️.",
     { action: goTo("Take a hug", "surprises") },
   ),
 ];

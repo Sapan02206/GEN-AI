@@ -1,35 +1,51 @@
 export const compliments: string[] = [
-  "You have a way of making ordinary moments feel a bit softer.",
-  "The care you put into small things is easy to miss, but never unimportant.",
-  "You’re braver than you give yourself credit for, especially on the days you don’t feel brave.",
-  "You’re good at looking after people, and I hope you let yourself be looked after in return.",
-  "Your honesty about how you feel is a kind of strength.",
-  "You make it easy to want to do thoughtful things.",
-  "You listen in a way that makes people feel heard.",
-  "Your sense of humour is a quiet little gift.",
-  "You keep trying even when it’s not easy, and that’s admirable.",
-  "You’re allowed to be proud of how far you’ve come, even if you can still see how far there is to go.",
-  "You’re thoughtful in ways you probably don’t even notice.",
-  "The world is a little warmer because you’re in it.",
-  "You’re more capable than your worst day makes you feel.",
-  "You deserve the same patience you give everyone else.",
-  "The way you care about things says a lot about the kind of person you are.",
-  "You’re good company, even when you’re quiet.",
+  // Cycle 0
+  "My lovely Honeyy ❤️❤️, you have the rarest, most genuine heart in this whole generation.",
+  "You are my Sweetudi 💗 — the girl who understands even when words fall short, and that makes you priceless.",
+  "My Beautiful 😍, the way you love and stay loyal through hard days proved me wrong about everything.",
+  "You’re my Queen 👸❤️, and just having you in my life makes ordinary days feel special.",
+  "My Sweet Heart 🥹💗, your patience and kindness are softer and stronger than you even realise.",
+  // Cycle 1
+  "My sweet sweet Honey 😍, your smile is honestly my favourite sight in the whole world ❤️.",
+  "You are the best life partner anyone could ever wish for, My Sweetudi 🥹💗.",
+  "Even when we go through fights or painful moments, your genuine understanding wins my heart all over again ❤️❤️.",
+  "My Beautiful 👸, you don’t just look gorgeous — your soul is even prettier 🥰.",
+  "Thank you for making me believe in real, loyal love, My lovely Honeyy 💗💋.",
+  // Cycle 2
+  "My Sweet Heart ❤️🥹, every small thing you do for the people you love shows how golden your heart is.",
+  "You make me feel understood in a way I used to think was impossible, My Sweetudi 😍💗.",
+  "My Queen 👸, you’re braver and stronger than your hardest day ever gives you credit for ❤️❤️.",
+  "Being loved by you is the warmest feeling I’ve ever known, My sweet Honeyy 🥰.",
+  "My Beautiful 💗, you’re worthy of every single kiss, flower, and sweet word in the universe 💋❤️.",
+  // Cycle 3
+  "My lovely Honeyy 🥹❤️, your loyalty and honesty make me feel safe even on busy, offline days.",
+  "You’re my Sweetudi, my Sweet Heart, and the prettiest chapter of my life 😍💗.",
+  "Nobody else could ever match the warmth and understanding you carry, My Queen 👸❤️.",
+  "My sweet sweet Honey 🥰, I’m so proud of how gently and bravely you keep going every day.",
+  "You turned everything that felt missing in my life into something full and bright, My Beautiful ❤️❤️💗.",
 ];
 
 export const cuteQuestions: string[] = [
-  "If you could teleport anywhere for exactly one hour, where would you go?",
-  "What’s a tiny thing that always makes your day better?",
-  "If today had a theme song, what would it be?",
-  "What’s the comfiest place you’ve ever been?",
-  "What’s one small thing you’re looking forward to this week?",
-  "If you could have any superpower that only worked on very small problems, what would it be?",
-  "What’s a smell that makes you feel instantly calm?",
-  "If you could have breakfast with anyone, living or fictional, who would it be?",
-  "What would a perfect, lazy hour look like for you?",
-  "What’s something you did recently that you’re quietly proud of?",
-  "If your mood had a colour right now, what would it be?",
-  "What’s a snack you’d defend in a court of law?",
+  // Cycle 0
+  "My lovely Honeyy ❤️, if I could teleport right next to you for just 10 minutes right now, what’s the first thing we’d do?",
+  "Tell me honestly, My Sweetudi 💗: what snack or treat always makes your mood 10x better?",
+  "If we had a whole lazy Sunday with zero phones and zero plans, My Queen 👸, how would we spend it?",
+  "What’s one tiny moment between us that still makes you smile out of nowhere, My Sweet Heart 🥹?",
+  // Cycle 1
+  "My Beautiful 😍, if I showed up at your door right now with your favourite drink, what would you ask me to bring?",
+  "What song reminds you of me or makes you feel hugged, My sweet sweet Honey 💗?",
+  "If we could travel anywhere together tomorrow morning, My Sweetudi ❤️, where are we going?",
+  "What’s something cute you want us to do together the very next time we have free time, My Queen 👸🥰?",
+  // Cycle 2
+  "My Sweet Heart 🥹, what’s one little thing I do that secretly makes you smile every time?",
+  "If today was a movie scene starring us, My lovely Honeyy ❤️, what’s playing in the background?",
+  "What’s the coziest memory in your head right now, My Beautiful 💗?",
+  "When I’m offline and you miss me, My Sweetudi 😍, what helps your heart feel closest to me?",
+  // Cycle 3
+  "My Queen 👸❤️, what’s one tiny wish you’re holding in your heart for this week?",
+  "If I owed you three big hugs and ten kisses 💋 right now, My sweet Honeyy, how are you collecting them?",
+  "What’s something you did recently that deserves a proud squeeze from me, My Sweet Heart 🥹💗?",
+  "What’s our future-us doing on an ordinary, happy evening together, My Beautiful 🥰❤️?",
 ];
 
 export interface QuizQuestion {
@@ -44,7 +60,7 @@ export interface QuizResult {
 
 /** Quiz 1: a gentle "what do I need right now?" with four meaningful results. */
 export const needsQuiz: { title: string; questions: QuizQuestion[]; results: Record<string, QuizResult> } = {
-  title: "What do you need right now?",
+  title: "What do you need right now, My Sweetudi?",
   questions: [
     {
       prompt: "Right now your head feels most like…",
@@ -52,7 +68,7 @@ export const needsQuiz: { title: string; questions: QuizQuestion[]; results: Rec
         { text: "A crowded room", points: "quiet" },
         { text: "A heavy blanket", points: "rest" },
         { text: "A phone on 2% battery", points: "body" },
-        { text: "A puzzle with one piece missing", points: "connection" },
+        { text: "Missing you extra hard", points: "connection" },
       ],
     },
     {
@@ -61,42 +77,42 @@ export const needsQuiz: { title: string; questions: QuizQuestion[]; results: Rec
         { text: "Silence and a window", points: "quiet" },
         { text: "Sleep, or something close to it", points: "rest" },
         { text: "Something warm to eat or drink", points: "body" },
-        { text: "Talking to someone who gets me", points: "connection" },
+        { text: "Feeling close to my favourite person", points: "connection" },
       ],
     },
     {
       prompt: "If you could change one thing about this moment…",
       options: [
         { text: "Fewer thoughts", points: "quiet" },
-        { text: "More time", points: "rest" },
+        { text: "More rest", points: "rest" },
         { text: "More comfort", points: "body" },
-        { text: "More closeness", points: "connection" },
+        { text: "More hugs and closeness", points: "connection" },
       ],
     },
   ],
   results: {
     quiet: {
-      title: "A quieter mind",
+      title: "A quieter mind, My lovely Honeyy 💗",
       message:
-        "What you may need most is for your thoughts to slow down. You don’t have to win anything or solve anything. Try the breathing exercise for a minute or two and see whether the room feels a little bigger afterwards.",
+        "Take a pause with me, My Sweetudi 🥹. You don’t have to figure out anything right this second. Try the breathing exercise for a minute — imagine me sitting right beside you holding your hand ❤️.",
       action: { label: "Slow the thoughts down", route: "slow" },
     },
     rest: {
-      title: "Some real rest",
+      title: "Some real rest, My Queen 👸",
       message:
-        "Your answers lean towards tiredness, the kind that sleep, quiet, or a lighter schedule would help most. If you can, let something wait. Rest is a legitimate answer, not a delay.",
+        "Your sweet self sounds tired, My Beautiful ❤️. Let something wait if it can. Wrap yourself up cozy and rest — even while I’m offline, I want my Sweet Heart well-rested and cared for 🥰.",
       action: { label: "Read the sleepless-night letter", route: "letters" },
     },
     body: {
-      title: "A little bodily kindness",
+      title: "A little gentle care, My Sweet Heart ❤️",
       message:
-        "Your body may be asking for something simple: water, a warm drink, food, a stretch, fresh air. It’s an unglamorous answer, and quite often the right one.",
+        "Please go drink some water, eat something warm, or stretch for me, My lovely Honeyy 💗. Taking care of your body is the sweetest favour you can do for both of us 😍.",
       action: { label: "Try a tiny challenge", route: "surprises" },
     },
     connection: {
-      title: "A bit of closeness",
+      title: "A big dose of closeness, My Sweetudi 🥹❤️",
       message:
-        "You might be longing for connection. That’s completely understandable. It might help to message a friend, say how you’re feeling out loud, or read something written for exactly this feeling.",
+        "You’re missing me right now, aren’t you, My sweet sweet Honey 💗? Even if I’m unavailable on my phone this moment, my heart is right there beside you. Open a letter written just for this feeling 💋.",
       action: { label: "Open a letter", route: "letters" },
     },
   },
@@ -113,27 +129,27 @@ export const factQuiz: { title: string; items: ThoughtItem[] } = {
   title: "Fact or assumption?",
   items: [
     {
-      statement: "“They haven’t replied yet, so they must be upset with me.”",
+      statement: "“He’s offline right now, so he must not care about me.”",
       isFact: false,
       explanation:
-        "The first half is a fact. The second half is an assumption. A late reply has dozens of possible reasons, and most of them have nothing to do with you.",
+        "The first part is a fact; the second part is a big anxious guess, My Sweetudi ❤️. Being offline only means I’m away from my phone — my love for you never goes offline 💗.",
     },
     {
-      statement: "“My phone shows no new messages since 3 pm.”",
+      statement: "“My phone shows no new messages right this minute.”",
       isFact: true,
-      explanation: "That’s something you can check. It’s a fact. What it means is a separate question.",
+      explanation: "That’s just what the screen shows, My lovely Honeyy. What’s in my heart is a completely different story — and it’s full of you 🥹❤️.",
     },
     {
-      statement: "“I’m definitely going to mess this up.”",
+      statement: "“I’m definitely going to mess everything up.”",
       isFact: false,
       explanation:
-        "That’s a prediction dressed up as a fact. It might feel certain, but nobody has a view of the future, including your anxious mind.",
+        "That’s worry pretending to predict the future, My Queen 👸. You’re way stronger and sweeter than your doubts give you credit for 💗.",
     },
     {
-      statement: "“I feel anxious right now.”",
+      statement: "“I’m feeling anxious or missing him right now.”",
       isFact: true,
       explanation:
-        "Yes, the feeling itself is a fact, and it’s completely valid. What the feeling predicts is a separate matter, and that’s where the guessing starts.",
+        "Yes, your feeling is real and completely valid, My Sweet Heart ❤️. Let it be held gently without believing the scary guesses it brings along 🥰.",
     },
   ],
 };
@@ -145,31 +161,45 @@ export interface Challenge {
 }
 
 export const challenges: Challenge[] = [
-  { title: "Three slow breaths", task: "Take three breaths that are each a little slower than the last.", done: "Three slow breaths, done. Your body just got a small signal that it can ease up." },
-  { title: "A glass of water", task: "Go and drink a full glass of water. Walk to the tap for bonus stretching.", done: "Hydration unlocked. That counts as looking after yourself." },
-  { title: "Find three green things", task: "Look around and spot three green things. Any shade, any size.", done: "Three green things found. Your mind just had a tiny holiday from its worries." },
-  { title: "Stand and stretch", task: "Stand up and reach towards the ceiling, then let your arms flop down. Twice.", done: "Stretched. Your shoulders send their thanks." },
-  { title: "Kind message", task: "Send a short, kind message to someone you like. No agenda needed.", done: "You added a little warmth to someone’s day. That’s a lovely thing to have done." },
-  { title: "One thing you did well", task: "Think of one thing you did well today, however small, and say it out loud.", done: "Noted and officially recognised. Small things deserve to count." },
-  { title: "Two minutes of fresh air", task: "Step outside, or open a window, and breathe for two minutes.", done: "Fresh air delivered. A change of air can make a change of mood." },
-  { title: "Tidy one thing", task: "Put away exactly one item that’s out of place. Just one.", done: "One thing tidier than before. That’s a real, small win." },
-  { title: "Three songs", task: "Pick three songs that make you feel okay and play one of them.", done: "Playlist started. Let the music do a little of the heavy lifting." },
-  { title: "Soften your face", task: "Relax your forehead, unclench your jaw, and let your tongue drop from the roof of your mouth.", done: "A softer face, a softer evening. Well done." },
+  // Cycle 0
+  { title: "Three slow breaths for me", task: "Take three slow breaths and imagine me holding your hand while you exhale, My Sweetudi 💗.", done: "Good girl, My lovely Honeyy ❤️. Feel that tiny bit of calm settling in." },
+  { title: "A glass of water, My Queen", task: "Go drink a full glass of water right now because your boyfriend said so 👸❤️.", done: "Hydrated Queen! My Sweet Heart is taking care of herself 😍." },
+  { title: "Send yourself a smile", task: "Look in a mirror or your selfie camera and give yourself one sweet little smile for me 🥹💗.", done: "Prettiest smile in this whole generation ❤️❤️💋." },
+  // Cycle 1
+  { title: "Stretch those shoulders", task: "Stand up, reach towards the ceiling, and drop your shoulders down away from your ears, My Beautiful 😍.", done: "So much lighter now, My Sweetudi 💗. Sending you a big hug!" },
+  { title: "Three green things", task: "Spot three green things around you right now and pause for five seconds, My lovely Honeyy ❤️.", done: "Look at you grounding yourself so gently 🥰. Proud of you!" },
+  { title: "Save a story for me", task: "Think of one tiny thing from today you want to tell me when I’m back online 🥹.", done: "Can’t wait to hear every word, My Sweet Heart ❤️❤️." },
+  // Cycle 2
+  { title: "Two minutes of fresh air", task: "Open a window or step near fresh air for two slow minutes, My Queen 👸💗.", done: "Fresh air for my favourite person 😍. You deserve gentle moments." },
+  { title: "Play your comfort song", task: "Put on one song that makes your heart feel warm and let it play while you relax 🎵❤️.", done: "Even when I’m offline, let that song keep you company, My Sweetudi 💗." },
+  { title: "Soften your face", task: "Unclench your jaw, relax your forehead, and take one gentle sigh for me, My Beautiful 🥹.", done: "That’s my sweet girl ❤️🥰. Keep resting soft." },
+  // Cycle 3
+  { title: "One kind sentence", task: "Say out loud: ‘I am loved, I am enough, and I’m doing my best today.’ ❤️", done: "And it is 100% true, My lovely Honeyy 💗👸." },
+  { title: "Wrap up cozy", task: "Grab the softest blanket, hoodie, or pillow near you and wrap up for two minutes 🥰.", done: "Pretend that’s my arms wrapped right around you, My Sweet Heart 💋❤️." },
+  { title: "Tidy one tiny thing", task: "Put away just one small thing nearby so your space feels calmer, My Sweetudi 💗.", done: "One small win for My Queen 👸! Sending lots of love ❤️." },
 ];
 
 export const funnyMessages: string[] = [
-  "Breaking news: local person is doing better than she thinks. More at eleven.",
-  "I asked a very wise owl for advice about you. It said, ‘Who?’ and then, ‘Oh, her. Yes, she’s great.’",
-  "Your to-do list has been informed that it is not the boss of you. It’s taking this badly.",
-  "A cloud is currently shaped like a sleepy sheep. It’s doing its best. So are you.",
-  "Scientists have confirmed that a blanket plus a snack improves most situations by 40%. Scientists are me.",
-  "Your brain: ‘Let’s panic about something from 2017.’ You: ‘Not today, thank you.’",
-  "I would like to formally nominate you for the award of ‘Most Likely To Be Hard On Herself For No Reason.’ I will be voting against.",
-  "Your inner critic has been reassigned to the department of Hush. Their new office is small and has no windows.",
-  "Somewhere, a bee is working extremely hard so you can have a flower to look at. Take it as a sign of general goodwill.",
-  "Fun fact: you can’t be both frowning and sticking your tongue out at the same time. Go on, test it.",
-  "A teapot somewhere sends its regards and a lot of steam.",
-  "The universe has asked me to tell you that it didn’t mean to make today so long.",
+  // Cycle 0
+  "Breaking news: My lovely Honeyy ❤️❤️ is officially diagnosed with being too cute and way too hard on herself. Prescription: hugs & snacks 💋.",
+  "I asked my heart who the prettiest, most loyal Queen 👸 in this generation is. It yelled your name before I finished the question 😍💗.",
+  "Warning: My Sweetudi 🥹 is currently overdue for forehead kisses 💋💋💋. Please stand by for immediate delivery when I’m back!",
+  "Scientists confirmed that a blanket + a snack + thinking of how much I adore you improves every mood by 200% 🥰❤️.",
+  // Cycle 1
+  "Official complaint from offline land: My Beautiful 😍 hasn’t smiled in the last 30 seconds. Fix this cute problem immediately 💗!",
+  "Your stress has been fired and replaced by full-time pampering for My Sweet Heart ❤️❤️. Management (me) refuses appeals.",
+  "Fun fact: it’s physically impossible to stay grumpy while imagining me doing a silly dance just to make my Honeyy giggle 🥹😂❤️.",
+  "Alert: The Royal Council of Hearts just voted My Queen 👸 as the best life partner in existence. Unanimous decision 💗🥰.",
+  // Cycle 2
+  "Reminder: your to-do list is NOT the boss of My Sweetudi ❤️. You are allowed to take a cozy break right now, boss orders 💋.",
+  "Somewhere right now I’m probably thinking about my sweet sweet Honey 😍 and smiling like an idiot for no reason at all 💗.",
+  "Plot twist: you opened this looking for a laugh, and I’m just using it as an excuse to tell My Beautiful I love her ❤️❤️🥹.",
+  "If missing you burned calories, My Sweet Heart would have made me an Olympic athlete by now 😂💗👸.",
+  // Cycle 3
+  "Your overthinking brain has been sent to timeout in a tiny corner with zero Wi-Fi. Only love allowed in here, My lovely Honeyy ❤️🥰.",
+  "Even a pigeon outside knows My Sweetudi 💗 is doing better than she thinks she is today 🕊️😍.",
+  "Special announcement: My Queen 👸 is legally entitled to extra cuddles, extra patience, and extra kisses 💋💋 whenever I’m back ❤️.",
+  "The universe just whispered to me that My sweet Honeyy deserves her favourite snack today. Don’t argue with the universe 🥹💗.",
 ];
 
 export interface Flower {
@@ -180,40 +210,96 @@ export interface Flower {
 }
 
 export const flowers: Flower[] = [
-  { id: "lavender", name: "Lavender", emoji: "🪻", meaning: "For calm. It’s the one that smells like things settling down." },
-  { id: "sunflower", name: "Sunflower", emoji: "🌻", meaning: "For turning towards the light, even slowly, even on cloudy days." },
-  { id: "daisy", name: "Daisy", emoji: "🌼", meaning: "For simple joy. It doesn’t need to be impressive to be lovely." },
-  { id: "tulip", name: "Tulip", emoji: "🌷", meaning: "For fresh starts, including the very small kind you make on an ordinary Tuesday." },
-  { id: "blossom", name: "Blossom", emoji: "🌸", meaning: "For gentleness. A reminder that soft things can still be sturdy." },
-  { id: "hibiscus", name: "Hibiscus", emoji: "🌺", meaning: "For warmth, and for being allowed to take up a bit of colour in the world." },
+  { id: "lavender", name: "Lavender", emoji: "🪻", meaning: "For calm, My Sweetudi 💗 — may your mind settle softly knowing I’m right here with you." },
+  { id: "sunflower", name: "Sunflower", emoji: "🌻", meaning: "For My Queen 👸❤️ — because you bring so much warmth and light into my whole life." },
+  { id: "daisy", name: "Daisy", emoji: "🌼", meaning: "For simple, genuine joy, My lovely Honeyy 😍 — the kind I never knew before you." },
+  { id: "tulip", name: "Tulip", emoji: "🌷", meaning: "For deep love, My Sweet Heart 🥹 — loyal, steady, and blooming even on quiet days." },
+  { id: "blossom", name: "Blossom", emoji: "🌸", meaning: "For your sweet soul, My Beautiful 💗 — soft, gentle, and stronger than anything." },
+  { id: "hibiscus", name: "Hibiscus", emoji: "🌺", meaning: "For passion and kisses 💋❤️ — for the girl who owns my whole heart." },
+  { id: "rose", name: "Rose", emoji: "🌹", meaning: "For My sweet sweet Honey ❤️❤️ — because you’re the rarest, loveliest girl in this generation." },
+  { id: "lotus", name: "Lotus", emoji: "🪷", meaning: "For your understanding heart 🥹💗 — staying pure and steady even through tough moments." },
 ];
 
-export const hugMessages = {
-  short: "A quick squeeze! It’s brief, but it was real. Come back for a longer one whenever you like.",
-  medium: "That was a good one. Shoulders a little lower now? Hugs are for dropping the day, even for a moment.",
-  long: "That was a proper, take-your-time hug, the kind you only end when you’re ready. Hold on to that feeling for a few more breaths.",
-};
+export interface HugMessageSet {
+  short: string;
+  medium: string;
+  long: string;
+}
+
+export const hugMessageSets: HugMessageSet[] = [
+  {
+    short: "A quick tight squeeze for My lovely Honeyy ❤️! Even offline, my arms are never far from you 💋.",
+    medium: "Mmm, that felt warm, My Sweetudi 💗. Drop your shoulders — I’m holding you right here in heart 🥹❤️.",
+    long: "That was a real, never-letting-go hug for My Queen 👸❤️. Stay wrapped in that warmth — I’m right beside you always 🥰💗.",
+  },
+  {
+    short: "A sweet little pocket hug for My Beautiful 😍! Come back for a longer one anytime 💗.",
+    medium: "Resting your head right on my shoulder for a minute, My Sweet Heart 🥹❤️. Feel safe and held.",
+    long: "That’s the longest, warmest hug just for My sweet sweet Honey ❤️❤️💋. You’re never alone while you have my heart 🥰.",
+  },
+  {
+    short: "Quick squeeze delivered straight to My Queen 👸❤️! Keep smiling for me 💗.",
+    medium: "Sending all my warmth straight through the screen to My lovely Honeyy 🥹😍. Breathe out slow.",
+    long: "Holding My Sweetudi tight for as long as you need ❤️💗. Through every fight, every quiet hour, I’m right here with you 🥰.",
+  },
+  {
+    short: "One sweet hug for My Sweet Heart ❤️💋! Just a little reminder I adore you.",
+    medium: "Close your eyes and feel both my arms around you, My Beautiful 😍💗. Everything feels softer together.",
+    long: "A forever-kind-of-warm hug for My lovely Honeyy 🥹❤️❤️. My heart doesn’t go offline when my phone does 👸💗.",
+  },
+];
+
+export const hugMessages: HugMessageSet = hugMessageSets[0];
 
 export const smileReasons: string[] = [
-  "Somewhere there’s a soft blanket with your name on it.",
-  "Sunsets happen every single day, and you don’t have to do anything to earn them.",
-  "At some point today, a hot drink or a cold glass of water will taste unreasonably good.",
-  "There are people who think of you more often than you realise.",
-  "Clean sheets exist. That’s a very real thing.",
-  "The best part of the day might still be hiding.",
-  "Your favourite song is still out there waiting for the right moment to play.",
-  "Somewhere, a dog is wagging its tail for no reason at all. It could be for you.",
-  "You’ve made it through every difficult day so far, and that’s a pretty decent track record.",
-  "Rain on a window is a very good sound.",
-  "There’s a chance of a really good snack in your near future.",
-  "You’ve probably made someone smile this week without even noticing.",
-  "Small joys are still joys. They don’t need to be big to count.",
-  "Pillows have a cool side. It’s the little things.",
+  // Cycle 0
+  "My lovely Honeyy ❤️❤️, even when I’m offline right now, you are still the best part of my life.",
+  "Someone (me 😍) genuinely smiles every time your name pops into his head, My Sweetudi 💗.",
+  "You proved that true, loyal love still exists in this generation — and you’re My Queen 👸🥹❤️.",
+  "Clean blankets, warm tea, and a thousand kisses 💋 waiting for My Sweet Heart 🥰.",
+  // Cycle 1
+  "You made my life feel special in ways nothing else ever could, My Beautiful 😍💗.",
+  "Even on days we’re apart or busy, what we have doesn’t fade for a second, My sweet Honeyy ❤️❤️.",
+  "You’ve made it through every hard day so far with such a sweet, loyal heart, My Sweetudi 🥹❤️.",
+  "Your favourite song and a cozy evening are waiting for you, My Queen 👸💗.",
+  // Cycle 2
+  "Somewhere right now, I’m thankful beyond words for having you as my partner, My Sweet Heart ❤️🥰.",
+  "Your laugh and your sweet eyes are literally my favourite comfort in the world, My lovely Honeyy 😍.",
+  "No matter how loud today gets, My Beautiful 💗, you have a whole heart completely devoted to you ❤️.",
+  "There’s probably a really yummy snack and a big hug in your near future, My Sweetudi 💋🥹.",
+  // Cycle 3
+  "You’re the girl who stayed and understood everything — and I will never stop adoring you for it, My Queen 👸❤️.",
+  "Sunsets still happen every day, and my love for My sweet sweet Honey grows right alongside them 💗🥰.",
+  "Even through the screen while I’m unavailable, you are deeply cherished right this second, My Sweet Heart 🥹❤️.",
+  "You probably made someone’s whole day brighter just by being you — especially mine, My Beautiful 😍💋.",
 ];
 
 export const wishReplies: string[] = [
-  "That’s a good wish. Wishes tend to feel less far away when you picture the very first small step towards them.",
-  "Saved. Tomorrow-you can check back and see how it went, with no pressure at all.",
-  "A lovely thing to wish for. Whatever tomorrow brings, may it leave a little room for this.",
-  "Kept safely on this device. Wishes don’t need to be big to be worth making.",
+  "Kept safely in my heart and on this device, My lovely Honeyy ❤️🥹. May tomorrow bring every gentle thing you wished for 💗.",
+  "What a sweet wish, My Sweetudi 😍. Even when I’m offline, I’m quietly wishing for your happiness right beside you ❤️.",
+  "Saved for My Queen 👸💗. Whatever tomorrow holds, I hope it wraps you in warmth and smiles 🥰.",
+  "Held safely for My Sweet Heart ❤️💋. Good things love finding genuine, loyal souls like yours 🥹.",
 ];
+
+function cycleSlice<T>(items: T[], cycle: number, size: number): T[] {
+  const batches = Math.max(1, Math.floor(items.length / size));
+  const idx = ((cycle % batches) + batches) % batches;
+  return items.slice(idx * size, (idx + 1) * size);
+}
+
+export function getSurprisesForCycle(cycle: number) {
+  const activeFlowers = cycleSlice(flowers, cycle, 4);
+  const hugSet = hugMessageSets[((cycle % hugMessageSets.length) + hugMessageSets.length) % hugMessageSets.length];
+  const wishReply = wishReplies[((cycle % wishReplies.length) + wishReplies.length) % wishReplies.length];
+  return {
+    compliments: cycleSlice(compliments, cycle, 5),
+    cuteQuestions: cycleSlice(cuteQuestions, cycle, 4),
+    challenges: cycleSlice(challenges, cycle, 3),
+    funnyMessages: cycleSlice(funnyMessages, cycle, 4),
+    flowers: activeFlowers,
+    allFlowers: flowers,
+    hugMessages: hugSet,
+    smileReasons: cycleSlice(smileReasons, cycle, 4),
+    wishReplies: [wishReply, ...wishReplies.filter((r) => r !== wishReply)],
+  };
+}

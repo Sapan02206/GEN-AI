@@ -79,6 +79,7 @@ export function newId(): string {
 export function eraseAll(): void {
   [journalStore, settingsStore, gardenStore, wishStore, challengeStore, openedLettersStore].forEach((p) => p.reset());
   store.removeItem("rotation.v1");
+  store.removeItem("cycle.v1");
 }
 
 export function addJournalEntry(entry: Omit<JournalEntry, "id" | "ts">): void {

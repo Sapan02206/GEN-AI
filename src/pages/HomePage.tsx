@@ -1,13 +1,13 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Gift, HeartHandshake, Sparkles, Star } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CooldownIndicator } from "../components/CooldownIndicator";
 import { ExperienceCard } from "../components/ExperienceCard";
 import { MidnightMode } from "../components/MidnightMode";
 import { TimeGreeting } from "../components/TimeGreeting";
 import { personalization, siteCopy } from "../config/personalization";
-import { pocketReminders } from "../data/pocketReminders";
-import { compliments, funnyMessages, smileReasons } from "../data/surprises";
+import { getPocketRemindersForCycle } from "../data/pocketReminders";
+import { getSurprisesForCycle } from "../data/surprises";
 import type { useExperience } from "../hooks";
 import { dayKeys, type Phase } from "../logic/time";
 import { personalize } from "../logic/personalize";
@@ -31,20 +31,28 @@ export function HomePage({ exp, phase, onNavigate }: Props) {
   const [reminder, setReminder] = useState<string | null>(null);
   const [surprise, setSurprise] = useState<{ label: string; text: string } | null>(null);
 
+  const cycleReminders = useMemo(() => getPocketRemindersForCycle(exp.cycle), [exp.cycle]);
+  const cycleSurprises = useMemo(() => getSurprisesForCycle(exp.cycle), [exp.cycle]);
+
+  useEffect(() => {
+    setReminder(null);
+    setSurprise(null);
+  }, [exp.cycle]);
+
   const keys = dayKeys(exp.now);
   const today = personalization.specialDates.filter((d) => d.date === keys.monthDay || d.date === keys.full);
   const welcome = personalization.personalWelcome.trim();
 
   const giveReminder = () => {
-    setReminder((r) => pickRandom(pocketReminders, r ?? undefined));
+    setReminder((r) => pickRandom(cycleReminders, r ?? undefined));
     playSound("reveal");
   };
 
   const giveSurprise = () => {
     const kinds = [
-      { label: "A compliment", list: compliments },
-      { label: "Something silly", list: funnyMessages },
-      { label: "A reason to smile", list: smileReasons },
+      { label: "A compliment", list: cycleSurprises.compliments },
+      { label: "Something silly", list: cycleSurprises.funnyMessages },
+      { label: "A reason to smile", list: cycleSurprises.smileReasons },
     ];
     const k = pickRandom(kinds);
     setSurprise({ label: k.label, text: pickRandom(k.list) });
@@ -54,7 +62,7 @@ export function HomePage({ exp, phase, onNavigate }: Props) {
   return (
     <div className="space-y-6">
       <section className="px-1 pt-2 text-center">
-        <TimeGreeting now={exp.now} variant="hero" />
+        <TimeGreeting now={exp.now} variant="hero" cycle={exp.cycle} />
         <p className="mx-auto mt-3 max-w-md text-[0.98rem] text-muted">{siteCopy.tagline}</p>
         <p className="mx-auto mt-1 max-w-md text-sm text-muted">{siteCopy.secondary}</p>
       </section>

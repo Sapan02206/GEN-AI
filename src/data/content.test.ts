@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { categoryLabels, experiences } from "./experiences";
+import { getLettersForCycle, rotatingLetters } from "./letters";
+import { getPocketRemindersForCycle } from "./pocketReminders";
+import { getSurprisesForCycle } from "./surprises";
 import type { CategoryId } from "../types";
 
 const words = (s: string) => new Set(s.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/).filter((w) => w.length > 3));
@@ -93,5 +96,29 @@ describe("content library", () => {
     expect(day.length).toBeGreaterThan(100);
     expect(late.length).toBeGreaterThan(80);
     expect(experiences.filter((e) => e.times?.includes("midnight")).length).toBeGreaterThanOrEqual(20);
+  });
+
+  it("rotates letters, surprises, and pocket reminders across cycles without anniversary text", () => {
+    const l0 = getLettersForCycle(0);
+    const l1 = getLettersForCycle(1);
+    expect(l0).toHaveLength(rotatingLetters.length);
+    for (let i = 0; i < l0.length; i++) {
+      expect(l0[i].id).toBe(l1[i].id);
+      expect(l0[i].body).not.toBe(l1[i].body);
+      expect(l0[i].body).not.toMatch(/anniversary/i);
+      expect(l1[i].body).not.toMatch(/anniversary/i);
+    }
+
+    const s0 = getSurprisesForCycle(0);
+    const s1 = getSurprisesForCycle(1);
+    expect(s0.compliments).not.toEqual(s1.compliments);
+    expect(s0.cuteQuestions).not.toEqual(s1.cuteQuestions);
+    expect(s0.funnyMessages).not.toEqual(s1.funnyMessages);
+    expect(s0.smileReasons).not.toEqual(s1.smileReasons);
+    expect(s0.hugMessages).not.toEqual(s1.hugMessages);
+
+    const r0 = getPocketRemindersForCycle(0);
+    const r1 = getPocketRemindersForCycle(1);
+    expect(r0).not.toEqual(r1);
   });
 });

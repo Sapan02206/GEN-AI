@@ -151,3 +151,42 @@ export function resolveExperience(opts: {
     nextAt,
   };
 }
+
+export const CYCLE_KEY = "cycle.v1";
+
+export interface CycleState {
+  version: 1;
+  cycle: number;
+  shownAt: number;
+}
+
+function isCycleState(v: unknown): v is CycleState {
+  if (typeof v !== "object" || v === null) return false;
+  const s = v as Record<string, unknown>;
+  return (
+    s.version === 1 &&
+    typeof s.cycle === "number" &&
+    Number.isFinite(s.cycle) &&
+    typeof s.shownAt === "number" &&
+    Number.isFinite(s.shownAt)
+  );
+}
+
+/**
+ * Tracks the current rotation cycle anchored to the active experience's `shownAt`
+ * timestamp so Home, Letters, and Surprises rotate together every 45 minutes.
+ */
+export function resolveCycle(opts: { shownAt: number; storage: KV; key?: string }): number {
+  const { shownAt, storage, key = CYCLE_KEY } = opts;
+  const saved = readJSON<CycleState | null>(storage, key, null, isCycleState as (v: unknown) => v is CycleState | null);
+  if (!saved) {
+    writeJSON(storage, key, { version: 1, cycle: 0, shownAt });
+    return 0;
+  }
+  if (saved.shownAt !== shownAt) {
+    const next = saved.cycle + 1;
+    writeJSON(storage, key, { version: 1, cycle: next, shownAt });
+    return next;
+  }
+  return saved.cycle;
+}

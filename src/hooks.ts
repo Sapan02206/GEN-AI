@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { experiences } from "./data/experiences";
 import { getNow } from "./logic/clock";
-import { resolveExperience, ROTATION_KEY, type Resolved } from "./logic/rotation";
+import { CYCLE_KEY, resolveCycle, resolveExperience, ROTATION_KEY, type Resolved } from "./logic/rotation";
 import { nightProgress, phaseOf, timeSlot } from "./logic/time";
 import { store } from "./state";
 import type { Route } from "./types";
@@ -35,11 +35,12 @@ export function useNow(tickMs = 20_000): number {
  * they are never the source of truth.
  */
 export function useExperience() {
-  const resolve = useCallback(
-    () => resolveExperience({ now: getNow(), library: experiences, storage: store, key: ROTATION_KEY }),
-    [],
-  );
-  const [snap, setSnap] = useState<Resolved>(resolve);
+  const resolve = useCallback(() => {
+    const exp = resolveExperience({ now: getNow(), library: experiences, storage: store, key: ROTATION_KEY });
+    const cycle = resolveCycle({ shownAt: exp.state.shownAt, storage: store, key: CYCLE_KEY });
+    return { ...exp, cycle };
+  }, []);
+  const [snap, setSnap] = useState<Resolved & { cycle: number }>(resolve);
   const [now, setNow] = useState(getNow);
 
   const sync = useCallback(() => {
@@ -52,7 +53,7 @@ export function useExperience() {
       if (document.visibilityState === "visible") sync();
     };
     const onStorage = (e: StorageEvent) => {
-      if (e.key && e.key.endsWith(ROTATION_KEY)) sync();
+      if (e.key && (e.key.endsWith(ROTATION_KEY) || e.key.endsWith(CYCLE_KEY))) sync();
     };
     document.addEventListener("visibilitychange", onVisible);
     window.addEventListener("focus", sync);

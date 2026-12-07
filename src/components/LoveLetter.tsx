@@ -155,7 +155,7 @@ function LetterViewer({ letter, onClose }: ViewerProps) {
                 {letter.occasion}
               </p>
               <h2 className="heading mb-5 pr-8 text-[1.9rem]" style={{ color: "#2a1d44" }}>
-                {letter.title}
+                {personalize(letter.title, personalization)}
               </h2>
               <div className="prose-letter heading text-[1.28rem] leading-[1.65]" style={{ fontWeight: 400 }}>
                 {paragraphs.map((para, i) => (

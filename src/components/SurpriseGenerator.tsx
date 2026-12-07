@@ -1,18 +1,15 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Dices, Flower2, HandHeart, HelpCircle, Laugh, ListChecks, MessageCircleHeart, Smile, Star, Wand2, type LucideIcon } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
-import { pocketReminders } from "../data/pocketReminders";
+import { getPocketRemindersForCycle } from "../data/pocketReminders";
 import {
-  challenges,
-  compliments,
-  cuteQuestions,
   factQuiz,
-  flowers,
-  funnyMessages,
-  hugMessages,
+  flowers as allFlowers,
+  getSurprisesForCycle,
   needsQuiz,
-  smileReasons,
-  wishReplies,
+  type Challenge,
+  type Flower,
+  type HugMessageSet,
 } from "../data/surprises";
 import {
   addJournalEntry,
@@ -97,12 +94,12 @@ function PickOne({ items, intro, button }: { items: string[]; intro: string; but
   );
 }
 
-function QuestionCard() {
+function QuestionCard({ questions }: { questions: string[] }) {
   const [q, setQ] = useState<string | null>(null);
   const [answer, setAnswer] = useState("");
   const [saved, setSaved] = useState(false);
   const draw = () => {
-    setQ((c) => pick(cuteQuestions, c ?? undefined));
+    setQ((c) => pick(questions, c ?? undefined));
     setAnswer("");
     setSaved(false);
     playSound("reveal");
@@ -269,12 +266,12 @@ function FactQuiz() {
   );
 }
 
-function ChallengeCard() {
+function ChallengeCard({ items }: { items: Challenge[] }) {
   const [count, setCount] = usePersistent(challengeStore);
-  const [c, setC] = useState<(typeof challenges)[number] | null>(null);
+  const [c, setC] = useState<Challenge | null>(null);
   const [doneNow, setDoneNow] = useState(false);
   const draw = () => {
-    setC((cur) => pick(challenges, cur ?? undefined));
+    setC((cur) => pick(items, cur ?? undefined));
     setDoneNow(false);
   };
   return (
@@ -315,7 +312,7 @@ function ChallengeCard() {
   );
 }
 
-function HugCard() {
+function HugCard({ hugMessages }: { hugMessages: HugMessageSet }) {
   const [phase, setPhase] = useState<"idle" | "holding" | "done">("idle");
   const [secs, setSecs] = useState(0);
   const [timer, setTimer] = useState<number | null>(null);
@@ -382,17 +379,17 @@ function HugCard() {
   );
 }
 
-function FlowerCard() {
+function FlowerCard({ activeFlowers }: { activeFlowers: Flower[] }) {
   const [garden, setGarden] = usePersistent(gardenStore);
-  const [last, setLast] = useState<(typeof flowers)[number] | null>(null);
+  const [last, setLast] = useState<Flower | null>(null);
 
   const plant = () => {
-    const f = pick(flowers, last ?? undefined);
+    const f = pick(activeFlowers, last ?? undefined);
     setLast(f);
     setGarden([...garden, f.id].slice(-40));
     playSound("bloom");
   };
-  const byId = new Map(flowers.map((f) => [f.id, f]));
+  const byId = new Map(allFlowers.map((f) => [f.id, f]));
 
   return (
     <div>
@@ -440,14 +437,14 @@ function FlowerCard() {
   );
 }
 
-function JarCard() {
+function JarCard({ reminders }: { reminders: string[] }) {
   const [shake, setShake] = useState(0);
   const [note, setNote] = useState<string | null>(null);
   const [seen, setSeen] = useState<string[]>([]);
 
   const open = () => {
-    const pool = pocketReminders.filter((r) => !seen.includes(r));
-    const next = pick(pool.length ? pool : pocketReminders, note ?? undefined);
+    const pool = reminders.filter((r) => !seen.includes(r));
+    const next = pick(pool.length ? pool : reminders, note ?? undefined);
     setSeen((s) => (pool.length ? [...s, next] : [next]));
     setNote(next);
     setShake((n) => n + 1);
@@ -456,7 +453,7 @@ function JarCard() {
 
   return (
     <div className="text-center">
-      <p className="text-sm text-muted">{pocketReminders.length} little reminders live in here. Give it a shake.</p>
+      <p className="text-sm text-muted">{reminders.length} little reminders live in here right now. Give it a shake.</p>
       <motion.button
         type="button"
         onClick={open}
@@ -482,7 +479,7 @@ function JarCard() {
   );
 }
 
-function WishCard() {
+function WishCard({ wishReplies }: { wishReplies: string[] }) {
   const [wishes, setWishes] = usePersistent(wishStore);
   const [text, setText] = useState("");
   const [reply, setReply] = useState<string | null>(null);
@@ -522,36 +519,39 @@ function WishCard() {
 
 interface Props {
   onNavigate: (route: Route, param?: string) => void;
+  cycle?: number;
 }
 
-export function SurpriseGenerator({ onNavigate }: Props) {
+export function SurpriseGenerator({ onNavigate, cycle = 0 }: Props) {
   const [active, setActive] = useState<CardId | null>(null);
   const current = CARDS.find((c) => c.id === active);
+  const batch = useMemo(() => getSurprisesForCycle(cycle), [cycle]);
+  const reminders = useMemo(() => getPocketRemindersForCycle(cycle), [cycle]);
 
   const body = (id: CardId) => {
     switch (id) {
       case "compliment":
-        return <PickOne items={compliments} intro="Something true and kind, picked at random." button="Give me a compliment" />;
+        return <PickOne key={`c-${cycle}`} items={batch.compliments} intro="Something true and loving from my heart." button="Give me a compliment" />;
       case "question":
-        return <QuestionCard />;
+        return <QuestionCard key={`q-${cycle}`} questions={batch.cuteQuestions} />;
       case "needs":
         return <NeedsQuiz onNavigate={onNavigate} />;
       case "fact":
         return <FactQuiz />;
       case "challenge":
-        return <ChallengeCard />;
+        return <ChallengeCard key={`ch-${cycle}`} items={batch.challenges} />;
       case "funny":
-        return <PickOne items={funnyMessages} intro="Absolutely no advice. Only nonsense." button="Something silly, please" />;
+        return <PickOne key={`f-${cycle}`} items={batch.funnyMessages} intro="Sweet, silly little smiles just for you." button="Make me smile" />;
       case "hug":
-        return <HugCard />;
+        return <HugCard key={`h-${cycle}`} hugMessages={batch.hugMessages} />;
       case "flower":
-        return <FlowerCard />;
+        return <FlowerCard key={`fl-${cycle}`} activeFlowers={batch.flowers} />;
       case "jar":
-        return <JarCard />;
+        return <JarCard key={`j-${cycle}`} reminders={reminders} />;
       case "wish":
-        return <WishCard />;
+        return <WishCard wishReplies={batch.wishReplies} />;
       case "smile":
-        return <PickOne items={smileReasons} intro="One small, genuine reason to smile." button="Give me a reason" />;
+        return <PickOne key={`s-${cycle}`} items={batch.smileReasons} intro="One warm, genuine reason to smile." button="Give me a reason" />;
     }
   };
 
