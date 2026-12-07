@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { CooldownIndicator } from "../components/CooldownIndicator";
 import { ExperienceCard } from "../components/ExperienceCard";
 import { MidnightMode } from "../components/MidnightMode";
+import { MoodBridge } from "../components/MoodBridge";
 import { TimeGreeting } from "../components/TimeGreeting";
 import { personalization } from "../config/personalization";
 import { getStoryForMoment } from "../config/story";
@@ -177,13 +178,15 @@ export function HomePage({ exp, phase, onNavigate }: Props) {
         </span>
         <span className="mt-1 block text-sm opacity-80">
           {isMidnight
-            ? "Special 12:00 night heart theme & 10 revolving midnight universes of courage, love, and closeness."
-            : "Step inside my heart — 10 revolving universes to make you feel braver, stronger, and deeply loved every 45 minutes."}
+            ? "Special 12:00 night heart theme & 11 revolving midnight universes of courage, love, and never feeling alone."
+            : "Step inside my heart — 11 revolving universes to make you feel braver, stronger, never alone, and deeply loved every 45 minutes."}
         </span>
         <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium" style={{ color: isMidnight ? "#ff9ec0" : "#b83260" }}>
           Enter My Heart <ArrowRight size={15} aria-hidden="true" />
         </span>
       </button>
+
+      <MoodBridge cycle={exp.cycle} phase={phase} onNavigate={onNavigate} />
 
       <ExperienceCard experience={exp.experience} shownAt={exp.state.shownAt} isNew={exp.isNew} onNavigate={onNavigate} />
 

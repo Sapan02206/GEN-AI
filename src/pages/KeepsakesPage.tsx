@@ -1,11 +1,12 @@
 import { Download, Heart, Moon, ShieldCheck, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { formatWhen, KIND_LABEL } from "../components/JournalPad";
+import { KissHugJar } from "../components/KissHugJar";
 import { Modal } from "../components/Modal";
 import { personalization } from "../config/personalization";
 import { composeSectionComfortNote } from "../data/loveEngine";
 import type { Phase } from "../logic/time";
-import { eraseAll, gardenStore, journalStore, usePersistent, wishStore } from "../state";
+import { eraseAll, gardenStore, journalStore, lanternStore, usePersistent, wishStore } from "../state";
 
 interface Props {
   cycle?: number;
@@ -29,6 +30,7 @@ export function KeepsakesPage({ cycle = 0, phase = "day" }: Props) {
   const [entries, setEntries] = usePersistent(journalStore);
   const [wishes] = usePersistent(wishStore);
   const [garden] = usePersistent(gardenStore);
+  const [lanterns] = usePersistent(lanternStore);
   const [confirm, setConfirm] = useState(false);
   const memories = personalization.memories;
 
@@ -68,6 +70,8 @@ export function KeepsakesPage({ cycle = 0, phase = "day" }: Props) {
           <p className="heading text-[1.2rem] leading-snug">{loveNote}</p>
         </div>
       </div>
+
+      <KissHugJar cycle={cycle} phase={phase} />
 
       <section aria-labelledby="mem-h">
         <h2 id="mem-h" className="heading mb-3 text-[1.8rem]">Our memories</h2>
@@ -122,12 +126,18 @@ export function KeepsakesPage({ cycle = 0, phase = "day" }: Props) {
       </section>
 
       <section aria-labelledby="wish-h">
-        <h2 id="wish-h" className="heading mb-3 text-[1.8rem]">Wishes and garden</h2>
-        {wishes.length === 0 && garden.length === 0 ? (
-          <div className="surface p-5 text-sm text-muted">Wishes you make and flowers you plant in Surprises will show up here.</div>
+        <h2 id="wish-h" className="heading mb-3 text-[1.8rem]">Wishes, lanterns and garden</h2>
+        {wishes.length === 0 && garden.length === 0 && lanterns.length === 0 ? (
+          <div className="surface p-5 text-sm text-muted">Wishes you make, sky lanterns you release, and flowers you plant will show up here.</div>
         ) : (
           <div className="surface space-y-3 p-5">
             {garden.length > 0 && <p className="text-xl" aria-label={`${garden.length} flowers planted`}>{garden.length} flowers planted 🌷</p>}
+            {lanterns.map((l) => (
+              <div key={l.id} className="rounded-xl bg-accentsoft p-3 text-[0.95rem]">
+                <p className="text-xs text-muted">🏮 {formatWhen(l.ts)} · {l.text}</p>
+                <p className="mt-1 italic opacity-90">{l.reply}</p>
+              </div>
+            ))}
             {wishes.map((w) => (
               <p key={w.ts} className="text-[0.98rem]">
                 <span className="text-xs text-muted">{formatWhen(w.ts)} · </span>

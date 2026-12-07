@@ -6,6 +6,15 @@ import { getSurprisesForCycle } from "./surprises";
 import { getStoryForMoment, midnightStoryEditions, storyEditions } from "../config/story";
 import { feelingUniverses, getHeartUniverseForMoment } from "./heartUniverse";
 import { composeGreeting, composeHomeTagline, composeOverflowMarriageLetter } from "./loveEngine";
+import {
+  getFutureScratchCards,
+  getHoldHandLines,
+  getKissJarReaction,
+  getMoodBridgeFlows,
+  getSecretVaultContent,
+  getSkyLanternReply,
+  getVoiceNotes,
+} from "./addonsLove";
 import { daySiteThemes, getSiteTheme, heartUniverseDayTheme, heartUniverseMidnightTheme, midnightSiteThemes } from "../logic/bgThemes";
 import type { CategoryId } from "../types";
 
@@ -171,8 +180,9 @@ describe("content library", () => {
     const h0 = getHeartUniverseForMoment(0, "day");
     const h1 = getHeartUniverseForMoment(1, "day");
     const hMid = getHeartUniverseForMoment(0, "midnight");
-    expect(feelingUniverses.length).toBe(10);
-    expect(h0.universes).toHaveLength(10);
+    expect(feelingUniverses.length).toBe(11);
+    expect(h0.universes).toHaveLength(11);
+    expect(h0.universes.some((u) => u.id === "loneliness")).toBe(true);
     expect(hMid.isMidnight).toBe(true);
     for (let i = 0; i < feelingUniverses.length; i++) {
       expect(h0.universes[i].entry.message).not.toBe(h1.universes[i].entry.message);
@@ -229,5 +239,57 @@ describe("content library", () => {
     expect(greetingsSeen.size).toBeGreaterThanOrEqual(500);
     expect(taglinesSeen.size).toBeGreaterThanOrEqual(500);
     expect(marriageSeen.size).toBeGreaterThanOrEqual(500);
+  });
+
+  it("provides 500+ non-repeating cycles for the Never Alone universe and all 7 interactive add-ons", () => {
+    const N = 550;
+    const lonelySeen = new Set<string>();
+    const lanternSeen = new Set<string>();
+    const moodSeen = new Set<string>();
+    const handSeen = new Set<string>();
+    const scratchSeen = new Set<string>();
+    const voiceSeen = new Set<string>();
+    const jarSeen = new Set<string>();
+    const vaultSeen = new Set<string>();
+
+    for (let c = 0; c < N; c++) {
+      const hu = getHeartUniverseForMoment(c, "day");
+      const lonely = hu.universes.find((u) => u.id === "loneliness")!;
+      expect(lonely.entry.message).not.toMatch(/anniversary/i);
+      lonelySeen.add(lonely.entry.message);
+
+      const lan = getSkyLanternReply("I feel quiet", c, "day");
+      expect(lan).not.toMatch(/anniversary/i);
+      lanternSeen.add(lan);
+
+      const moods = getMoodBridgeFlows(c, "day");
+      moodSeen.add(moods[0].steps.map((s) => s.text).join("|"));
+
+      const hand = getHoldHandLines(c, "day");
+      handSeen.add(hand.join("|"));
+
+      const cards = getFutureScratchCards(c, "day");
+      scratchSeen.add(cards.map((k) => `${k.revealTitle}:${k.revealBody}`).join("|"));
+
+      const voice = getVoiceNotes(c, "day");
+      voiceSeen.add(voice.map((v) => v.lines.join(" ")).join("|"));
+
+      const jar = getKissJarReaction("kiss", 1, c, "day");
+      expect(jar).not.toMatch(/anniversary/i);
+      jarSeen.add(jar);
+
+      const vault = getSecretVaultContent(c, "day");
+      expect(vault.paragraphs.join(" ")).not.toMatch(/anniversary/i);
+      vaultSeen.add(vault.paragraphs.join("|"));
+    }
+
+    expect(lonelySeen.size).toBeGreaterThanOrEqual(500);
+    expect(lanternSeen.size).toBeGreaterThanOrEqual(500);
+    expect(moodSeen.size).toBeGreaterThanOrEqual(500);
+    expect(handSeen.size).toBeGreaterThanOrEqual(500);
+    expect(scratchSeen.size).toBeGreaterThanOrEqual(500);
+    expect(voiceSeen.size).toBeGreaterThanOrEqual(500);
+    expect(jarSeen.size).toBeGreaterThanOrEqual(500);
+    expect(vaultSeen.size).toBeGreaterThanOrEqual(500);
   });
 });

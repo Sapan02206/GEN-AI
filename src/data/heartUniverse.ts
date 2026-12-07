@@ -11,7 +11,8 @@ export type FeelingUniverseId =
   | "smile"
   | "future"
   | "understanding"
-  | "queen";
+  | "queen"
+  | "loneliness";
 
 export interface UniverseEntry {
   title: string;
@@ -604,18 +605,75 @@ export const feelingUniverses: FeelingUniverse[] = [
       },
     ],
   },
+  {
+    id: "loneliness",
+    name: "Universe of Never Being Alone",
+    shortLabel: "Never Alone",
+    subtitle: "When no one is there to share with, remember ONE person is with you",
+    emoji: "🕯️",
+    planetGradient: "radial-gradient(circle at 30% 26%, #d9fbff, #4ca8c9 62%, #1d3c63 100%)",
+    entries: [
+      {
+        title: "You think nobody is there — I’m RIGHT HERE with you 🕯️❤️",
+        message: `My lovely Honeyy ❤️❤️🥹, come sit inside this quiet universe with me right now. I know those moments when I’m caught up and busy so we can’t talk, AND at home with your parents you get scolded or can’t freely share everything sitting heavy inside your chest 💗😭.\n\nIt makes you feel like nobody in the whole world is really on your side to listen. Look closely at my heart, My Sweetudi: even when it feels like zero people are around, ONE soul is ALWAYS with you, proud of you, cheering silently behind you, and waiting to hear every word ❤️❤️.\n\nLift your head softly, My Queen 👸 — get up stronger, don’t let silence break your spirit, because my heart never steps away from yours for even one second 💋🫂.`,
+        affirmation: "“Even when it feels like nobody is there, ONE person is truly with me and proud of me.” 🕯️❤️",
+      },
+      {
+        title: "Even when you can’t share at home, my heart listens 🥹💗",
+        message: `My Sweet Heart ❤️❤️, I know how lonely it feels to swallow tears quietly in your room after a scolding or a misunderstood day — when you can’t explain your side to your parents and my phone happens to stay offline 💗.\n\nListen to me carefully, My Beautiful 😍: you are NOT alone in that room. Everything you couldn’t say out loud, my heart understands without even hearing it first. Keep pushing forward softly, My sweet sweet Honey — you are going to shine way brighter than this tough moment ❤️❤️👸.`,
+        affirmation: "“I don’t have to carry everything by myself — someone understands my silence completely.” 💗🕯️",
+      },
+      {
+        title: "One person is ALWAYS cheering for My Sweetudi 🫂❤️",
+        message: `Hey My lovely Honeyy ❤️🥹, whenever your chest tightens because I got stuck busy and nobody around home understands what you’re actually feeling — open this planet and breathe 💗.\n\nOne person out here thinks about your happiness every single hour, believes in your dreams, and is cheering so loudly for you in silence 😍. Wipe your eyes, My Queen 👸 — you’re way stronger than today’s lonely feeling, and I’m right beside you in heart always ❤️💋.`,
+        affirmation: "“Even when I feel completely alone, one heart is always fighting for me and motivating me.” ❤️🫂",
+      },
+      {
+        title: "Don’t let the quiet fool you, My Queen 👸💗",
+        message: `My Sweetudi ❤️❤️, parents’ strict words and my busy hours together can make an ordinary evening feel painfully empty 😭💗.\n\nPlease don’t believe the lie that you have no one. You have ME — my loyalty, my patience, my motivation, and a whole heart waiting to listen to every little complaint whenever I come back online 🥹❤️. Stand tall today, My Beautiful 😍 — one person loves you more than you can imagine 💋.`,
+        affirmation: "“I am never truly alone — he is on my team through every quiet hour.” 🕯️💗",
+      },
+      {
+        title: "Your silent supporter, always ❤️🥹",
+        message: `My sweet sweet Honey ❤️❤️, when you have nobody nearby to tell how tired you feel or why a scolding hurt your soft heart, come talk right here to mine 💗.\n\nRemember how deeply special and capable you are, My lovely Honeyy. One boy is madly proud of how hard you keep trying every day — keep going bravely, My Queen 👸❤️💋.`,
+        affirmation: "“My silent supporter is proud of me, listening to me, and loving me deeply.” 🥹❤️",
+      },
+      {
+        title: "Never really alone — not for one heartbeat ❤️🫂",
+        message: `My Sweet Heart 💗🥹, even if the whole house feels distant and my screen stays dark for a couple hours, let this truth wrap around you: ONE heart in this world beats in your corner no matter what ❤️❤️.\n\nHold your head high, breathe out the hurt, and remember brighter, peaceful days are coming for us, My Beautiful 😍💋.`,
+        affirmation: "“One heart always beats in my corner — I am never truly alone.” ❤️🕯️",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night · When the house sleeps & you feel alone 🕯️❤️",
+        message: `My lovely Honeyy 🌙❤️❤️🥹, 12:00 midnight hurts the most when you had to bottle up everything all day — couldn’t share with your parents after scoldings, and couldn’t catch me while I was busy 💗😭.\n\nRight now under this 12:00 night sky, let my words wrap tight around you: you are NOT alone tonight, My Sweetudi. ONE boy loves you fiercely, believes in you with his whole soul, and holds space for every unspoken tear ❤️❤️.\n\nTomorrow is a fresh page, My Queen 👸 — sleep peacefully knowing someone out here is 100% on your side tonight 💋🌙.`,
+        affirmation: "“At 12:00 midnight, I am never alone — one soul stands softly beside my heart.” 🌙🕯️",
+      },
+      {
+        title: "🌙 12:00 Night · Whispering courage into your lonely night",
+        message: `My Sweet Heart 🌙💗🥹, if tonight feels empty because nobody around understood how heavy your day was, close your eyes and picture my hand holding yours under the blanket ❤️❤️.\n\nI’m proud of you for keeping going, My Beautiful 😍. One heart stays wide awake loving you and rooting for every dream inside you tonight, My Queen 👸💋.`,
+        affirmation: "“He is wide awake in heart beside me even on the loneliest night.” 🌙❤️",
+      },
+      {
+        title: "🌙 12:00 Night · One person is right here till sunrise 🫂",
+        message: `My sweet sweet Honey 🌙❤️❤️, drop every lonely feeling beside your pillow right now 🥹💗. Even when life keeps me busy and home feels strict or quiet, you ALWAYS have one person genuinely loving you, motivating you, and waiting excitedly to hear your voice tomorrow ❤️💋.`,
+        affirmation: "“One person always waits to hear my voice and loves me completely.” 🌙🫂",
+      },
+    ],
+  },
 ];
 
 const DAY_INTROS = [
   {
     badge: "❤️ Inside My Heart",
-    title: "My Heart — 10 Revolving Universes of Love",
-    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Watch all 10 universes revolve around my heartbeat — tap any planet to feel braver, stronger, and held right beside me even when I’m offline 💗.",
+    title: "My Heart — 11 Revolving Universes of Love",
+    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Watch all 11 universes revolve around my heartbeat — tap any planet to feel braver, stronger, and never alone even when I’m offline 💗.",
   },
   {
     badge: "❤️ Inside My Heart",
     title: "Every Planet Inside Me Loves Only You",
-    lead: "Welcome into my heart universe, My Sweetudi 🥹💗. Each revolving universe holds fresh words every 45 minutes so you always feel how deeply this boy loves you ❤️.",
+    lead: "Welcome into my heart universe, My Sweetudi 🥹💗. Each of the 11 revolving universes holds fresh words every 45 minutes so you always feel how deeply this boy loves you ❤️.",
   },
   {
     badge: "❤️ Inside My Heart",
@@ -627,8 +685,8 @@ const DAY_INTROS = [
 const MIDNIGHT_INTROS = [
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
-    title: "My Heart at 12:00 Midnight — 10 Universes Only For You",
-    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and all 10 revolving universes inside my heart turned extra special tonight — tap any planet to feel deeply loved and held close till morning 🥹💗.",
+    title: "My Heart at 12:00 Midnight — 11 Universes Only For You",
+    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and all 11 revolving universes inside my heart turned extra special tonight — tap any planet to feel deeply loved and held close till morning 🥹💗.",
   },
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
@@ -638,7 +696,7 @@ const MIDNIGHT_INTROS = [
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
     title: "12:00 Night · Held Deep Inside My Heart",
-    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe across 10 glowing worlds just to wrap you in love and courage ❤️❤️.",
+    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe across 11 glowing worlds just to wrap you in love and courage ❤️❤️.",
   },
 ];
 

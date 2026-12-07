@@ -16,14 +16,17 @@ interface Props {
   universes: OrbitPlanet[];
   isMidnight: boolean;
   onSelect: (id: FeelingUniverseId) => void;
+  onSunTap?: () => void;
+  sunTapHint?: string | null;
 }
 
 const RINGS = [
-  { diameterPct: 30, durationSec: 24, startDeg: 22 },
-  { diameterPct: 45, durationSec: 36, startDeg: 96 },
-  { diameterPct: 60, durationSec: 50, startDeg: 154 },
-  { diameterPct: 75, durationSec: 68, startDeg: 48 },
-  { diameterPct: 90, durationSec: 88, startDeg: 128 },
+  { diameterPct: 26, durationSec: 22, startDeg: 18 },
+  { diameterPct: 39, durationSec: 32, startDeg: 86 },
+  { diameterPct: 52, durationSec: 44, startDeg: 146 },
+  { diameterPct: 65, durationSec: 58, startDeg: 40 },
+  { diameterPct: 78, durationSec: 74, startDeg: 112 },
+  { diameterPct: 91, durationSec: 92, startDeg: 205 },
 ];
 
 const PLANET_TEXTURES: Record<
@@ -84,16 +87,15 @@ const PLANET_TEXTURES: Record<
     moon: { dur: "6.8s", dist: "clamp(23px, 4vw, 38px)", tint: "#fff1c2" },
     scale: 1.1,
   },
+  loneliness: {
+    glow: "rgba(115, 225, 245, 0.68)",
+    band: "radial-gradient(circle at 40% 35%, rgba(255,255,255,0.5), transparent 46%), radial-gradient(circle at 65% 68%, rgba(165,195,255,0.4), transparent 44%)",
+    moon: { dur: "5.8s", dist: "clamp(22px, 3.8vw, 37px)", tint: "#d6f8ff" },
+    scale: 1.08,
+  },
 };
 
-/**
- * Expansive, unboxed cosmic solar system inside "My Heart":
- * - Fluid full-bleed cosmic stage with softly feathered radial edge glow (no fixed boxed frame)
- * - 125 multi-depth twinkling stars, drifting nebula clouds, Milky Way dust & rotating asteroid belt
- * - Central pulsing Heart Sun with solar corona
- * - 10 textured 3D planets with atmosphere rims, tilted rings, and live orbiting moonlets
- */
-export function HeartOrbit({ universes, isMidnight, onSelect }: Props) {
+export function HeartOrbit({ universes, isMidnight, onSelect, onSunTap, sunTapHint }: Props) {
   const spaceStars = useMemo(
     () =>
       Array.from({ length: 125 }, (_, i) => {
@@ -254,8 +256,12 @@ export function HeartOrbit({ universes, isMidnight, onSelect }: Props) {
               "radial-gradient(circle, rgba(255,155,195,0.48) 0%, rgba(255,90,145,0.22) 45%, transparent 74%)",
           }}
         />
-        <div
-          className="pointer-events-none absolute left-1/2 top-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full"
+        <button
+          type="button"
+          onClick={onSunTap}
+          title="Tap My Heart 5 times to unlock our secret vault"
+          aria-label="My Heart center star — tap 5 times to unlock secret vault"
+          className="pointer-events-auto absolute left-1/2 top-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none"
           style={{
             width: "clamp(58px, 10.5vw, 88px)",
             height: "clamp(58px, 10.5vw, 88px)",
@@ -271,9 +277,9 @@ export function HeartOrbit({ universes, isMidnight, onSelect }: Props) {
           <span className="mt-0.5 text-[0.5rem] font-semibold tracking-wider text-white sm:text-[0.68rem]">
             MY HEART
           </span>
-        </div>
+        </button>
 
-        {/* 5 Concentric Revolving Orbits (2 Textured 3D Planets per Orbit = 10 Feeling Universes) */}
+        {/* 6 Concentric Revolving Orbits (All 11 Feeling Universes) */}
         {RINGS.map((ring, rIdx) => {
           const pair = universes.slice(rIdx * 2, rIdx * 2 + 2);
           const half = ring.diameterPct / 2;
@@ -395,7 +401,9 @@ export function HeartOrbit({ universes, isMidnight, onSelect }: Props) {
       </div>
 
       <p className="text-center text-xs text-muted">
-        Hover or hold to pause the orbit · tap any revolving planet (or pick below) to explore that universe
+        {sunTapHint
+          ? sunTapHint
+          : "Hover or hold to pause the orbit · tap any revolving planet (or pick below) to explore · psst: tap MY HEART 5 times for a secret"}
       </p>
 
       {/* Quick Planet Directory */}

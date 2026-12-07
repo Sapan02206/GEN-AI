@@ -59,6 +59,17 @@ export interface Wish {
   ts: number;
   text: string;
 }
+export interface KissJarState {
+  kisses: number;
+  hugs: number;
+  midnightVisits: number;
+}
+export interface SkyLantern {
+  id: string;
+  text: string;
+  reply: string;
+  ts: number;
+}
 
 export const journalStore = persistent<JournalEntry[]>("journal.v1", [], isArray);
 export const settingsStore = persistent<Settings>(
@@ -70,6 +81,17 @@ export const gardenStore = persistent<string[]>("garden.v1", [], isArray);
 export const wishStore = persistent<Wish[]>("wishes.v1", [], isArray);
 export const challengeStore = persistent<number>("challenges.v1", 0, (v): v is number => typeof v === "number");
 export const openedLettersStore = persistent<string[]>("letters-opened.v1", [], isArray);
+export const kissJarStore = persistent<KissJarState>(
+  "kiss-jar.v1",
+  { kisses: 0, hugs: 0, midnightVisits: 0 },
+  (v): v is KissJarState =>
+    typeof v === "object" &&
+    v !== null &&
+    typeof (v as KissJarState).kisses === "number" &&
+    typeof (v as KissJarState).hugs === "number",
+);
+export const lanternStore = persistent<SkyLantern[]>("lanterns.v1", [], isArray);
+export const vaultUnlockedStore = persistent<boolean>("vault.v1", false, (v): v is boolean => typeof v === "boolean");
 
 export function newId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
@@ -77,7 +99,17 @@ export function newId(): string {
 
 /** Everything the site has stored on this device. Used by "Erase everything". */
 export function eraseAll(): void {
-  [journalStore, settingsStore, gardenStore, wishStore, challengeStore, openedLettersStore].forEach((p) => p.reset());
+  [
+    journalStore,
+    settingsStore,
+    gardenStore,
+    wishStore,
+    challengeStore,
+    openedLettersStore,
+    kissJarStore,
+    lanternStore,
+    vaultUnlockedStore,
+  ].forEach((p) => p.reset());
   store.removeItem("rotation.v1");
   store.removeItem("cycle.v1");
 }

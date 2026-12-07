@@ -1,12 +1,18 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Heart, Moon, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
+import { FutureScratchCards } from "../components/FutureScratchCards";
 import { HeartbeatHold } from "../components/HeartbeatHold";
 import { HeartFillLetter } from "../components/HeartFillLetter";
 import { HeartOrbit } from "../components/HeartOrbit";
+import { HoldMyHand } from "../components/HoldMyHand";
+import { SecretHeartVault } from "../components/SecretHeartVault";
+import { SkyLanterns } from "../components/SkyLanterns";
+import { VoiceNoteCards } from "../components/VoiceNoteCards";
 import { getHeartUniverseForMoment, type FeelingUniverseId } from "../data/heartUniverse";
 import type { Phase } from "../logic/time";
-import { playSound } from "../sound";
+import { playSound, pulseHaptic } from "../sound";
+import { usePersistent, vaultUnlockedStore } from "../state";
 import type { Route } from "../types";
 
 interface Props {
@@ -26,9 +32,31 @@ interface Props {
 export function HeartPage({ cycle = 0, phase = "day", ready = false, onRefresh, onNavigate }: Props) {
   const data = useMemo(() => getHeartUniverseForMoment(cycle, phase), [cycle, phase]);
   const [selectedId, setSelectedId] = useState<FeelingUniverseId | null>(null);
+  const [sunTaps, setSunTaps] = useState(0);
+  const [vaultUnlocked, setVaultUnlocked] = usePersistent(vaultUnlockedStore);
   const selected = data.universes.find((u) => u.id === selectedId) ?? null;
 
   const isMidnight = data.isMidnight;
+
+  const handleSunTap = () => {
+    playSound("soft");
+    pulseHaptic([45]);
+    setSunTaps((prev) => {
+      const next = prev + 1;
+      if (next >= 5 && !vaultUnlocked) {
+        setVaultUnlocked(true);
+        playSound("reveal");
+      }
+      return next;
+    });
+  };
+
+  const sunTapHint =
+    sunTaps > 0 && sunTaps < 5 && !vaultUnlocked
+      ? `✨ ${sunTaps}/5 taps on MY HEART — ${5 - sunTaps} more to unlock the Secret Heart Vault below!`
+      : vaultUnlocked || sunTaps >= 5
+        ? "🔓 Secret Heart Vault unlocked below — scroll down to read my private vows!"
+        : null;
 
   return (
     <div className="space-y-6">
@@ -154,6 +182,8 @@ export function HeartPage({ cycle = 0, phase = "day", ready = false, onRefresh, 
             <HeartOrbit
               universes={data.universes}
               isMidnight={isMidnight}
+              onSunTap={handleSunTap}
+              sunTapHint={sunTapHint}
               onSelect={(id) => {
                 setSelectedId(id);
                 playSound("soft");
@@ -165,6 +195,21 @@ export function HeartPage({ cycle = 0, phase = "day", ready = false, onRefresh, 
 
       {/* Big Step-by-Step Filling Heart + Overflow Marriage Love Letter */}
       <HeartFillLetter cycle={cycle} phase={phase} />
+
+      {/* Touch-Sync Hold My Hand with Heartbeat Vibration */}
+      <HoldMyHand cycle={cycle} phase={phase} />
+
+      {/* Offline Heart Voice Notes */}
+      <VoiceNoteCards cycle={cycle} phase={phase} />
+
+      {/* Our Future Golden Scratch Cards */}
+      <FutureScratchCards cycle={cycle} phase={phase} />
+
+      {/* Floating Wish & Sky Lanterns */}
+      <SkyLanterns cycle={cycle} phase={phase} />
+
+      {/* Secret Heart-Lock Vault (5 taps on MY HEART sun or secret word) */}
+      <SecretHeartVault cycle={cycle} phase={phase} sunTaps={sunTaps} onResetTaps={() => setSunTaps(0)} />
 
       {/* Interactive heartbeat inside his heart universe */}
       <section

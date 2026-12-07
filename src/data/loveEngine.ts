@@ -737,6 +737,25 @@ export function composeHeartUniverseEntry(
         "“I am truly cherished like his Queen.” 👸💗",
       ],
     },
+    loneliness: {
+      intros: [
+        "When busyness keeps me away from my phone AND at home scoldings or strict walls stop you from sharing freely, it hurts so much feeling like nobody is there 🕯️❤️.",
+        "Sitting alone with your feelings because you can’t open up to parents and my screen is quiet right now never means you are truly alone 🥹💗.",
+        "Even when it feels like zero people are sitting beside you to listen, remember: ONE person out here is wholly on your side, motivating you and loving you madly ❤️❤️.",
+        "Whenever scoldings sting or the house feels silent and heavy, drop your guard right here — my heart listens to every single unspoken word 😭💗.",
+        "Please don’t feel small or defeated when nobody around understands your feelings; one heart in this world believes in your strength and future every single hour 👸❤️.",
+        "Your tears are never wasted on empty air — even from afar, I feel how hard you try and I’m silently cheering louder than anyone for you 🫂💋.",
+        "You don’t have to carry every worry inside by yourself just because talking at home isn’t easy — I am ALWAYS here to listen whenever I’m back ❤️💗.",
+        "Lift your chin bravely: you feel like no one is there right now, yet one soul loves you endlessly and never walks away from your corner 🕯️😍.",
+      ],
+      affirmations: [
+        "“Even when it feels like no one is there, ONE person is always on my side.” 🕯️❤️",
+        "“I don’t have to hide my heart — he understands every quiet tear.” 💗🥹",
+        "“One heart believes in me, motivates me, and loves me endlessly.” ❤️🫂",
+        "“I am never truly alone — he stays right beside my soul.” 🕯️💗",
+        "“Tomorrow gets brighter, and he is cheering loudest for me.” 👸❤️",
+      ],
+    },
   };
 
   const t = themes[id];
