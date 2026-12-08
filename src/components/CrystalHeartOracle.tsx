@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Sparkles } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CRYSTAL_PROMPTS, getCrystalHeartAnswer } from "../data/magicSurprises";
 import type { Phase } from "../logic/time";
 import { playSound, pulseHaptic } from "../sound";
@@ -12,12 +12,11 @@ interface Props {
 
 /**
  * Interactive "Ask My Crystal Heart" sphere for overthinking moments:
- * She picks a worry or asks her own question -> the velvet sphere swirls with mist ->
+ * She picks one of the preset worries -> the velvet sphere swirls with mist ->
  * surfaces an unshakably loving answer rotating every 45 mins + midnight.
  */
 export function CrystalHeartOracle({ cycle, phase }: Props) {
   const isMidnight = phase === "midnight";
-  const [question, setQuestion] = useState("");
   const [swirling, setSwirling] = useState(false);
   const [result, setResult] = useState<{ q: string; answer: string; guidance: string } | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -28,26 +27,18 @@ export function CrystalHeartOracle({ cycle, phase }: Props) {
     };
   }, []);
 
-  const askCrystal = (idOrText: string, displayQuestion: string) => {
+  const askCrystal = (id: string, displayQuestion: string) => {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     setSwirling(true);
     playSound("soft");
 
     timerRef.current = window.setTimeout(() => {
-      const res = getCrystalHeartAnswer(idOrText, cycle, phase);
+      const res = getCrystalHeartAnswer(id, cycle, phase);
       setResult({ q: displayQuestion, ...res });
       setSwirling(false);
       playSound("bloom");
       pulseHaptic([60]);
     }, 950);
-  };
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const cleaned = question.trim();
-    if (!cleaned) return;
-    setQuestion("");
-    askCrystal(cleaned, cleaned);
   };
 
   return (
@@ -70,8 +61,8 @@ export function CrystalHeartOracle({ cycle, phase }: Props) {
         </h2>
         <p className="mx-auto mt-1.5 max-w-md text-xs text-purple-100/80">
           {isMidnight
-            ? "12:00 Midnight Oracle — ask any quiet midnight doubt and watch the truth glow inside."
-            : "Tap a worry below or type any overthinking thought — my heart always tells you the honest truth."}
+            ? "12:00 Midnight Oracle — pick a midnight worry below and watch the truth glow inside."
+            : "Tap any worry below — my crystal heart always tells you the honest truth."}
         </p>
       </div>
 
@@ -148,25 +139,6 @@ export function CrystalHeartOracle({ cycle, phase }: Props) {
           </button>
         ))}
       </div>
-
-      {/* Custom Worry Question */}
-      <form onSubmit={onSubmit} className="mx-auto mt-4 flex max-w-md gap-2">
-        <input
-          type="text"
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          placeholder="Or type your own worry for the crystal…"
-          className="field flex-1 !border-purple-300/30 !bg-white/10 !text-white placeholder:text-purple-200/60"
-          aria-label="Ask custom question to crystal heart"
-        />
-        <button
-          type="submit"
-          className="btn shrink-0 !min-h-[44px]"
-          style={{ background: "#d4b3ff", color: "#210a3b" }}
-        >
-          Ask ✨
-        </button>
-      </form>
     </section>
   );
 }
