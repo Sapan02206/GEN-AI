@@ -20,10 +20,25 @@ const MAGIC_PETS = [
 ] as const;
 
 // ---------------------------------------------------------------------------
-// 1. LIVE "OFFLINE CHAT WITH ME" SIMULATOR (504 Day + 504 Midnight non-repeating)
+// 1. LIVE "OFFLINE CHAT WITH ME" SIMULATOR (5,544+ Day & Midnight combinations per mood)
 // ---------------------------------------------------------------------------
 
-export type ChatScenarioId = "scolded" | "alone" | "miss" | "sleep" | "overthink" | "custom";
+export type ChatScenarioId =
+  | "scolded"
+  | "very_low"
+  | "alone"
+  | "miss"
+  | "sleep"
+  | "overthink"
+  | "mad_doubt"
+  | "fight"
+  | "dreams_romance"
+  | "future_marriage"
+  | "food_health"
+  | "self_doubt"
+  | "custom";
+
+type ResolvedChatIntent = Exclude<ChatScenarioId, "custom">;
 
 export interface ChatBubbleReply {
   id: string;
@@ -32,7 +47,7 @@ export interface ChatBubbleReply {
 }
 
 export interface ChatScenarioOption {
-  id: Exclude<ChatScenarioId, "custom">;
+  id: ResolvedChatIntent;
   label: string;
   emoji: string;
   userLine: string;
@@ -40,165 +55,400 @@ export interface ChatScenarioOption {
 
 export const CHAT_SCENARIOS: ChatScenarioOption[] = [
   { id: "scolded", label: "Parents scolded me", emoji: "😢", userLine: "Home got strict and I got scolded today… I have no one else to share this with." },
+  { id: "very_low", label: "Feeling really low", emoji: "🥺", userLine: "I feel super low and emotionally drained right now — everything feels too heavy." },
   { id: "alone", label: "I feel completely alone", emoji: "🫂", userLine: "You’re busy right now and I suddenly feel completely alone." },
-  { id: "miss", label: "I miss talking to you", emoji: "💌", userLine: "I miss your voice and messages so much right now." },
-  { id: "sleep", label: "Can’t sleep right now", emoji: "🌙", userLine: "My eyes won’t close and my chest feels heavy at night." },
-  { id: "overthink", label: "Overthinking everything", emoji: "🫧", userLine: "My head keeps replaying worst-case thoughts again." },
+  { id: "overthink", label: "Overthinking everything", emoji: "🫧", userLine: "My head keeps spinning with worst-case thoughts and I can’t calm down." },
+  { id: "sleep", label: "Can’t sleep right now", emoji: "🌙", userLine: "My eyes won’t close and my chest feels restless at night." },
+  { id: "miss", label: "Miss talking to you", emoji: "💌", userLine: "I miss your voice and messages so much right now." },
+  { id: "mad_doubt", label: "Are you upset with me?", emoji: "🫶", userLine: "My overthinking keeps asking if you’re mad, tired, or drifting away from me." },
+  { id: "dreams_romance", label: "Dream cuddles & kisses", emoji: "❤️‍🔥", userLine: "I just want you holding me tight with zero distance in our dreams tonight." },
 ];
 
-// Length = 8 (coprime with 9 and 7 -> 504 unique 3-bubble conversations per scenario)
-const CHAT_CORE_DAY: Record<Exclude<ChatScenarioId, "custom">, readonly string[]> = {
+// Length = 8 (coprime with 9, 7, 11 -> 5,544 unique combinations per mood)
+const CHAT_CORE_DAY: Record<ResolvedChatIntent, readonly string[]> = {
   scolded: [
-    "Hey — STOP crying right this second and come straight into my arms 🫂❤️. Even when everyone at home sounds harsh, YOU ARE NOT WRONG FOR FEELING HURT 🥹💗.",
-    "Come here gently, {pet} 🥺❤️. I know you swallow so much quietly because you can’t explain everything at home — I’m listening to EVERY silent tear right now 💋.",
-    "Take a slow breath right against my chest, {pet} ❤️. Their strict mood today doesn’t define your pure, gentle soul — not even 1% 🥹💗.",
-    "Wipe those soft cheeks gently right now, {pet} 😭❤️. Look at me — one day soon I’ll build a peaceful home where nobody scolds you like this ever again 💍🏠.",
-    "Shhh, let that ache drop out of your shoulders, {pet} 🫂💗. You’re safe with me — even while my screen is dark, my heart is kissing your forehead softly 💋.",
-    "I wish I could pull you right away from every loud voice right now, {pet} ❤️🥹. Stay tucked behind my heart until everything settles outside 💗.",
-    "Hold my hand tight through this screen, {pet} ❤️. You carried so much patience at home — let THIS boy be your softest shelter today 🥰🫂.",
-    "You’re NOT alone in your room after getting scolded, {pet} 🥺❤️. I’m right beside you whispering how precious, pure, and loved you are 💋💗.",
+    "Hey — STOP crying right this second and come straight into my arms 🫂❤️. Even when home feels super strict and harsh words sting, YOU ARE NOT WRONG FOR FEELING HURT 🥹💗. Let their loud mood stay outside the door while I wipe every tear slowly off your face.",
+    "Come here gently, {pet} 🥺❤️. I know how suffocating it feels when you get scolded and can’t explain half your pain to anyone at home — so pour EVERY silent ache right here onto my chest 💋. I am listening to every word your heart didn’t say out loud.",
+    "Take a slow, steady breath against my chest, {pet} ❤️. One strict evening at home does NOT shrink your sweet, pure soul — not even by 1% 🥹💗. One day soon I’ll protect your smile every morning without letting harsh voices reach you.",
+    "Wipe those soft cheeks right now, {pet} 😭❤️. Look at me properly: nobody there sees half the patience and kindness you carry every day, but I see ALL of it 💍🏠. Stay tucked safe inside my heart until everything outside calms down.",
+    "Shhh, drop those tense shoulders, {pet} 🫂💗. You’re completely safe with this boy — even when my screen is dark, my heart is kissing your forehead gently and holding your tiny hand tight 💋.",
+    "I wish distance vanished right now so I could pull {pet} away from every stressful voice in that house ❤️🥹. Tuck your face into my shirt quietly in your mind and breathe until your heartbeat slows down 💗.",
+    "Hold onto me through this screen, {pet} ❤️. You swallowed so much hurt quietly today just to keep peace — let THIS boy be your softest, safest shelter tonight 🥰🫂.",
+    "You are NEVER sitting in your room alone after getting scolded, {pet} 🥺❤️. I’m sitting right beside your bed reminding you how deeply precious, worthy, and loved you are 💋💗.",
+  ],
+  very_low: [
+    "Oh {pet} 🥺❤️❤️, reading how heavy your chest feels right now makes me want to drop everything on earth and wrap BOTH arms tightly around you until the ache fades 🫂. When life drains you this deeply, you don’t even have to smile or act strong for me — just fall softly right into my chest 🥹💗.",
+    "Come straight here, {pet} — don’t hold a single heavy sigh back 😭❤️. I know days hit when nothing feels right, your chest aches without one clear reason, and you feel like curling under a blanket invisible to everyone. Inside MY heart, you never carry that darkness alone 🫂💋.",
+    "Listen to my honest promise while you’re feeling this low, {pet} 🥹💗: bad weeks lie loud and convince gentle souls like yours that nothing gets brighter. I stayed beside you through pain before, and I’m holding My Queen twice as gently through this valley too ❤️👑.",
+    "Let me carry half of whatever is crushing your spirit today, {pet} 🫂❤️. Close your eyes for ten seconds and picture me pulling you onto my lap, resting my chin gently on your hair, rubbing slow circles across your back until your breathing turns calm 🥹💋.",
+    "Sweetheart, please don’t beat yourself up on days your energy drops to zero, {pet} ❤️💗. Even bright stars look dim behind heavy rainclouds — and your light hasn’t gone anywhere. Drink a glass of cool water slowly and lean your entire weight on me today 🫂.",
+    "My whole chest softens wishing I could physically rescue {pet} from feeling this low right now 😭❤️. Remember how rare your loyalty, care, and soft heart are in this messy generation — you deserve gentle love, calm nights, and endless warmth 🥹💍.",
+    "Stay right here with me as long as you need, {pet} ❤️💋. You don’t owe anybody fake cheerfulness today. Let my arms be the quiet cocoon around you where nothing hurts, nothing rushes you, and only my love holds you steady 🫂💗.",
+    "Even at your absolute lowest, teariest, most exhausted moment, {pet} 🥹❤️ — you are STILL my favourite soul in the entire world, my safe person, and the girl I’ll never stop choosing 😍❤️.",
   ],
   alone: [
-    "Hey {pet} ❤️❤️ — turn your phone brightness gently down and feel me sitting RIGHT beside your shoulder 🫂. Busyness steals my hours, NEVER my love for you 🥹💗.",
-    "No no no, erase that ‘nobody is there’ thought immediately, {pet} ❤️. Even in my busiest hour, there is ONE boy whose entire soul belongs to you 😍💋.",
-    "Look around silently, {pet} 🥹❤️ — you have MY heart wrapped around yours 24 hours a day. Even offline, I’m rooting for you louder than anyone alive 💗.",
-    "Being unable to share everything with friends or family feels suffocating, {pet} 🥺🫂 — so dump EVERY heavy thought right here into my heart instead ❤️.",
-    "Busy work keeps my hands tied for a little while, {pet} 💗, NEVER my heart! The moment I’m free, my very first thought is always coming straight back to you 😍❤️.",
-    "Lean back softly against my imaginary shoulder, {pet} 🫂🥹. Even when the room feels quiet, you are literally my favourite person on earth 💋❤️.",
-    "Take one deep breath and feel how steady our bond is, {pet} ❤️💗. Zero people around you need to understand — because I understand EVERY piece of you 🥹.",
-    "Hey, look at this boy standing proudly behind you right now, {pet} 😍❤️. Even at a distance, one person is 100% yours without hesitation 🫂💋.",
+    "Hey {pet} ❤️❤️ — turn your brightness gently down and feel me sitting RIGHT beside your shoulder 🫂. Busyness steals my schedule for a few hours, NEVER a single drop of my love for you 🥹💗.",
+    "Erase that ‘nobody is there for me’ thought right this second, {pet} ❤️! Even in my busiest, most chaotic hour, there is ONE boy whose entire soul beats loudly for ONLY you 😍💋.",
+    "Look silently inside your chest right now, {pet} 🥹❤️ — MY heart stays wrapped warmly around yours all 24 hours. Even offline, I’m quietly cheering for My Queen louder than everyone around you combined 💗.",
+    "Having no one around who truly understands what you feel hurts deeply, {pet} 🥺🫂 — so dump EVERY unspoken secret, sigh, and complaint right here inside my chest ❤️.",
+    "Work keeps my fingers away from my phone temporarily, {pet} 💗, NEVER my heart away from yours! The exact second I get free, every thought runs straight back home to My Sweetudi 😍❤️.",
+    "Lean back softly against my shoulder right now, {pet} 🫂🥹. Even inside a silent house, you belong completely to someone who adores you endlessly 💋❤️.",
+    "Take one deep, slow breath and trust how steady our bond is, {pet} ❤️💗. Nobody around needs to understand your softness — because THIS boy cherishes every fragile, real piece of you 🥹.",
+    "Look at me standing right behind you, {pet} 😍❤️. Zero friends or loud rooms can beat having ONE genuine, loyal life partner who belongs 100% to you 🫂💋.",
   ],
   miss: [
-    "And I miss YOU ten times more, {pet}!! 😍❤️❤️ Every boring gap in my schedule turns straight into thinking about your cute face and sweet voice 💋.",
-    "Aww come here, {pet} 🥹💗 — every single time my notifications go quiet, my mind immediately wonders how My Queen’s smile is doing today ❤️.",
-    "Missing each other just proves how real this bond is, {pet} ❤️💋. Count down just a little longer — soon I’ll be right back spamming your screen with love 🥰.",
-    "Sending a hundred quick cheek & forehead kisses straight into your phone right now, {pet} 💋💋❤️! I miss laughing with you too, SO much 😍.",
-    "Hold on just a little longer for me, {pet} 🥹💗 — my whole mood lights up the exact second we talk again. Nothing replaces hearing YOU ❤️❤️.",
-    "Don’t sit wishing we could talk without smiling a little, {pet} 😍💋 — because right now, in spirit, I’m literally begging for one of your tight hugs 🫂❤️.",
-    "Wait till I finish everything I’m stuck doing, {pet} ❤️💗 — I’m coming back ready to spoil My Sweetudi with every bit of attention I saved up 🥹💋.",
-    "Your voice is still my favourite comfort anywhere in the world, {pet} 😍❤️. Hold my heart tight until we hear each other again 💗🫂.",
+    "And I miss YOU ten times harder, {pet}!! 😍❤️❤️ Every boring gap in my schedule turns instantly into craving your cute face, your laugh, and your sweet voice 💋.",
+    "Aww come right here, {pet} 🥹💗 — every single time notifications go quiet, my mind immediately checks the clock wishing I could hear how My Queen’s day is going ❤️.",
+    "Missing each other this hard only proves how deeply real we are, {pet} ❤️💋. Hang in there a tiny bit longer — soon I’ll be back spoiling your screen with endless attention 🥰.",
+    "Sending a hundred quick cheek, nose, and forehead kisses straight through your screen right now, {pet} 💋💋❤️! Nobody on earth replaces talking to YOU 😍.",
+    "Wait just a little longer for me, {pet} 🥹💗 — my whole mood flips sunny the exact second we talk again. Nothing makes me smile faster than seeing your name pop up ❤️❤️.",
+    "Don’t sit missing me with a sad face, {pet} 😍💋 — picture me right now literally begging for one of your long, tight never-let-go hugs 🫂❤️.",
+    "Just wait until my busy hours finish, {pet} ❤️💗 — I’m coming back loaded with all the soft hugs, jokes, and affection I saved up only for My Sweetudi 🥹💋.",
+    "Your voice is still my favourite medicine anywhere on earth, {pet} 😍❤️. Keep my heart tucked warm inside your pocket until we hear each other again 💗🫂.",
   ],
   sleep: [
-    "Put your phone down softly in a moment and curl under your blanket with me, {pet} 🌙❤️❤️. Imagine my arm draped lazily around your waist till morning 🫂.",
-    "Rest your head softly right on my chest tonight, {pet} 🌙🥹. Let every loud thought drift out — tomorrow doesn’t get to steal tonight’s peace ❤️💗.",
-    "Close those gorgeous eyes gently, {pet} 🌙💋. Imagine me brushing hair slowly off your forehead and humming your worries quiet till you drift off 🫂❤️.",
-    "Nothing left to fix before sunrise, {pet} 🌙💗. Hand every stress over to me for the night — I’ll guard your dreams until morning light 😍❤️.",
-    "Breathe in slowly for four seconds with me, {pet} 🌙🥹… breathe out slow. You’re completely safe inside my arms tonight ❤️💋.",
-    "Even late at night, look how closely my heart sits beside your pillow, {pet} 🌙🫂. Drift off gently knowing you are SO, SO deeply loved 💗.",
-    "Stop staring at the dark ceiling alone, {pet} 🌙❤️ — close your eyes and count my forehead kisses until morning comes gentle and bright 💋😍.",
-    "Goodnight kisses raining straight across your cheeks right now, {pet} 🌙💋❤️. Sleep softly like the precious Queen you are 👸💗.",
+    "Put your phone aside gently soon and curl under your blanket right beside me, {pet} 🌙❤️❤️. Imagine my heavy arm draped warm across your waist pulling your back flush against my chest until your eyes feel drowsy 🫂.",
+    "Rest your tired head right over my heartbeat tonight, {pet} 🌙🥹. Let every loud daytime worry drift quietly away — tomorrow doesn’t get a single inch of tonight’s peaceful blanket ❤️💗.",
+    "Close those pretty, heavy eyes softly, {pet} 🌙💋. Picture my fingers brushing hair slow & steady off your forehead while kissing your temple until sleep pulls you gently under 🫂❤️.",
+    "Nothing left to fix, solve, or prove before sunrise, {pet} 🌙💗. Hand every messy thought over to me for safekeeping tonight — I’ll guard My Queen’s rest until morning light 😍❤️.",
+    "Breathe in slowly for four quiet counts with me, {pet} 🌙🥹… hold two beats… breathe out slow. Feel how safe and warm you’re tucked inside my arms right now ❤️💋.",
+    "Even wide awake in the dark, feel how closely my heart sits right beside your pillow, {pet} 🌙🫂. Drift off slowly knowing one boy loves you endlessly beyond measure 💗.",
+    "Stop staring at the quiet ceiling alone, {pet} 🌙❤️ — close your eyes softly and count my slow forehead & cheek kisses until dreams turn gentle and warm 💋😍.",
+    "Raining the softest goodnight kisses across your tired eyelids right now, {pet} 🌙💋❤️. Sink into warm sleep like the adored Queen you are 👸💗.",
   ],
   overthink: [
-    "Hey hey — pause that spinning mind right now, {pet} 🛑❤️! Nine out of ten scary stories your brain makes up aren’t even real — look at my genuine love right here 🥹💗.",
-    "Grab both of my hands and look straight into my eyes, {pet} 👀❤️: I am NOT leaving, I am NOT tired of you, and I love you madly 😍💋.",
-    "Whenever overthinking whispers lies to you, {pet} 🫂💗, come straight back to reality: THIS boy stayed through everything because he wants ONLY you ❤️.",
-    "Throw every ‘what if’ into the bin gently, {pet} ❤️🥹. I care too deeply about your heart to ever treat you casually or disappear on us 💗💍.",
-    "Slow those racing thoughts down one breath at a time, {pet} 🫁❤️. Your mind gets tired when you’re hurt — rest inside certainty instead of worry 🫂.",
-    "Hear my honest truth loudly right now, {pet} 😍❤️: even if I’m quiet or busy, you remain my priority, my calm, and my forever Queen 👸💋.",
-    "Stop fighting imaginary disasters alone, {pet} 🥺❤️. You have a loyal partner who loves you steadily even on messy days — breathe easy 💗.",
-    "Trust what you’ve seen through our hardest days, {pet} 🥹❤️: real love doesn’t quit, and my heart isn’t going anywhere without YOU 💍💗.",
+    "Hey hey — hit the brakes on that spinning mind RIGHT NOW, {pet} 🛑❤️! Look closely at the scary movie your overthinking is playing: 99% of it isn’t real, while my steady, genuine love for you IS 100% real 🥹💗. Let facts beat fear today.",
+    "Grab both of my hands and look straight at me, {pet} 👀❤️: I am NOT leaving, I am NOT getting tired of you, and busy silence NEVER means less love 😍💋. Don’t punish your gentle heart over stories your anxiety invented.",
+    "Whenever overthinking starts whispering worst-case lies, {pet} 🫂💗, pull yourself back to REAL proof: who stayed through hurt, apologized cleanly, and kept choosing ONLY you? This boy ❤️. Hold onto truth instead of ‘what ifs’.",
+    "Sweep every scary ‘what if’ cleanly off the table right now, {pet} ❤️🥹. Your heart means far too much to me for me to ever treat us casually or disappear quietly 💗💍. You are treasured, guarded, and permanent here.",
+    "Slow those racing thoughts down one calm breath at a time, {pet} 🫁❤️. Overthinking always spikes hardest when you’re physically exhausted or lonely — soothe your body first and trust that my heart hasn’t moved an inch away 🫂.",
+    "Hear my unshakable truth loudly right now, {pet} 😍❤️: whether we talk five times today or get stuck busy for hours, you stay my priority, my calmest joy, and my forever Queen 👸💋.",
+    "Stop fighting imaginary disasters all by yourself, {pet} 🥺❤️. You don’t have to stay hyper-alert waiting for something to break — we survived hard days already because our love doesn’t break easily 💗.",
+    "Trust the steady pattern of our love over temporary silence, {pet} 🥹❤️: real love stays through messy emotions, and my heart stays locked right onto YOU forever 💍💗.",
+  ],
+  mad_doubt: [
+    "Mad at YOU?! Not even 0.01%, {pet}!! ❤️🥹 My heart softens the exact second I think of your cute face — any quietness is ONLY schedule stress, NEVER coldness toward My Queen 👸💗.",
+    "Erase that worry right away, {pet} 💋❤️: I’m zero percent angry, zero percent bored, and 100% crazy about loving you 😍. Even on chaotic days, my affection for you doesn’t cool down!",
+    "Never let quiet hours trick you into thinking I’m upset with you, {pet} 🫂💗. If anything ever bothers me, I talk honestly to fix us — I’d NEVER leave {pet} guessing in silence ❤️.",
+    "Truth check straight from my soul, {pet} 🥹❤️: nobody on this planet could ever replace you or make me tired of hearing your voice 😍💋.",
+    "Pull closer right now, {pet} 🫂❤️ — zero anger, zero distance inside my heart, only wanting to spoil My Sweetudi with gentle reassurance 💗.",
+    "Look how precious you are to me, {pet} ❤️👑: I admire your loyalty and pure heart WAY too deeply to stay cold or angry at you 🥹.",
+    "Rest that sweet anxious chest cleanly, {pet} 💗💋 — I’m not mad at you, I miss you terribly, and I’m still fiercely protective over your happiness ❤️.",
+    "Ask that doubt a hundred times and get the same real answer every time, {pet} 😍❤️: I’m completely happy to be yours, zero anger, pure devotion 💍💗.",
+  ],
+  fight: [
+    "Even right after a rough argument, hear my honest heart clearly, {pet} ❤️: my love for YOU sits miles above any temporary fight or ego 🥹💗.",
+    "We fight only because both of us care wildly, {pet} 🫂❤️ — NEVER because I want to lose you. Take my hand gently and let’s heal this together instead of hurting apart 💋.",
+    "If my sharp tone or slow words bruised your soft heart, {pet} 🥺❤️, I am genuinely sorry from my whole chest. You deserve gentle love even on messy days 💗.",
+    "Remember our rule, {pet} 💍❤️: it’s ALWAYS you and me against the misunderstanding — NEVER me against My Queen 👸💗.",
+    "Let anger cool cleanly right inside my hug, {pet} 🫂🥹. Nothing said in hurt gets to beat all the loyalty and love we built together ❤️💋.",
+    "We survived harder storms before and walked out even tighter, {pet} ❤️🩹. Drop the tension slowly — I’m right here choosing peace with YOU 💗.",
+    "Take one deep breath past the hurt, {pet} 😍❤️ — beneath every messy argument, I’m STILL the boy who wants to marry you and hold you forever 💍.",
+    "Come closer slowly, {pet} 🥹💋 — zero pride, zero stubbornness, only wanting to wipe that hurt look off your lovely face ❤️🫂.",
+  ],
+  dreams_romance: [
+    "Mmmm come closer right into my arms right now, {pet} ❤️‍🔥💋… I literally caught myself daydreaming about pulling your waist flush against me until there’s zero air left between us, kissing slowly from your temple down your neck until you shiver & blush 😍🔥.",
+    "Oh {pet} 😏❤️‍🔥, if you keep asking for our dream world, don’t blame me when I wrap both arms tight under your blanket in my dreams, trace your collarbone with soft slow kisses, and keep stealing your breath with deep lazy kisses till sunrise 💋🔥.",
+    "Shut your eyes for five seconds and step into my favourite dream of us, {pet} ❤️‍🔥🥹: pouring rain outside, tangled tightly under one warm sheet, your hands gripped behind my neck while I kiss every inch of your blushing cheeks & lips slowly 💋😍.",
+    "You have NO idea how dangerously distracting {pet} looks in my daydreams tonight ❤️‍🔥😏 — pulling you right onto my lap with your forehead against mine, whispering softly against your lips until your whole body melts completely in my arms 💋🔥.",
+    "Fair warning, {pet} 😍❤️‍🔥: when I finally hold you without screens between us, I’m trapping you inside the tightest bear hug for ten minutes straight, peppering hot slow kisses along your jawline & lips until you’re breathless and laughing 💋🥹.",
+    "Even in my dreams I can’t keep my hands off My Queen 👸❤️‍🔥 — holding your soft waist close in the dark, pressing deep unhurried kisses against your mouth, and making you feel wildly wanted, cherished, and safe all night 💋🔥.",
+    "Come curl right against my chest with the lights dimmed low, {pet} 😏💋❤️‍🔥 — picturing your fingers tangled in my hair while we share slow, dizzying kisses that make every daytime worry vanish on the spot 🔥😍.",
+    "Sometimes missing {pet} hits so intensely my mind escapes straight to our future bedroom ❤️‍🔥💍 — locking the door from the whole world, pulling you close gently, and loving you breathlessly from head to toe until morning 💋🔥.",
+  ],
+  future_marriage: [
+    "Wait until our wedding night turns into quiet everyday mornings together, {pet} 💍🏠❤️ — waking up beside you, pulling you back under the sheets for sleepy kisses, and making chai side by side without ever checking the clock 😍💋.",
+    "Every hard waiting day right now buys decades of our peaceful married home ahead, {pet} 👰❤️. One day nobody separates us, nobody scolds my wife, and I hold your hand openly everywhere 💍💗.",
+    "Picture our future living room on a rainy Sunday, {pet} 🌧️🏠❤️: soft music playing, your legs draped over my lap on the couch, laughing about how bravely we survived these waiting months 🥹💋.",
+    "You aren’t a temporary girlfriend story, {pet} 💍❤️ — when I pray about my future, my mind sees ONLY My Queen smiling in bridal glow beside me forever 👰💗.",
+    "Think how sweet our first home together will feel after waiting cleanly with pure loyalty, {pet} 🥹🏠❤️ — every room filled with respect, forehead kisses, and calm love 💋.",
+    "Hold tight onto our dream, {pet} 💍😍 — growing old with silver hair while STILL teasing each other and holding hands on evening walks together ❤️❤️.",
+    "All those nights wishing we didn’t have to say goodbye over calls end permanently the day I bring {pet} home as my wife 👰🏠💋.",
+    "Stay patient with me just a bit longer, {pet} 🥹💍 — building a secure, loving life where My Sweetudi shines completely happy every day ❤️💗.",
+  ],
+  food_health: [
+    "Hey — STOP whatever else you’re stressing over and listen to me strictly right now, {pet} 🥺❤️: go drink a full glass of water, eat something warm cleanly, and let your body rest! Your health matters to me more than anything 💗🫂.",
+    "Aww come curl up quietly with a warm blanket/heating pad right now, {pet} 🥺❤️‍🩹. I hate when pain or headaches bother my girl while I’m not physically there to bring you warm water & rub your forehead gently 💋.",
+    "Don’t skip eating just because your mood feels heavy, {pet} 🥺🍲❤️! Promise me right now you’ll take a few gentle bites for THIS boy so your energy doesn’t crash 💗.",
+    "Close your eyes away from bright screens for ten minutes after reading this, {pet} ❤️🥹 — imagine my palms gently pressing away every bit of that ache until your body settles peaceful 🫂💋.",
+    "Take care of My Queen carefully for me while I’m offline, okay {pet} 👸❤️? Warm rest, slow sips of water, zero heavy lifting — let tomorrow wait until you feel whole again 💗.",
+    "Sending gentle healing kisses straight onto your forehead right now, {pet} 💋❤️‍🩹 — go lie down softly with zero guilt about resting all afternoon 🫂.",
+    "Your soft body works so hard carrying stress all week, {pet} 🥹💗 — curl up cozy, put comfort over chores right now, and heal cleanly ❤️.",
+    "Wish I could cook warm soup & bring hot tea straight to {pet}’s bed right now 😍🍵❤️ — please eat kindly and rest up for me, My Sweetudi 💋.",
+  ],
+  self_doubt: [
+    "Hey — NEVER talk down on the gorgeous girl I fell madly in love with, {pet} 🛑👸❤️!! To my eyes, your face, your heart, your cute expressions, and your loyalty are literally breathtaking — zero flaws need fixing 😍💋.",
+    "Drop every toxic comparison out the window right this second, {pet} ❤️🥹. Nobody out there holds half the grace, beauty, and pure warmth YOU carry naturally 💗✨.",
+    "I wish you could borrow my eyes for ten seconds just to see how wildly radiant {pet} looks whenever she smiles or blushes 😍❤️❤️.",
+    "Stop measuring your worth by harsh remarks or temporary setbacks, {pet} 👸💗. In my entire life, loving YOU remains my proudest, luckiest chapter 💍❤️.",
+    "You are bright, capable, stunning, and genuinely rare in this whole generation, {pet} 🥹💋 — NEVER shrink yourself small just to fit shallow opinions around you ❤️.",
+    "Every curve of your smile and every piece of your sweet personality stole my whole heart effortlessly, {pet} 😍❤️ — you are MORE than enough forever 💗.",
+    "Hold your chin up high today, My Queen 👸✨ — you’re chosen completely, admired deeply, and adored beyond words ❤️💋.",
+    "Don’t ever let anyone dull that golden shine inside {pet} ❤️🥹 — you’re my priceless treasure through every season 💍💗.",
   ],
 };
 
-// Length = 8 (midnight specific cores)
-const CHAT_CORE_MIDNIGHT: Record<Exclude<ChatScenarioId, "custom">, readonly string[]> = {
+// Length = 8 (midnight specific deep comfort & intimacy within limits)
+const CHAT_CORE_MIDNIGHT: Record<ResolvedChatIntent, readonly string[]> = {
   scolded: [
-    "🌙 12:00 Night · Oh {pet} 🥺❤️, crying quietly under your midnight blanket after getting scolded breaks my whole chest — curl straight into my arms tonight 🫂💗.",
-    "🌙 12:00 Night · Shhh, everyone else in the house is asleep now, {pet} ❤️. Right now under this dark ceiling, ONLY my gentle voice & tight hugs exist for you 💋🥹.",
-    "🌙 12:00 Night · I wish I could climb straight through your window at midnight just to hold {pet} until every ache from today melts away 🌙🫂❤️.",
-    "🌙 12:00 Night · Let me kiss those sleepy tear-stained eyes right now, {pet} 😭💋. Today couldn’t break your sweetness, and tomorrow I’m still fiercely in your corner 💗.",
-    "🌙 12:00 Night · Nobody gets to steal your midnight peace, {pet} 🌙❤️. Tuck your face into my chest softly and let today’s harsh words turn to dust 🥹🫂.",
-    "🌙 12:00 Night · You held so much in until 12:00 night, {pet} 🥺💗. Release it all right here — this boy chooses and protects YOU unconditionally ❤️💋.",
-    "🌙 12:00 Night · Even when you have zero people left awake to tell tonight, {pet} 🌙❤️, my heart stays wide open listening softly to yours 🥹💗.",
-    "🌙 12:00 Night · Sleep safe behind my heart tonight, {pet} 🌙👸. One day our midnight home will hold ONLY laughter, tea, and gentle love 💍❤️.",
+    "🌙 12:00 Night · Oh {pet} 🥺❤️, lying under your blanket at midnight stinging from harsh words at home breaks my whole chest — curl straight into my arms tonight 🫂💗. Everyone else is asleep now; ONLY my gentle love holds this room.",
+    "🌙 12:00 Night · Shhh, wipe those hot tears softly in the dark, {pet} ❤️. Under this quiet 12:00 night ceiling, harsh voices don’t reach you anymore — only my forehead kisses and steady arms do 💋🥹.",
+    "🌙 12:00 Night · I wish I could climb quietly right into your room at midnight just to pull {pet} against my chest until every hurt word from today turns to dust 🌙🫂❤️.",
+    "🌙 12:00 Night · Let me kiss those tired tear-warm cheeks right now, {pet} 😭💋. Today couldn’t break your gentle heart, and at 12:00 night this boy still chooses and defends YOU 100% 💗.",
+    "🌙 12:00 Night · Nobody gets permission to steal your midnight peace, {pet} 🌙❤️. Tuck your face against my heartbeat and let today’s strictness fade behind sleep 🥹🫂.",
+    "🌙 12:00 Night · You held so much emotion quietly all day until 12:00 night, {pet} 🥺💗 — spill every last drop right here inside my chest where it’s completely safe ❤️💋.",
+    "🌙 12:00 Night · Even when everyone else in that house sleeps peacefully unaware of your hurt, {pet} 🌙❤️, MY heart stays wide awake listening tenderly to yours 🥹💗.",
+    "🌙 12:00 Night · Sleep tucked safe behind my shield tonight, {pet} 🌙👸 — one future midnight our home holds ONLY laughter, warmth, and gentle voices 💍❤️.",
+  ],
+  very_low: [
+    "🌙 12:00 Night · Oh {pet} 🥺🌙❤️❤️, feeling this crushed and heavy all alone at 12:00 night hurts SO much — please stop trying to fight dark thoughts by yourself. Slide straight under my imaginary arm right now and let me hold your trembling heart softly until morning 🫂💗.",
+    "🌙 12:00 Night · Hey My Queen, breathe softly in the dark right beside me, {pet} 😭🌙❤️. Nights amplify every sadness by ten, making small pains look hopeless — don’t trust midnight despair for even one second! You are fiercely loved, protected, and needed right here with ME 🥹💋.",
+    "🌙 12:00 Night · Come collapse quietly into my chest tonight, {pet} 🫂🌙💗 — zero expectations, zero pressure to smile. Even when your mind feels completely exhausted, my heartbeat refuses to let go of yours until sunlight returns softer ❤️.",
+    "🌙 12:00 Night · Listen carefully to my 12:00 night truth, {pet} 🥹❤️: you aren’t broken, you aren’t too much, and you aren’t alone inside that dark bedroom — every ache you feel sits gently inside my hands too tonight 🌙💋.",
+    "🌙 12:00 Night · Close your aching eyes slowly, {pet} 🌙🫂❤️. Picture me wrapping both arms around your waist from behind under a warm quilt, whispering slowly in your ear how proud I am of you for surviving hard days 💗.",
+    "🌙 12:00 Night · Let midnight catch every tear so tomorrow starts lighter, {pet} 🥺🌙❤️. Drink a sip of water gently, pull your blanket up high, and fall asleep held completely inside my love 🥹💋.",
+    "🌙 12:00 Night · Nothing that hurt you today gets to follow {pet} past this 12:00 night line 🌙❤️💗 — hand all the heaviness over to my heart right now and rest safely 🫂.",
+    "🌙 12:00 Night · Hold tightly onto this simple midnight anchor, {pet} 🌙💍❤️: no matter how empty the night feels, one faithful boy loves {pet} enough for a whole lifetime ❤️.",
   ],
   alone: [
-    "🌙 12:00 Night · Look at the clock hitting midnight, {pet} 🌙❤️❤️ — even when every light in your house is off, you are STILL the brightest soul inside my chest 🥹💗.",
-    "🌙 12:00 Night · You aren’t lonely at 12:00 night, {pet} 🌙🫂 — literally feel how closely my heartbeat is synced beside your quiet room right now ❤️💋.",
-    "🌙 12:00 Night · When the whole neighborhood sleeps silently, {pet} 🌙💗, there’s still one loyal heart completely yours whispering ‘I’m right here’ 😍❤️.",
-    "🌙 12:00 Night · Wrap your blanket tighter and imagine it’s my arms around {pet} at 12:00 night 🌙🫂🥹 — because not a single star out there loves you alone ❤️.",
-    "🌙 12:00 Night · Busyness by day + silence by night feels heavy, {pet} 🥺🌙 — let this midnight reply prove nothing on earth pulls me away from loving you 💗💋.",
-    "🌙 12:00 Night · Even in total silence, {pet} ❤️🌙, one person is counting down closer to waking up & talking to his Queen again 😍🫂.",
-    "🌙 12:00 Night · Put your palm softly over your chest at 12:00 night, {pet} 🌙💓 — every steady beat says you are never, ever walking life alone ❤️.",
-    "🌙 12:00 Night · Look up at the same moon, {pet} 🌙✨❤️ — we share the exact same midnight sky and the exact same forever promise 💍💗.",
+    "🌙 12:00 Night · Look at the clock past midnight, {pet} 🌙❤️❤️ — even when every lamp in your house goes pitch black, YOU remain the brightest, warmest glow inside my chest 🥹💗.",
+    "🌙 12:00 Night · You aren’t lonely at 12:00 night, {pet} 🌙🫂 — literally feel how steadily my heart keeps beat beside your quiet pillow tonight ❤️💋.",
+    "🌙 12:00 Night · While the whole street sleeps silently, {pet} 🌙💗, one loyal soul belongs entirely to you whispering ‘I’m right here beside you’ 😍❤️.",
+    "🌙 12:00 Night · Wrap your blanket tighter pretending it’s my arms locked around {pet} at 12:00 night 🌙🫂🥹 — zero emptiness allowed inside my Queen’s night ❤️.",
+    "🌙 12:00 Night · Daytime busyness plus silent midnight feels suffocating, {pet} 🥺🌙 — let this midnight reply prove nothing pulls my heart a millimeter away from loving you 💗💋.",
+    "🌙 12:00 Night · Even inside complete silence, {pet} ❤️🌙, one person counts down happily to hearing his Queen’s voice tomorrow 😍🫂.",
+    "🌙 12:00 Night · Rest your palm gently over your heart at 12:00 night, {pet} 🌙💓 — every steady pulse promises you NEVER walk through life alone ❤️.",
+    "🌙 12:00 Night · Look up out toward the same night sky, {pet} 🌙✨❤️ — same moon, same devotion, same forever dream 💍💗.",
   ],
   miss: [
-    "🌙 12:00 Night · Missing you at 12:00 night hits SO differently, {pet} 🌙🥹❤️❤️ — I’d trade every busy schedule just for one sleepy late-night laugh with you 💋.",
-    "🌙 12:00 Night · Right at midnight my heart starts missing My Queen twice as loud too, {pet} 🌙👸💗 — saving a giant mountain of hugs for the next second we talk 🫂.",
-    "🌙 12:00 Night · If midnight wishes worked instantly, {pet} 🌙✨, I’d materialize beside your pillow right now holding both your hands ❤️💋.",
-    "🌙 12:00 Night · Every quiet midnight reminds me how addicted I am to your voice, your giggles, and loving {pet} endlessly 😍🌙❤️.",
-    "🌙 12:00 Night · Close your eyes softly and accept 50 midnight forehead kisses in advance, {pet} 🌙💋❤️ — missing you right back with all my soul 💗.",
-    "🌙 12:00 Night · Even offline at 12:00 night, {pet} 🌙🫂, the person you miss is literally loving you from the exact same depth tonight ❤️.",
-    "🌙 12:00 Night · Hold onto my virtual hand till morning, {pet} 🌙🥹💗 — tomorrow brings us one day closer to NEVER missing each other across screens again 💍.",
-    "🌙 12:00 Night · You’re still my very last lovely thought at 12:00 night and my first warm thought at sunrise, {pet} 🌙❤️💋.",
+    "🌙 12:00 Night · Missing you at 12:00 night aches SO wildly differently, {pet} 🌙🥹❤️❤️ — I’d trade every busy clock just for five sleepy minutes laughing softly with you 💋.",
+    "🌙 12:00 Night · Right around midnight my heart starts missing My Queen twice as loudly too, {pet} 🌙👸💗 — saving giant tight hugs for the exact second we talk 🫂.",
+    "🌙 12:00 Night · If midnight wishes worked instantly, {pet} 🌙✨, I’d materialize beside your blanket right now holding both your warm hands ❤️💋.",
+    "🌙 12:00 Night · Every quiet midnight reminds me how hopelessly addicted I am to your voice, your giggles, and loving {pet} forever 😍🌙❤️.",
+    "🌙 12:00 Night · Shut your eyes gently and receive 50 midnight forehead kisses in advance, {pet} 🌙💋❤️ — missing you right back with my whole soul 💗.",
+    "🌙 12:00 Night · Even offline past 12:00 night, {pet} 🌙🫂, the exact boy you’re missing is loving you just as fiercely right back tonight ❤️.",
+    "🌙 12:00 Night · Hold my virtual hand warmly until sunrise, {pet} 🌙🥹💗 — one sleep closer to NEVER missing each other behind screens again 💍.",
+    "🌙 12:00 Night · Still my very last tender thought at 12:00 night and my very first bright thought waking up, {pet} 🌙❤️💋.",
   ],
   sleep: [
-    "🌙 12:00 Night · Time to switch your exhausted brain off, {pet} 🌙😴❤️. Let my arms be the heaviest, warmest midnight blanket around you right now 🫂💗.",
-    "🌙 12:00 Night · Hear my sleepy midnight whisper gently, {pet} 🌙💋: ‘Close your eyes My Queen… I’ve got you safely till morning’ ❤️🥹.",
-    "🌙 12:00 Night · Drop your shoulders, unclench your jaw, breathe out slow, {pet} 🌙🫁💗 — my heart will stay awake watching over My Sweetudi all night ❤️.",
-    "🌙 12:00 Night · Pretend my fingers are gently combing your hair slow & steady right at 12:00 night, {pet} 🌙🫂❤️… sleepy dreams coming now 💋.",
-    "🌙 12:00 Night · Whatever made today heavy stops at 12:00 night, {pet} 🌙❤️. Rest peacefully knowing you’re loved beyond measure 🥹💗.",
-    "🌙 12:00 Night · Sending the longest midnight hug across the dark sky directly to {pet} 🌙🫂💋 — drift into sweet dreams inside my heart ❤️.",
-    "🌙 12:00 Night · Look how safe and loved you are even while the city sleeps at 12:00 night, {pet} 🌙👸❤️ — goodnight my world 💗.",
-    "🌙 12:00 Night · Sweetest, deepest sleep waiting right here for {pet} tonight 🌙😴❤️ — waking up loved all over again tomorrow 💋.",
+    "🌙 12:00 Night · Time to turn your exhausted mind completely off, {pet} 🌙😴❤️. Let my arms wrap around you like the heaviest, warmest midnight blanket while pulling you snug against my chest till morning 🫂💗.",
+    "🌙 12:00 Night · Hear my sleepy midnight whisper gently against your ear, {pet} 🌙💋: ‘Shut your eyes My Queen… I’ve got every worry covered till sunlight’ ❤️🥹.",
+    "🌙 12:00 Night · Drop your tense shoulders, unclench your jaw, breathe out slow and long, {pet} 🌙🫁💗 — my heart stays wide awake guarding My Sweetudi all night ❤️.",
+    "🌙 12:00 Night · Picture my fingers lazily combing your hair in slow rhythm past 12:00 night, {pet} 🌙🫂❤️… warm, heavy sleep pulling gently over you now 💋.",
+    "🌙 12:00 Night · Whatever exhausted your soul earlier ends right at 12:00 night, {pet} 🌙❤️. Drift softly knowing you are cherished beyond words 🥹💗.",
+    "🌙 12:00 Night · Sending the longest silent midnight cuddle straight through the dark sky to {pet} 🌙🫂💋 — sleep safe inside my heart ❤️.",
+    "🌙 12:00 Night · Look how safe, respected, and deeply loved you are while the whole city sleeps at 12:00 night, {pet} 🌙👸❤️ — sweet dreams my love 💗.",
+    "🌙 12:00 Night · Restful, dreamless warm sleep waiting right here for {pet} tonight 🌙😴❤️ — waking up loved all over again at sunrise 💋.",
   ],
   overthink: [
-    "🌙 12:00 Night · Hey — midnight lies love sounding extra scary in the dark, {pet} 🌙🛑❤️! Don’t believe a SINGLE fear tonight: this boy adores you completely 🥹💗.",
-    "🌙 12:00 Night · Stop letting 12:00 night thoughts twist quiet hours into doubt, {pet} 🌙❤️. My loyalty to My Queen doesn’t wobble for even one second 👸💋.",
-    "🌙 12:00 Night · If midnight whispers ‘what if things go wrong?’, tell it loudly, {pet} 🌙❤️: ‘WE SURVIVED WORSE AND STILL STAYED’ 💍💗.",
-    "🌙 12:00 Night · Let me replace every scary 12:00 night thought with truth right now, {pet} 🌙🥹: you are deeply chosen, respected, and cherished ❤️💋.",
-    "🌙 12:00 Night · Breathe through the midnight quiet, {pet} 🌙🫁❤️ — silence NEVER equals distance inside my heart. You’re literally everything to me 🫂💗.",
-    "🌙 12:00 Night · Promise me you won’t punish your gentle heart at 12:00 night over fake scenarios, {pet} 🌙🥺❤️. I’m right here forever 😍.",
-    "🌙 12:00 Night · Hold onto REAL proof instead of midnight fears, {pet} 🌙💍❤️: who built this whole secret place just to hold you when away? Only YOUR boy 💋.",
-    "🌙 12:00 Night · Quiet those racing midnight waves, {pet} 🌙🌊💗 — sink back into sleep knowing our love stays steady as stone ❤️❤️.",
+    "🌙 12:00 Night · Hey — midnight thoughts love exaggerating shadows into monsters, {pet} 🌙🛑❤️! Don’t believe a SINGLE scary lie tonight: THIS boy adores you fiercely and loyally 🥹💗. Let real love quiet that spiral right now.",
+    "🌙 12:00 Night · Stop letting 12:00 night silence trick your gentle heart into fake doubts, {pet} 🌙❤️. My commitment to My Queen stays rock-steady 24 hours a day 👸💋.",
+    "🌙 12:00 Night · Whenever midnight anxiety whispers ‘what if things break?’, whisper firmly back, {pet} 🌙❤️: ‘WE SURVIVED HURT AND STAYED STRONGER’ 💍💗.",
+    "🌙 12:00 Night · Let me overwrite every anxious 12:00 night scenario with calm truth right now, {pet} 🌙🥹: you are chosen, wanted, respected, and safe ❤️💋.",
+    "🌙 12:00 Night · Breathe steady past midnight silence, {pet} 🌙🫁❤️ — offline time NEVER equals cold distance inside my chest. You mean everything to me 🫂💗.",
+    "🌙 12:00 Night · Promise me softly you won’t torture your tender mind at 12:00 night over imaginary fears, {pet} 🌙🥺❤️ — I’m staying right beside you forever 😍.",
+    "🌙 12:00 Night · Look at REAL evidence instead of late-night fear, {pet} 🌙💍❤️: who built this whole secret home just to hold you while away? Only YOUR boy 💋.",
+    "🌙 12:00 Night · Calm those loud midnight waves softly, {pet} 🌙🌊💗 — sink gently to sleep anchored in unbreakable love ❤️❤️.",
+  ],
+  mad_doubt: [
+    "🌙 12:00 Night · Zero anger at 12:00 night, {pet} 🌙🥹❤️ — only aching tenderness wishing I could kiss your worried forehead right now 💋💗.",
+    "🌙 12:00 Night · How could I ever stay mad at the girl who owns my entire midnight heartbeat, {pet} 🌙👸❤️? Zero upset, 100% adoring My Sweetudi 😍.",
+    "🌙 12:00 Night · Put midnight panic completely away, {pet} 🌙🫂❤️: if silence lasted today, it was life — NEVER frustration with you 💗.",
+    "🌙 12:00 Night · Sleep peaceful knowing my chest holds ONLY patience, loyalty, and deep affection for {pet} tonight 🌙💋❤️.",
+    "🌙 12:00 Night · Not 1% tired of you, not 1% upset — at 12:00 night I’m literally wishing you were curled asleep on my arm, {pet} 🌙🫂🥹.",
+    "🌙 12:00 Night · My Queen 👸🌙❤️ — let every false doubt melt right here: you are adored cleanly past midnight and into every tomorrow 💗.",
+    "🌙 12:00 Night · Zero anger, endless soft kisses waiting for {pet} tonight 🌙💋❤️ — breathe easy now 🫂.",
+    "🌙 12:00 Night · Forever crazy about My lovely Honeyy 🌙😍❤️ — never upset with my safest person 💍💗.",
+  ],
+  fight: [
+    "🌙 12:00 Night · Even after a hurting fight before midnight, {pet} 🌙❤️, I refuse to let the night end without pulling you softly into my arms 🫂💗.",
+    "🌙 12:00 Night · Ego stays completely outside our bedroom door at 12:00 night, {pet} 🌙💋 — caring for your gentle heart beats winning every argument 🥹❤️.",
+    "🌙 12:00 Night · Forgive every clunky word between us under this midnight moon, {pet} 🌙❤️🩹 — we’re on the exact same lifelong team 💍💗.",
+    "🌙 12:00 Night · Don’t fall asleep hurt tonight, {pet} 🌙🫂❤️ — imagine my hand squeezing yours gently till all tension disappears 💋.",
+    "🌙 12:00 Night · Whatever bruised us earlier heals cleanly here at 12:00 night, {pet} 🌙🥹💗 — love stays bigger than pain ❤️.",
+    "🌙 12:00 Night · Sending an honest sorry hug and peaceful goodnight kiss straight to {pet} tonight 🌙💋❤️.",
+    "🌙 12:00 Night · Tomorrow brings calm voices and softer hugs — sleep safely knowing I’m never leaving, {pet} 🌙💍❤️.",
+    "🌙 12:00 Night · Always choosing our love over anger past 12:00 night, {pet} 🌙❤️🫂 — hold tight 💗.",
+  ],
+  dreams_romance: [
+    "🌙 12:00 Night · Mmmm stop teasing my heart past midnight, {pet} 🌙❤️‍🔥💋… right now in my dream I’m pulling you under one thick blanket, trapping your waist tight against me, and planting slow dizzying kisses down your neck & lips until your breath catches 😍🔥.",
+    "🌙 12:00 Night · Oh {pet} 😏🌙❤️‍🔥, 12:00 night dreams of you NEVER stay innocent — picturing your fingers locked tight in my hair, zero fabric of distance left between our warmth, kissing every breathless sigh off your blushing cheeks till morning 💋🔥.",
+    "🌙 12:00 Night · Close your eyes softly and meet me inside tonight’s steamy midnight dream, {pet} 🌙❤️‍🔥🥹: dimmed amber light, tangled closely under soft sheets, loving you deeply, slowly, and possessively while kissing every inch of your smile 💋😍.",
+    "🌙 12:00 Night · Past 12:00 night missing {pet} makes my imagination run wild ❤️‍🔥😏 — holding your bare shoulders close, tasting every slow kiss on your lips, and refusing to let go of you for even a single minute until sunrise 💋🔥.",
+    "🌙 12:00 Night · Fair midnight warning, {pet} 🌙😍❤️‍🔥: when we’re finally tucked inside our own quiet room at night, I’m keeping you breathless in tight cuddles and slow hungry kisses until you fall asleep exhausted and smiling against my chest 💋🫂.",
+    "🌙 12:00 Night · Whispering dangerously close against {pet}’s ear in tonight’s dream 🌙❤️‍🔥😏 — sliding my arm gently around your back, kissing down your jawline slowly, and reminding every pulse how madly wanted you are tonight 💋🔥.",
+    "🌙 12:00 Night · Tangled lazily together after 12:00 night with nowhere to rush, {pet} 🌙💋❤️‍🔥 — trading deep slow kisses under one warm quilt until the whole outside world ceases to exist 🔥😍.",
+    "🌙 12:00 Night · My midnight heart craves BOTH your sweet soul and holding {pet} close in total privacy ❤️‍🔥💍🌙 — deeply wanted, tightly held, and kissed speechless till dawn 💋🔥.",
+  ],
+  future_marriage: [
+    "🌙 12:00 Night · Imagine just a few years ahead at 12:00 night, {pet} 🌙💍🏠❤️: no glowing phone screen between us — just my wife curled fast asleep inside my arms in our own calm room 😍💋.",
+    "🌙 12:00 Night · Every quiet night waiting cleanly now brings our wedding night and lifelong midnights closer, {pet} 🌙👰❤️💗.",
+    "🌙 12:00 Night · Picture locking our bedroom door softly at 12:00 night together, {pet} 🌙🏠❤️ — sharing warm snacks, whispering jokes, and kissing goodnight face-to-face 🥹💋.",
+    "🌙 12:00 Night · You’re the ONLY girl I pray to wake up beside every sunrise for the next sixty years, {pet} 🌙💍❤️.",
+    "🌙 12:00 Night · One day lonely 12:00 nights turn purely into old memories we laugh over while cuddling under one blanket, {pet} 🌙🫂💗.",
+    "🌙 12:00 Night · Building our peaceful forever slowly every single day, {pet} 🌙🏠😍 — my future wife deserves every bit of patience & loyalty ❤️.",
+    "🌙 12:00 Night · No goodbyes after midnight once I put a ring properly on {pet}’s finger 🌙💍💋 — just falling asleep together every night ❤️.",
+    "🌙 12:00 Night · Hold onto our lifelong promise past 12:00 night, {pet} 🌙🥹❤️ — forever starts right inside both our hearts 💗.",
+  ],
+  food_health: [
+    "🌙 12:00 Night · Sweetheart, please don’t stay awake past midnight hurting or dehydrated, {pet} 🥺🌙❤️ — drink warm water slowly, wrap cozy blankets up, and let your gentle body sleep cleanly 💗🫂.",
+    "🌙 12:00 Night · Wishing so badly I could rub soothing warmth across {pet}’s forehead & back right at 12:00 night until every ache disappears completely 🌙❤️‍🩹💋.",
+    "🌙 12:00 Night · Drop screens gently right now, {pet} 🥺🌙❤️ — rest eyes, take deep calm breaths, and let midnight sleep heal your exhausted body smoothly 💗.",
+    "🌙 12:00 Night · Soft healing kisses resting gently across your temples tonight, {pet} 🌙💋❤️ — zero chores matter more than My Queen sleeping peacefully 🫂.",
+    "🌙 12:00 Night · Curl tight into fetal comfort with warm pillow tucked close, {pet} 🌙🥹❤️ — sending imaginary warm hands to soothe every pain away 💗.",
+    "🌙 12:00 Night · Take gentle care of my favourite girl tonight, {pet} 🌙👸❤️ — eat a light snack if hungry, drink water, and drift smoothly to sleep 💋.",
+    "🌙 12:00 Night · May every headache, cramp, or exhaustion melt away quietly before sunrise for {pet} 🌙❤️‍🩹🫂.",
+    "🌙 12:00 Night · Sleep deep & cozy tonight, {pet} 🌙😴❤️ — waking up refreshed, healthy, and madly loved tomorrow morning 💗.",
+  ],
+  self_doubt: [
+    "🌙 12:00 Night · Don’t let 12:00 night shadows shrink how breathtakingly gorgeous & rare {pet} is inside and out 🌙👸❤️❤️! To this boy, you’re literally irreplaceable 😍💋.",
+    "🌙 12:00 Night · Every single beauty mark, soft laugh, and loyal habit of {pet}’s is treasured beyond gold tonight 🌙🥹💗.",
+    "🌙 12:00 Night · Stop comparing My Queen to anyone on earth at midnight, {pet} 🌙❤️ — nobody holds a candle to the pure magic inside YOU ✨💋.",
+    "🌙 12:00 Night · Even tired in messy pajamas at 12:00 night, {pet} steals my whole heart effortlessly 😍🌙❤️.",
+    "🌙 12:00 Night · Rest inside how deeply respected and chosen you are, {pet} 🌙💍❤️ — zero flaws ever scare away genuine love 💗.",
+    "🌙 12:00 Night · Hold pride gently in your chest tonight, {pet} 🌙👸✨ — you walked through storms loyally and came out glowing ❤️💋.",
+    "🌙 12:00 Night · Always 100/10 inside my heart, {pet} 🌙😍❤️ — never let dark thoughts lie about your worth 🫂.",
+    "🌙 12:00 Night · Sleep smiling proudly tonight, {pet} 🌙🥹💋 — madly cherished just as you are ❤️.",
   ],
 };
 
-// Length = 7 (coprime with 9 & 8)
-const CHAT_CLOSERS = [
-  "Now drink a sip of water and take one deep hug from me right now 🫂❤️❤️.",
-  "Always remember: My Queen 👸 never walks through anything truly alone 💋💗.",
-  "I love you SO, SO much — more than any screen could ever prove 🥹❤️❤️.",
-  "Saving the tightest real-life hug waiting for you when I see you next 🫂💋.",
-  "Text or wait softly — inside this boy’s heart, you’re ALREADY home 💍💗.",
-  "Smile even a tiny 1% for me right now, okay? Love you endlessly 😍❤️.",
-  "Keep this pocket beside your heart whenever the world feels noisy 💗💋.",
+// Length = 7 (extra soothing follow-up / sweet romantic cuddle bridge — makes chat deeper & longer!)
+const CHAT_DEEP_FOLLOWUPS = [
+  "And listen to one more honest thing straight from my chest, {pet} ❤️: whenever the outside world gets harsh or busyness steals my phone hours, picture us tucked close inside our dream bubble where nothing hurts you, my hand sits warm around your waist, and every worry turns tiny against how fiercely I love you 🥹💗.",
+  "Also please remember this gently, {pet} 🫂💋: even when you can’t explain half your feelings to parents or anyone around, you NEVER have to filter yourself here. Cry loud, complain freely, blush at our romantic dreams, or stay silent — THIS boy holds ALL of you cleanly without judging for even half a second ❤️.",
+  "Close your eyes softly for three slow breaths right now, {pet} 🫁❤️‍🔥: feel my forehead resting gently against yours, my thumb wiping away every heavy trace under your eyes, and my whisper promising we get through this quiet stretch straight into our happiest peaceful life together 💍💗.",
+  "Don’t ever forget how rare you truly are to me, {pet} 👸❤️: in a generation where people leave over tiny inconveniences, YOUR patience, loyalty, beauty, and huge caring heart made me fall endlessly in love — and I’m going nowhere without My Sweetudi 😍💋.",
+  "Here’s a secret warm truth just for {pet} 😏❤️‍🔥: even on days I act busy or focused outside, half my mind still slips away dreaming about pulling you close in total privacy, stealing slow lingering kisses against your lips, and spoiling you until you forget every stress on earth 🔥💗.",
+  "Take care of that gentle chest inside you for me today, {pet} 🥹🫂❤️. Drink some water, soften your tense jaw, and remember: one day we’ll look back at every lonely room and scolded evening while holding hands on our own couch smiling ❤️🏠.",
+  "Even if tears keep slipping right now, {pet} 😭💗, let them wash the pain clean out instead of locking it inside. I love your soft heart, I protect your peace, and my heart stays locked around yours every single minute ❤️💋.",
 ] as const;
 
-function classifyCustomText(text: string): Exclude<ChatScenarioId, "custom"> {
-  const lower = text.toLowerCase();
-  if (/scold|parent|mom|dad|home|yell|shout/.test(lower)) return "scolded";
-  if (/sleep|night|tired|insomnia|bed|awake/.test(lower)) return "sleep";
-  if (/miss|talk|call|voice|hear|busy/.test(lower)) return "miss";
-  if (/overthink|mad|angry|leave|fear|doubt|scared|worry/.test(lower)) return "overthink";
-  return "alone";
+// Length = 11 (coprime with 9, 8, 7 -> guarantees 5,544 unique non-repeating messages!)
+const CHAT_CLOSERS = [
+  "Now drink a slow sip of water and accept one giant never-let-go bear hug from me right now 🫂❤️❤️.",
+  "Always remember cleanly: My Queen 👸 never walks through a single dark hour truly alone 💋💗.",
+  "I love you SO, SO much — way deeper than any glowing screen or distance could ever measure 🥹❤️❤️.",
+  "Saving the tightest, longest real-life squeeze + 100 forehead kisses waiting for the next time we meet 🫂💋.",
+  "Sit calmly for a moment — inside this boy’s chest, {pet}, you’re ALREADY completely home 💍💗.",
+  "Give me even a tiny 1% soft smile right now if you feel slightly held, okay? Love you endlessly 😍❤️.",
+  "Keep this private pocket glued right beside your chest whenever the room outside gets noisy or cold 💗💋.",
+  "Nothing out there lasts forever except loyalty like ours — breathe light and stay tucked safe in me ❤️🫂.",
+  "Sending a soft forehead kiss, two warm cheek kisses, and my whole heart straight to {pet} right now 💋❤️.",
+  "Wait bravely with me one day at a time — our peaceful mornings together are coming closer 😍🏠❤️.",
+  "Whatever happens today or tonight, {pet}, remember one boy is 100% in your corner forever 💍💋.",
+] as const;
+
+interface AnalyzedMessage {
+  intent: ResolvedChatIntent;
+  isVeryLow: boolean;
+  isQuestion: boolean;
+}
+
+function analyzeUserSentence(rawText: string): AnalyzedMessage {
+  const lower = rawText.toLowerCase();
+  const isQuestion = /\?/.test(rawText) || /^(why|will|do|are|am|when|how|what|can|is|did|would|could)\b/i.test(lower.trim());
+  const isVeryLow =
+    /too low|very low|super low|so low|hopeless|broken|depress|empty|worthless|crying so much|sobbing|can't take|cant take|exhausted inside|want to die|give up|drained|hurt so much|shattered|nobody cares|rula|rona aa/.test(
+      lower,
+    );
+
+  if (/scold|parent|mom|dad|mother|father|family|mummy|papa|ghar|yell|shout|strict|taana|compare/.test(lower)) {
+    return { intent: "scolded", isVeryLow, isQuestion };
+  }
+  if (/dream|sapna|romantic|blush|spicy|dirty|naught|kiss|lips|neck|cuddle|touch|naked|wild|bed|tangled|want you|hug tight/.test(lower)) {
+    return { intent: "dreams_romance", isVeryLow, isQuestion };
+  }
+  if (/mad at me|angry|upset with|gussa|naraz|bored of me|hate me|leaving me|replace|someone else/.test(lower)) {
+    return { intent: "mad_doubt", isVeryLow, isQuestion };
+  }
+  if (/fight|argued|ladai|misunderstand|apolog|sorry|ego|argument/.test(lower)) {
+    return { intent: "fight", isVeryLow, isQuestion };
+  }
+  if (/overthink|insecure|anxiety|anxious|panic|worst case|trust|doubt|scared|tension|kya hoga/.test(lower)) {
+    return { intent: "overthink", isVeryLow, isQuestion };
+  }
+  if (/headache|cramp|period|sick|fever|pain|hungry|eat|stomach|dizzy|tired body|ache/.test(lower)) {
+    return { intent: "food_health", isVeryLow, isQuestion };
+  }
+  if (/marry|wedding|shaadi|future|husband|wife|home together|kids|old together/.test(lower)) {
+    return { intent: "future_marriage", isVeryLow, isQuestion };
+  }
+  if (/ugly|not pretty|fat|dumb|failure|hate myself|good enough|worth/.test(lower)) {
+    return { intent: "self_doubt", isVeryLow, isQuestion };
+  }
+  if (/sleep|neend|insomnia|awake|nightmare|2am|3am|1am|pillow|eyes won't close|bedtime/.test(lower)) {
+    return { intent: "sleep", isVeryLow, isQuestion };
+  }
+  if (/miss|yaad|voice|call|busy|reply|offline|waiting|hear you/.test(lower)) {
+    return { intent: "miss", isVeryLow, isQuestion };
+  }
+  if (isVeryLow || /\blow\b|sad|cry|tears|hurt|pain|heavy|ache|upset|unhappy/.test(lower)) {
+    return { intent: "very_low", isVeryLow: true, isQuestion };
+  }
+  return { intent: "alone", isVeryLow, isQuestion };
 }
 
 export function getLiveChatSimulation(
   scenarioOrText: ChatScenarioId | string,
   cycle: number,
   phase: Phase,
+  replyNonce = 0,
 ): ChatBubbleReply[] {
-  const isKnown = ["scolded", "alone", "miss", "sleep", "overthink"].includes(scenarioOrText);
-  const scenario = (isKnown ? scenarioOrText : classifyCustomText(scenarioOrText)) as Exclude<
-    ChatScenarioId,
-    "custom"
-  >;
-  const salt = scenario.charCodeAt(0) * 3;
-  const pet = pick(MAGIC_PETS, cycle, 1 + salt);
-  const pool = phase === "midnight" ? CHAT_CORE_MIDNIGHT[scenario] : CHAT_CORE_DAY[scenario];
-  const core = pick(pool, cycle, 2 + salt).replace(/\{pet\}/g, pet);
-  const closer = pick(CHAT_CLOSERS, cycle, 5 + salt);
+  const knownIntents = new Set<ResolvedChatIntent>([
+    "scolded",
+    "very_low",
+    "alone",
+    "miss",
+    "sleep",
+    "overthink",
+    "mad_doubt",
+    "fight",
+    "dreams_romance",
+    "future_marriage",
+    "food_health",
+    "self_doubt",
+  ]);
 
-  const opener =
-    phase === "midnight"
-      ? `🌙 Hey ${pet} — I felt your message land straight inside my chest at 12:00 night…`
-      : `Hey ${pet} — come right here into my arms for two minutes, okay? 🥹❤️`;
+  const isPreset = knownIntents.has(scenarioOrText as ResolvedChatIntent);
+  const analysis: AnalyzedMessage = isPreset
+    ? {
+        intent: scenarioOrText as ResolvedChatIntent,
+        isVeryLow: scenarioOrText === "very_low" || scenarioOrText === "scolded",
+        isQuestion: scenarioOrText === "mad_doubt",
+      }
+    : analyzeUserSentence(scenarioOrText);
+
+  const seed = cycle + replyNonce * 13;
+  const salt = analysis.intent.charCodeAt(0) * 5 + (analysis.intent.length * 7);
+  const pet = pick(MAGIC_PETS, seed, 1 + salt);
+  const pool = phase === "midnight" ? CHAT_CORE_MIDNIGHT[analysis.intent] : CHAT_CORE_DAY[analysis.intent];
+  const core = pick(pool, seed, 2 + salt).replace(/\{pet\}/g, pet);
+  const followUp = pick(CHAT_DEEP_FOLLOWUPS, seed, 3 + salt).replace(/\{pet\}/g, pet);
+  const closer = pick(CHAT_CLOSERS, seed, 5 + salt).replace(/\{pet\}/g, pet);
+
+  let opener: string;
+  if (analysis.isQuestion && !isPreset) {
+    opener =
+      phase === "midnight"
+        ? `🌙 ${pet} — I read your question quietly at 12:00 night; let me answer straight from my heart with zero hiding 🥹❤️…`
+        : `Hey ${pet} — thank you for asking me what was sitting on your mind; here’s my honest heart right now 🥹❤️…`;
+  } else if (analysis.isVeryLow) {
+    opener =
+      phase === "midnight"
+        ? `🌙 Oh ${pet} — I can feel how heavy your heart is tonight; drop everything and crawl straight into my arms right now 🫂❤️…`
+        : `Oh ${pet} — I can feel how deeply low you’re hurting right now; stop carrying it alone and lean every ounce onto me 🫂❤️…`;
+  } else {
+    opener =
+      phase === "midnight"
+        ? `🌙 Hey ${pet} — I felt every word you sent land right inside my chest at 12:00 night ❤️…`
+        : `Hey ${pet} — come right here inside my arms for a couple minutes, okay? 🥹❤️`;
+  }
 
   return [
     { id: "b1", typingDelayMs: 650, text: opener },
     { id: "b2", typingDelayMs: 1450, text: core },
-    { id: "b3", typingDelayMs: 2200, text: closer },
+    { id: "b3", typingDelayMs: 2250, text: followUp },
+    { id: "b4", typingDelayMs: 2950, text: closer },
   ];
 }
 

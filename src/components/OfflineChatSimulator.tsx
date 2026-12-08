@@ -34,6 +34,7 @@ export function OfflineChatSimulator({ cycle, phase }: Props) {
   ]);
   const [customInput, setCustomInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const replyNonceRef = useRef(0);
   const timersRef = useRef<number[]>([]);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
@@ -53,11 +54,12 @@ export function OfflineChatSimulator({ cycle, phase }: Props) {
   const sendPrompt = (scenarioOrText: string, displayText: string) => {
     clearTimers();
     const msgId = Date.now();
+    const nonce = replyNonceRef.current++;
     setMessages((prev) => [...prev, { id: `her-${msgId}`, sender: "her", text: displayText }]);
     setIsTyping(true);
     playSound("soft");
 
-    const replies = getLiveChatSimulation(scenarioOrText, cycle, phase);
+    const replies = getLiveChatSimulation(scenarioOrText, cycle, phase, nonce);
     replies.forEach((reply, idx) => {
       const t = window.setTimeout(() => {
         setMessages((prev) => [...prev, { id: `him-${msgId}-${reply.id}`, sender: "him", text: reply.text }]);
@@ -210,9 +212,9 @@ export function OfflineChatSimulator({ cycle, phase }: Props) {
           type="text"
           value={customInput}
           onChange={(e) => setCustomInput(e.target.value)}
-          placeholder="Tell me anything you can’t say out loud right now…"
+          placeholder="Ask me any question or write in your own words…"
           className="field flex-1 !border-pink-300/30 !bg-white/10 !text-white placeholder:text-pink-200/60"
-          aria-label="Write a message to your boy"
+          aria-label="Write a message or question to your boy"
         />
         <button
           type="submit"

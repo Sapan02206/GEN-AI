@@ -343,72 +343,6 @@ describe("content library", () => {
     expect(lettersSeen.size).toBe(50);
   });
 
-  it("provides 100+ non-repeating Day and Midnight content across Chat, Wax Seals, Hug Dispatch, Crystal Oracle, Kiss Game & Live Ticker", () => {
-    const N = 220;
-    const chatDay = new Set<string>();
-    const chatMid = new Set<string>();
-    const waxDay = new Set<string>();
-    const waxMid = new Set<string>();
-    const hugDay = new Set<string>();
-    const hugMid = new Set<string>();
-    const crysDay = new Set<string>();
-    const crysMid = new Set<string>();
-    const kissDay = new Set<string>();
-    const kissMid = new Set<string>();
-    const tickDay = new Set<string>();
-    const tickMid = new Set<string>();
-
-    const fixedNow = new Date(2026, 11, 8, 21, 30, 15);
-    for (let c = 0; c < N; c++) {
-      const cd = getLiveChatSimulation("scolded", c, "day").map((b) => b.text).join("|");
-      const cm = getLiveChatSimulation("scolded", c, "midnight").map((b) => b.text).join("|");
-      expect(cd).not.toMatch(/anniversary/i);
-      expect(cm).not.toMatch(/anniversary/i);
-      chatDay.add(cd);
-      chatMid.add(cm);
-
-      const wd = getWaxSealEnvelopes(c, "day").map((e) => `${e.paragraphs.join(" ")} ${e.closingSign}`).join("|");
-      const wm = getWaxSealEnvelopes(c, "midnight").map((e) => `${e.paragraphs.join(" ")} ${e.closingSign}`).join("|");
-      expect(wd).not.toMatch(/anniversary/i);
-      expect(wm).not.toMatch(/anniversary/i);
-      waxDay.add(wd);
-      waxMid.add(wm);
-
-      const hd = getEmergencyHugDispatch(c, "day");
-      const hm = getEmergencyHugDispatch(c, "midnight");
-      expect(`${hd.headline} ${hd.message}`).not.toMatch(/anniversary/i);
-      expect(`${hm.headline} ${hm.message}`).not.toMatch(/anniversary/i);
-      hugDay.add(`${hd.headline}|${hd.message}|${hd.subnote}`);
-      hugMid.add(`${hm.headline}|${hm.message}|${hm.subnote}`);
-
-      const xd = getCrystalHeartAnswer("forever", c, "day");
-      const xm = getCrystalHeartAnswer("forever", c, "midnight");
-      expect(`${xd.answer} ${xd.guidance}`).not.toMatch(/anniversary/i);
-      expect(`${xm.answer} ${xm.guidance}`).not.toMatch(/anniversary/i);
-      crysDay.add(`${xd.answer}|${xd.guidance}`);
-      crysMid.add(`${xm.answer}|${xm.guidance}`);
-
-      const kd = getCatchKissesReward(c, "day");
-      const km = getCatchKissesReward(c, "midnight");
-      expect(`${kd.message} ${kd.bonus}`).not.toMatch(/anniversary/i);
-      expect(`${km.message} ${km.bonus}`).not.toMatch(/anniversary/i);
-      kissDay.add(`${kd.message}|${kd.bonus}`);
-      kissMid.add(`${km.message}|${km.bonus}`);
-
-      const td = getLoveCounterSnapshot(fixedNow, c, "day");
-      const tm = getLoveCounterSnapshot(fixedNow, c, "midnight");
-      expect(td.days).toBe(381);
-      expect(td.dedication).not.toMatch(/anniversary/i);
-      expect(tm.dedication).not.toMatch(/anniversary/i);
-      tickDay.add(`${td.dedication}|${td.footer}`);
-      tickMid.add(`${tm.dedication}|${tm.footer}`);
-    }
-
-    for (const s of [chatDay, chatMid, waxDay, waxMid, hugDay, hugMid, crysDay, crysMid, kissDay, kissMid, tickDay, tickMid]) {
-      expect(s.size).toBeGreaterThanOrEqual(150);
-    }
-  });
-
   it("handles the 22 Nov Anniversary Universe boundaries, 2nd/3rd year milestone, and 50 non-repeating yearly themes/letters", () => {
     const dec2026 = getAnniversaryUniverseState(new Date(2026, 11, 8, 14, 0, 0));
     expect(dec2026.isUnlocked).toBe(false);
@@ -521,6 +455,40 @@ describe("content library", () => {
     for (const s of [chatDay, chatMid, waxDay, waxMid, hugDay, hugMid, crysDay, crysMid, kissDay, kissMid, tickDay, tickMid]) {
       expect(s.size).toBeGreaterThanOrEqual(150);
     }
+
+    // Verify 500+ non-repeating Day & Midnight possibilities + rich natural-sentence intent classification for Live Chat
+    const veryLow550Day = new Set<string>();
+    const veryLow550Mid = new Set<string>();
+    const overthink550Day = new Set<string>();
+    const sleep550Mid = new Set<string>();
+    const dream550Day = new Set<string>();
+
+    for (let c = 0; c < 550; c++) {
+      const vlD = getLiveChatSimulation("I feel super low and emotionally drained inside", c, "day").map((b) => b.text).join("|");
+      const vlM = getLiveChatSimulation("I feel super low and emotionally drained inside", c, "midnight").map((b) => b.text).join("|");
+      const ovD = getLiveChatSimulation("Why am I overthinking worst-case things right now?", c, "day").map((b) => b.text).join("|");
+      const slM = getLiveChatSimulation("My eyes won't close at 2am and neend nahi aa rahi", c, "midnight").map((b) => b.text).join("|");
+      const drD = getLiveChatSimulation("I just want romantic dream cuddles and kisses with zero distance", c, "day").map((b) => b.text).join("|");
+
+      expect(vlD).not.toMatch(/anniversary/i);
+      expect(ovD).toMatch(/asking|question/i);
+      veryLow550Day.add(vlD);
+      veryLow550Mid.add(vlM);
+      overthink550Day.add(ovD);
+      sleep550Mid.add(slM);
+      dream550Day.add(drD);
+    }
+
+    expect(veryLow550Day.size).toBeGreaterThanOrEqual(500);
+    expect(veryLow550Mid.size).toBeGreaterThanOrEqual(500);
+    expect(overthink550Day.size).toBeGreaterThanOrEqual(500);
+    expect(sleep550Mid.size).toBeGreaterThanOrEqual(500);
+    expect(dream550Day.size).toBeGreaterThanOrEqual(500);
+
+    // Consecutive prompts within the same cycle never repeat thanks to replyNonce
+    const rep0 = getLiveChatSimulation("Do you miss me right now?", 0, "day", 0).map((b) => b.text).join("|");
+    const rep1 = getLiveChatSimulation("Do you miss me right now?", 0, "day", 1).map((b) => b.text).join("|");
+    expect(rep0).not.toBe(rep1);
   });
 
   it("provides 50+ distinct creative themes/activities for day and midnight, with 500+ non-repeating messages", () => {
