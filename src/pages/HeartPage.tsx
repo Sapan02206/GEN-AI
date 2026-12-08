@@ -1,13 +1,18 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Heart, HeartHandshake, Lock, Moon, Orbit, Sparkles } from "lucide-react";
+import { ArrowLeft, Heart, HeartHandshake, Lock, Mail, MessageCircleHeart, Moon, Orbit, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AnniversaryUniverseView } from "../components/AnniversaryUniverseView";
 import { BirthdayUniverseView } from "../components/BirthdayUniverseView";
+import { CatchKissesGame } from "../components/CatchKissesGame";
 import { CreativeExperienceCard } from "../components/CreativeExperienceCard";
+import { CrystalHeartOracle } from "../components/CrystalHeartOracle";
 import { HeartbeatHold } from "../components/HeartbeatHold";
 import { HeartFillLetter } from "../components/HeartFillLetter";
 import { HeartOrbit } from "../components/HeartOrbit";
+import { LoveHeartbeatCounter } from "../components/LoveHeartbeatCounter";
+import { OfflineChatSimulator } from "../components/OfflineChatSimulator";
 import { SecretHeartVault } from "../components/SecretHeartVault";
+import { WaxSealEnvelopes } from "../components/WaxSealEnvelopes";
 import { getHeartUniverseForMoment, type FeelingUniverseId } from "../data/heartUniverse";
 import type { Phase } from "../logic/time";
 import { playSound, pulseHaptic } from "../sound";
@@ -22,7 +27,7 @@ interface Props {
   onNavigate: (route: Route) => void;
 }
 
-type HeartSectionTab = "universes" | "overflow" | "creative" | "vault";
+type HeartSectionTab = "universes" | "chat" | "seals" | "magic" | "overflow" | "creative" | "vault";
 
 /**
  * "In My Heart" — organized into 4 dedicated sub-sections so each experience has its own
@@ -45,6 +50,9 @@ export function HeartPage({ cycle = 0, phase = "day", now = new Date(), ready = 
 
   const tabs: { id: HeartSectionTab; label: string; icon: JSX.Element }[] = [
     { id: "universes", label: "Universes (13)", icon: <Orbit size={14} aria-hidden="true" /> },
+    { id: "chat", label: "Live Chat", icon: <MessageCircleHeart size={14} aria-hidden="true" /> },
+    { id: "seals", label: "Wax Seals", icon: <Mail size={14} aria-hidden="true" /> },
+    { id: "magic", label: "Crystal & Kisses", icon: <Sparkles size={14} aria-hidden="true" /> },
     { id: "overflow", label: "Pour & Overflow", icon: <Heart size={14} aria-hidden="true" /> },
     { id: "creative", label: "45-Min Surprise", icon: <Sparkles size={14} aria-hidden="true" /> },
     { id: "vault", label: "Heartbeat & Vault", icon: <Lock size={14} aria-hidden="true" /> },
@@ -243,7 +251,49 @@ export function HeartPage({ cycle = 0, phase = "day", now = new Date(), ready = 
           </motion.div>
         )}
 
-        {/* SECTION 2: Step-by-Step Filling Heart + Overflow Marriage Letter */}
+        {/* SECTION 2: Live Offline Chat With Me */}
+        {sectionTab === "chat" && (
+          <motion.div
+            key="tab-chat"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.3 }}
+          >
+            <OfflineChatSimulator cycle={cycle} phase={phase} />
+          </motion.div>
+        )}
+
+        {/* SECTION 3: Peelable Wax-Seal Envelopes */}
+        {sectionTab === "seals" && (
+          <motion.div
+            key="tab-seals"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.3 }}
+          >
+            <WaxSealEnvelopes cycle={cycle} phase={phase} />
+          </motion.div>
+        )}
+
+        {/* SECTION 4: Ask My Crystal Heart + Catch Flying Kisses + Live Loving-You Counter */}
+        {sectionTab === "magic" && (
+          <motion.div
+            key="tab-magic"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.3 }}
+            className="space-y-6"
+          >
+            <LoveHeartbeatCounter baseNow={now} cycle={cycle} phase={phase} />
+            <CrystalHeartOracle cycle={cycle} phase={phase} />
+            <CatchKissesGame cycle={cycle} phase={phase} />
+          </motion.div>
+        )}
+
+        {/* SECTION 5: Step-by-Step Filling Heart + Overflow Marriage Letter */}
         {sectionTab === "overflow" && (
           <motion.div
             key="tab-overflow"

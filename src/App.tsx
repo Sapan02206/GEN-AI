@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Ambient } from "./components/Ambient";
+import { EmergencyHugOverlay } from "./components/EmergencyHugOverlay";
 import { Header } from "./components/Header";
 import { Navigation } from "./components/Navigation";
 import { useExperience, useHashRoute, useTheme } from "./hooks";
@@ -18,6 +19,13 @@ export default function App() {
   const exp = useExperience();
   const { phase } = useTheme(exp.now);
   const [loading, setLoading] = useState(true);
+  const [hugOpen, setHugOpen] = useState(false);
+  const [hugBurst, setHugBurst] = useState(0);
+
+  const triggerHug = () => {
+    setHugBurst((b) => b + 1);
+    setHugOpen(true);
+  };
 
   useEffect(() => {
     const id = window.setTimeout(() => setLoading(false), 350);
@@ -34,7 +42,7 @@ export default function App() {
     <>
       <Ambient midnight={phase === "midnight"} cycle={exp.cycle} phase={phase} route={route} />
       <div className="mx-auto flex min-h-screen max-w-2xl flex-col px-4 pb-32 pt-4 md:pb-12">
-        <Header now={exp.now} />
+        <Header now={exp.now} onHug={triggerHug} />
         <Navigation route={route} onNavigate={(r) => go(r)} />
         {isPreview() && (
           <p className="mt-3 rounded-xl bg-accentsoft p-2 text-center text-xs text-muted">Preview mode: the clock is simulated and nothing here is saved to your real history.</p>
@@ -75,6 +83,14 @@ export default function App() {
       {route === "story" && !loading && (
         <StoryPage onNavigate={go} cycle={exp.cycle} phase={phase} ready={exp.ready} onRefresh={exp.reveal} />
       )}
+      <EmergencyHugOverlay
+        open={hugOpen}
+        burstKey={hugBurst}
+        cycle={exp.cycle}
+        phase={phase}
+        onHugAgain={() => setHugBurst((b) => b + 1)}
+        onClose={() => setHugOpen(false)}
+      />
     </>
   );
 }

@@ -8,6 +8,14 @@ import { feelingUniverses, getHeartUniverseForMoment } from "./heartUniverse";
 import { composeGreeting, composeHomeTagline, composeOverflowMarriageLetter } from "./loveEngine";
 import { getBirthdayUniverseState } from "./birthdayUniverse";
 import { getAnniversaryUniverseState } from "./anniversaryUniverse";
+import {
+  getCatchKissesReward,
+  getCrystalHeartAnswer,
+  getEmergencyHugDispatch,
+  getLiveChatSimulation,
+  getLoveCounterSnapshot,
+  getWaxSealEnvelopes,
+} from "./magicSurprises";
 import { DAY_CREATIVE_COUNT, getCreativeMomentExperience, MIDNIGHT_CREATIVE_COUNT } from "./creativeCatalog";
 import { DAY_STORY_COUNT, MIDNIGHT_STORY_COUNT } from "./storyLibrary";
 import {
@@ -335,6 +343,72 @@ describe("content library", () => {
     expect(lettersSeen.size).toBe(50);
   });
 
+  it("provides 100+ non-repeating Day and Midnight content across Chat, Wax Seals, Hug Dispatch, Crystal Oracle, Kiss Game & Live Ticker", () => {
+    const N = 220;
+    const chatDay = new Set<string>();
+    const chatMid = new Set<string>();
+    const waxDay = new Set<string>();
+    const waxMid = new Set<string>();
+    const hugDay = new Set<string>();
+    const hugMid = new Set<string>();
+    const crysDay = new Set<string>();
+    const crysMid = new Set<string>();
+    const kissDay = new Set<string>();
+    const kissMid = new Set<string>();
+    const tickDay = new Set<string>();
+    const tickMid = new Set<string>();
+
+    const fixedNow = new Date(2026, 11, 8, 21, 30, 15);
+    for (let c = 0; c < N; c++) {
+      const cd = getLiveChatSimulation("scolded", c, "day").map((b) => b.text).join("|");
+      const cm = getLiveChatSimulation("scolded", c, "midnight").map((b) => b.text).join("|");
+      expect(cd).not.toMatch(/anniversary/i);
+      expect(cm).not.toMatch(/anniversary/i);
+      chatDay.add(cd);
+      chatMid.add(cm);
+
+      const wd = getWaxSealEnvelopes(c, "day").map((e) => `${e.paragraphs.join(" ")} ${e.closingSign}`).join("|");
+      const wm = getWaxSealEnvelopes(c, "midnight").map((e) => `${e.paragraphs.join(" ")} ${e.closingSign}`).join("|");
+      expect(wd).not.toMatch(/anniversary/i);
+      expect(wm).not.toMatch(/anniversary/i);
+      waxDay.add(wd);
+      waxMid.add(wm);
+
+      const hd = getEmergencyHugDispatch(c, "day");
+      const hm = getEmergencyHugDispatch(c, "midnight");
+      expect(`${hd.headline} ${hd.message}`).not.toMatch(/anniversary/i);
+      expect(`${hm.headline} ${hm.message}`).not.toMatch(/anniversary/i);
+      hugDay.add(`${hd.headline}|${hd.message}|${hd.subnote}`);
+      hugMid.add(`${hm.headline}|${hm.message}|${hm.subnote}`);
+
+      const xd = getCrystalHeartAnswer("forever", c, "day");
+      const xm = getCrystalHeartAnswer("forever", c, "midnight");
+      expect(`${xd.answer} ${xd.guidance}`).not.toMatch(/anniversary/i);
+      expect(`${xm.answer} ${xm.guidance}`).not.toMatch(/anniversary/i);
+      crysDay.add(`${xd.answer}|${xd.guidance}`);
+      crysMid.add(`${xm.answer}|${xm.guidance}`);
+
+      const kd = getCatchKissesReward(c, "day");
+      const km = getCatchKissesReward(c, "midnight");
+      expect(`${kd.message} ${kd.bonus}`).not.toMatch(/anniversary/i);
+      expect(`${km.message} ${km.bonus}`).not.toMatch(/anniversary/i);
+      kissDay.add(`${kd.message}|${kd.bonus}`);
+      kissMid.add(`${km.message}|${km.bonus}`);
+
+      const td = getLoveCounterSnapshot(fixedNow, c, "day");
+      const tm = getLoveCounterSnapshot(fixedNow, c, "midnight");
+      expect(td.days).toBe(381);
+      expect(td.dedication).not.toMatch(/anniversary/i);
+      expect(tm.dedication).not.toMatch(/anniversary/i);
+      tickDay.add(`${td.dedication}|${td.footer}`);
+      tickMid.add(`${tm.dedication}|${tm.footer}`);
+    }
+
+    for (const s of [chatDay, chatMid, waxDay, waxMid, hugDay, hugMid, crysDay, crysMid, kissDay, kissMid, tickDay, tickMid]) {
+      expect(s.size).toBeGreaterThanOrEqual(150);
+    }
+  });
+
   it("handles the 22 Nov Anniversary Universe boundaries, 2nd/3rd year milestone, and 50 non-repeating yearly themes/letters", () => {
     const dec2026 = getAnniversaryUniverseState(new Date(2026, 11, 8, 14, 0, 0));
     expect(dec2026.isUnlocked).toBe(false);
@@ -381,6 +455,72 @@ describe("content library", () => {
     }
     expect(themesSeen.size).toBe(13);
     expect(lettersSeen.size).toBe(50);
+  });
+
+  it("provides 100+ non-repeating Day and Midnight content across Chat, Wax Seals, Hug Dispatch, Crystal Oracle, Kiss Game & Live Ticker", () => {
+    const N = 220;
+    const chatDay = new Set<string>();
+    const chatMid = new Set<string>();
+    const waxDay = new Set<string>();
+    const waxMid = new Set<string>();
+    const hugDay = new Set<string>();
+    const hugMid = new Set<string>();
+    const crysDay = new Set<string>();
+    const crysMid = new Set<string>();
+    const kissDay = new Set<string>();
+    const kissMid = new Set<string>();
+    const tickDay = new Set<string>();
+    const tickMid = new Set<string>();
+
+    const fixedNow = new Date(2026, 11, 8, 21, 30, 15);
+    for (let c = 0; c < N; c++) {
+      const cd = getLiveChatSimulation("scolded", c, "day").map((b) => b.text).join("|");
+      const cm = getLiveChatSimulation("scolded", c, "midnight").map((b) => b.text).join("|");
+      expect(cd).not.toMatch(/anniversary/i);
+      expect(cm).not.toMatch(/anniversary/i);
+      chatDay.add(cd);
+      chatMid.add(cm);
+
+      const wd = getWaxSealEnvelopes(c, "day").map((e) => `${e.paragraphs.join(" ")} ${e.closingSign}`).join("|");
+      const wm = getWaxSealEnvelopes(c, "midnight").map((e) => `${e.paragraphs.join(" ")} ${e.closingSign}`).join("|");
+      expect(wd).not.toMatch(/anniversary/i);
+      expect(wm).not.toMatch(/anniversary/i);
+      waxDay.add(wd);
+      waxMid.add(wm);
+
+      const hd = getEmergencyHugDispatch(c, "day");
+      const hm = getEmergencyHugDispatch(c, "midnight");
+      expect(`${hd.headline} ${hd.message}`).not.toMatch(/anniversary/i);
+      expect(`${hm.headline} ${hm.message}`).not.toMatch(/anniversary/i);
+      hugDay.add(`${hd.headline}|${hd.message}|${hd.subnote}`);
+      hugMid.add(`${hm.headline}|${hm.message}|${hm.subnote}`);
+
+      const xd = getCrystalHeartAnswer("forever", c, "day");
+      const xm = getCrystalHeartAnswer("forever", c, "midnight");
+      expect(`${xd.answer} ${xd.guidance}`).not.toMatch(/anniversary/i);
+      expect(`${xm.answer} ${xm.guidance}`).not.toMatch(/anniversary/i);
+      crysDay.add(`${xd.answer}|${xd.guidance}`);
+      crysMid.add(`${xm.answer}|${xm.guidance}`);
+
+      const kd = getCatchKissesReward(c, "day");
+      const km = getCatchKissesReward(c, "midnight");
+      expect(`${kd.message} ${kd.bonus}`).not.toMatch(/anniversary/i);
+      expect(`${km.message} ${km.bonus}`).not.toMatch(/anniversary/i);
+      kissDay.add(`${kd.message}|${kd.bonus}`);
+      kissMid.add(`${km.message}|${km.bonus}`);
+
+      const td = getLoveCounterSnapshot(fixedNow, c, "day");
+      const tm = getLoveCounterSnapshot(fixedNow, c, "midnight");
+      expect(td.days).toBe(381);
+      expect(td.dedication).not.toMatch(/anniversary/i);
+      expect(tm.dedication).not.toMatch(/anniversary/i);
+      tickDay.add(`${td.dedication}|${td.footer}`);
+      tickMid.add(`${tm.dedication}|${tm.footer}`);
+    }
+
+    for (const s of [chatDay, chatMid, waxDay, waxMid, hugDay, hugMid, crysDay, crysMid, kissDay, kissMid, tickDay, tickMid]) {
+      expect(s.size).toBeGreaterThanOrEqual(150);
+    }
   });
 
   it("provides 50+ distinct creative themes/activities for day and midnight, with 500+ non-repeating messages", () => {
