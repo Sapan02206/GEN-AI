@@ -49,7 +49,7 @@ export function HeartPage({ cycle = 0, phase = "day", now = new Date(), ready = 
   };
 
   const tabs: { id: HeartSectionTab; label: string; icon: JSX.Element }[] = [
-    { id: "universes", label: "Universes (14)", icon: <Orbit size={14} aria-hidden="true" /> },
+    { id: "universes", label: "Universes (19)", icon: <Orbit size={14} aria-hidden="true" /> },
     { id: "chat", label: "Live Chat", icon: <MessageCircleHeart size={14} aria-hidden="true" /> },
     { id: "seals", label: "Wax Seals", icon: <Mail size={14} aria-hidden="true" /> },
     { id: "magic", label: "Crystal & Kisses", icon: <Sparkles size={14} aria-hidden="true" /> },

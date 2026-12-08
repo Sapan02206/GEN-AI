@@ -192,11 +192,16 @@ describe("content library", () => {
     const h0 = getHeartUniverseForMoment(0, "day");
     const h1 = getHeartUniverseForMoment(1, "day");
     const hMid = getHeartUniverseForMoment(0, "midnight");
-    expect(feelingUniverses.length).toBe(13);
-    expect(h0.universes).toHaveLength(13);
+    expect(feelingUniverses.length).toBe(18);
+    expect(h0.universes).toHaveLength(18);
     expect(h0.universes.some((u) => u.id === "loneliness")).toBe(true);
     expect(h0.universes.some((u) => u.id === "birthday")).toBe(true);
     expect(h0.universes.some((u) => u.id === "confession")).toBe(true);
+    expect(h0.universes.some((u) => u.id === "baby")).toBe(true);
+    expect(h0.universes.some((u) => u.id === "care")).toBe(true);
+    expect(h0.universes.some((u) => u.id === "mirror")).toBe(true);
+    expect(h0.universes.some((u) => u.id === "prayers")).toBe(true);
+    expect(h0.universes.some((u) => u.id === "spark")).toBe(true);
     expect(hMid.isMidnight).toBe(true);
     for (let i = 0; i < feelingUniverses.length; i++) {
       expect(h0.universes[i].entry.message).not.toBe(h1.universes[i].entry.message);
@@ -208,21 +213,33 @@ describe("content library", () => {
       }
     }
 
-    // Verify 800+ non-repeating Day AND 800+ special 12:00 Midnight Confession Universe messages
-    const confDay = new Set<string>();
-    const confMid = new Set<string>();
-    for (let c = 0; c < 850; c++) {
-      const d = getHeartUniverseForMoment(c, "day").universes.find((u) => u.id === "confession")!;
-      const m = getHeartUniverseForMoment(c, "midnight").universes.find((u) => u.id === "confession")!;
-      expect(d.entry.message).not.toMatch(/anniversary/i);
-      expect(m.entry.message).not.toMatch(/anniversary/i);
-      expect(d.entry.message.length).toBeGreaterThan(400);
-      expect(m.entry.message.length).toBeGreaterThan(400);
-      confDay.add(`${d.entry.title}|${d.entry.message}|${d.entry.affirmation}`);
-      confMid.add(`${m.entry.title}|${m.entry.message}|${m.entry.affirmation}`);
+    // Verify 800+ non-repeating Day AND 800+ special 12:00 Midnight messages across Confession + 5 new universes
+    const bigUniverses = ["confession", "baby", "care", "mirror", "prayers", "spark"] as const;
+    for (const uid of bigUniverses) {
+      const seenDay = new Set<string>();
+      const seenMid = new Set<string>();
+      for (let c = 0; c < 850; c++) {
+        const d = getHeartUniverseForMoment(c, "day").universes.find((u) => u.id === uid)!;
+        const m = getHeartUniverseForMoment(c, "midnight").universes.find((u) => u.id === uid)!;
+        expect(d.entry.message).not.toMatch(/anniversary/i);
+        expect(m.entry.message).not.toMatch(/anniversary/i);
+        expect(d.entry.message.length).toBeGreaterThan(400);
+        expect(m.entry.message.length).toBeGreaterThan(400);
+        seenDay.add(`${d.entry.title}|${d.entry.message}|${d.entry.affirmation}`);
+        seenMid.add(`${m.entry.title}|${m.entry.message}|${m.entry.affirmation}`);
+      }
+      expect(seenDay.size).toBeGreaterThanOrEqual(800);
+      expect(seenMid.size).toBeGreaterThanOrEqual(800);
     }
-    expect(confDay.size).toBeGreaterThanOrEqual(800);
-    expect(confMid.size).toBeGreaterThanOrEqual(800);
+
+    // Verify custom details requested inside My Eyes On You & Silent Prayers
+    const mirrorSample = getHeartUniverseForMoment(10, "day").universes.find((u) => u.id === "mirror")!.entry.message;
+    expect(mirrorSample.toLowerCase()).toMatch(/hotty|sexxyyy|beautiful/);
+    const prayersDayStatic = feelingUniverses.find((u) => u.id === "prayers")!.entries[0].message;
+    expect(prayersDayStatic).toMatch(/Thursday/);
+    expect(prayersDayStatic).toMatch(/marriage/i);
+    expect(prayersDayStatic).toMatch(/career|studies|result/i);
+    expect(prayersDayStatic).toMatch(/parents/i);
   });
 
   it("provides 500+ non-repeating love possibilities across every section without anniversary text", () => {

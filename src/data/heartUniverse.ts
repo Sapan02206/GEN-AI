@@ -14,7 +14,12 @@ export type FeelingUniverseId =
   | "queen"
   | "loneliness"
   | "birthday"
-  | "confession";
+  | "confession"
+  | "baby"
+  | "care"
+  | "mirror"
+  | "prayers"
+  | "spark";
 
 export interface UniverseEntry {
   title: string;
@@ -744,41 +749,227 @@ export const feelingUniverses: FeelingUniverse[] = [
       },
     ],
   },
+  {
+    id: "baby",
+    name: "Universe of Your Baby Side",
+    shortLabel: "Baby Side",
+    subtitle: "Be tiny, sleepy & spoiled softly here",
+    emoji: "🧸",
+    planetGradient: "radial-gradient(circle at 30% 25%, #fff0d6, #f5a9b8 58%, #b04b73 100%)",
+    entries: [
+      {
+        title: "Drop Everything & Be My Tiny Baby Here 🧸💗",
+        message: `My lovely Honeyy ❤️❤️, come right inside this soft teddy universe where you don’t have to act grown-up, tough, or strong for even one single second 🥹💗. The world asks My Sweetudi to tolerate so much — scoldings at home, stress, holding tears back — so right here you get complete permission to shrink softly into my arms like my tiniest little baby 🧸🫂.\n\nPut your tired head right on my chest, pout as much as you want, and let me spoil My Sweet Heart cleanly ❤️. Did you drink enough water yet? Did you eat properly instead of skipping meals when upset? Come let me feed you bites lovingly and wipe your cheeks gently with zero rushing 😍💋.\n\nEven when I’m away from my phone, my baby side for you never turns off, My Queen 👸💗. Cry if you want, babble if you want, nap if you want — I’m always holding my tiny princess safest inside my heart ❤️❤️.`,
+        affirmation: "“Inside his arms, I don’t have to act strong — I am his softly spoiled little baby.” 🧸💗",
+      },
+      {
+        title: "Come Sit In My Lap & Let Me Pamper You 🥹❤️",
+        message: `My Sweetudi 😍❤️, whenever life tries making you grow up too fast and carry adult tiredness on those soft shoulders, knock straight on this universe and act as small as you feel 🧸💗. Nobody is judging your tears or telling you to ‘adjust’ inside here.\n\nIn my eyes, you can be My dignified Queen outside AND my sleepy, clingy little cutie-pie straight in my lap whenever you want 🫂💋. Let me pat your head gently, fix your messy hair behind your ear, kiss both sleepy cheeks ten times, and remind you to eat something yummy right now ❤️❤️.\n\nYou’re allowed to crave attention, warmth, and silly baby pampering without ever feeling shy with me, My lovely Honeyy 🥹💗. Always my favourite little sweetheart to spoil for life ❤️.`,
+        affirmation: "“I can be messy, sleepy, and spoiled softly — he loves every bit of my baby side.” 🧸❤️",
+      },
+      {
+        title: "Sleepy Pouts, Soft Tears & Endless Forehead Kisses 💋🧸",
+        message: `My Sweet Heart ❤️❤️, if you’re hugging your pillow tight right now wishing someone would just baby you a little bit instead of expecting you to smile bravely — hi, I’m right here 🥹💗. Take one deep breath and melt straight into all the softness I kept stored for My Beautiful.\n\nLook at my cute little baby pretending everything is okay when she just wants forehead kisses and head scratches 😭🫂. Here’s my strict boyfriends’ order right now: wrap yourself in a warm blanket, take a slow sip of water, eat one nice snack, and accept 50 tiny cheek kisses in advance 💋💋.\n\nNo matter how busy my schedule gets, my tiny Honeyy never has to grow cold or lonely inside my love, My Queen 👸❤️. I’ll always be your softest safe place to act small forever 💗.`,
+        affirmation: "“I am allowed to rest like a baby inside the safety of his endless warmth.” 💋🧸",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night · Tucked In Safe Like My Sleepy Baby 🧸🌙",
+        message: `🌙 It’s 12:00 night, My lovely Honeyy ❤️❤️ — turn down every loud thought and turn right into my sleepy little baby tucked neatly under the softest midnight blanket 🧸💗. You survived the whole day acting brave in front of everyone else; now midnight belongs strictly to spoiling My Sweetudi rotten 🥹🫂.\n\nImagine my hand stroking your hair gently from forehead to neck while whispering calm nothings right near your ear until those tired eyelids drop smoothly 💋🌙. If any leftover tears from the day still prick at your eyes, cry quietly right against my shoulder here — I’ve got tissues, kisses, and a hundred warm pats waiting for My Sweet Heart ❤️❤️.\n\nClose your eyes like a good baby tonight, My Queen 👸💗 — drink a sip of water if your throat feels dry, hug your pillow imagining it’s me, and sleep safely till morning 🧸❤️.`,
+        affirmation: "“At 12:00 night, I fall asleep cradled and spoiled gently like his precious baby.” 🌙🧸",
+      },
+      {
+        title: "🌙 12:00 Night · Midnight Cuddles For My Clingy Cutie 💗🌙",
+        message: `🌙 Past 12:00 midnight, My Sweetudi 🥹❤️ — if your inner baby feels extra clingy tonight and misses getting spoiled before sleeping, pull me tight right inside your heart this second 🧸💋. No grown-up rules apply under these midnight stars.\n\nPicture me murmuring gently ‘sleep now, my sweet sweet Honey, I’m right here holding you tightly’ while pressing warm kisses all along your forehead and nose tip 😍🌙. Every worry from today can wait outside your bedroom door — tonight My Beautiful only gets cuddles, warmth, and peaceful sleep ❤️❤️.\n\nRest your soft cheek gently against my imaginary chest, My Queen 👸💗 — my heart stays awake watching calmly over my little angel till sunrise 🧸🌙.`,
+        affirmation: "“Wrapped in midnight cuddles and forehead kisses, I sleep completely safe tonight.” 🌙💗",
+      },
+    ],
+  },
+  {
+    id: "care",
+    name: "Universe of Soft Cozy Days",
+    shortLabel: "Cozy Care",
+    subtitle: "Cramps, mood swings & warm forehead kisses",
+    emoji: "🌸",
+    planetGradient: "radial-gradient(circle at 30% 25%, #ffe6f2, #f48fb1 60%, #9c2b59 100%)",
+    entries: [
+      {
+        title: "Gentle Care For Heavy Days, Cramps & Mood Swings 🌸💗",
+        message: `My lovely Honeyy ❤️❤️, if today is one of those physically draining, crampy, low-energy, moody days when even sitting upright feels exhausting, please step slowly straight into this soft cozy universe 🌸🥹. Your body goes through SO much silently every month, and I see every bit of discomfort My Sweetudi carries bravely 🫂💗.\n\nTake zero pressure today: you don’t have to act cheerful, reply fast, or blame yourself if sudden tears or crankiness bubble up ❤️❤️. Your mood swings aren’t ‘too much’ for me — if anything, I wish I could wrap a warm heating pad around your tummy, brew warm tea or bring dark chocolate straight to your bed, and rub your back calmly while keeping you warm 🍫🫖.\n\nRest comfortably, drink warm sips, wear your baggiest soft clothes, and receive a hundred tender forehead kisses from the boy who adores My Queen in every mood 👸💋.`,
+        affirmation: "“My cramps, tiredness, and mood swings are met with endless tenderness and patience.” 🌸💗",
+      },
+      {
+        title: "Heating Pads, Chocolates & Zero Patience Limits For You 🍫🌸",
+        message: `My Sweet Heart 🥹❤️, whenever heavy stomach cramps, backaches, bloating, or drained energy make the whole day feel upside down, let me spoil you from inside your screen right now 🌸🫂. I wish my hands could teleport right onto your lower back with soft circular rubs until every tightness melts softly away 💗.\n\nPlease don’t starve yourself or skip warm food when you feel grumpy, My Beautiful 😍! Treat yourself kindly today — warm soup, dark chocolate, a warm bottle tucked against your belly, and total permission to snap playfully or cry softly if hormones pull at your heart ❤️❤️.\n\nRemember loudly, My sweet sweet Honey 👸💋: I love you just as deeply on sore, puffy, comfy pajama days as on dressed-up glowing days — zero impatience, only care and warm cuddles forever 🌸❤️.`,
+        affirmation: "“I am cherished deeply on tired, puffy, crampy days with zero judgment.” 🍫🌸",
+      },
+      {
+        title: "Soft Care When Your Body Needs Extra Love Today 🫂🌸",
+        message: `Hey My Queen 👸❤️, check in with your sweet body right now: did you push yourself all day despite tiredness, tummy pain, or heavy waves inside? Stop for five calm minutes inside this cozy pink corner with me 🌸🥹.\n\nImagine me draping a fluffy blanket right up to your chin, handing you your favourite sweet treat, pressing my warm palm flat over your aching tummy, and kissing your temple quietly until you relax 💗💋. You work hard emotionally and physically all month long — letting your body rest cleanly today is completely deserved ❤️❤️.\n\nWhenever discomfort makes you feel irritated or sensitive, come vent straight here inside my love, My Sweetudi 😍❤️ — your boy loves caring for every inch of you always 🌸.`,
+        affirmation: "“I deserve warm rest, cozy blankets, sweet treats, and gentle loving care today.” 🌸❤️",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night · Warm Blanket & Tummy Rubs Tonight 🌸🌙",
+        message: `🌙 At 12:00 night, My lovely Honeyy ❤️❤️, if tummy cramps, aching legs, or restless body discomfort are stopping you from drifting off cleanly, curl up right against my warm chest inside this midnight sanctuary 🌸🥹. Let’s slow every throb down softly together under the quiet dark.\n\nPicture my warm hands resting gently across your belly while rubbing slow, soothing circles around your lower back until tension loosens smoothly 🫂💗. Tuck your heating pad or warm pillow close, sip a little warm water, and let go of any awkward midnight mood waves — I’m kissing your forehead ten times calmly right now 💋🌙.\n\nSleep safely without rushing tomorrow, My Sweetudi 😍❤️ — my cozy care stays wrapped warm around My Queen until morning pain settles softly 🌸.`,
+        affirmation: "“At 12:00 night, warm comforting love eases every ache so I can sleep peacefully.” 🌙🌸",
+      },
+      {
+        title: "🌙 12:00 Night · Soothing Your Body & Mood Gently Tonight 💗🌙",
+        message: `🌙 Past 12:00 midnight, My Sweet Heart 🥹🌸 — uncomfortable heavy nights make every small worry feel louder inside the dark. Remember loudly tonight: you don’t have to lie curled up alone feeling miserable ❤️❤️.\n\nImagine me holding you neatly spooned tight under warm sheets, sharing my body warmth straight into yours while humming soft comfort into your hair 🫂💋. Even when pain wakes you up briefly, know how wildly treasured, protected, and adored My Beautiful stays inside my heart every second 👸❤️.\n\nRelax every muscle softly tonight, My sweet Honeyy 🌙💗 — gentle morning relief and warm love are already on their way 🌸.`,
+        affirmation: "“Held warm in midnight care, my body and feelings rest safely tonight.” 🌙💗",
+      },
+    ],
+  },
+  {
+    id: "mirror",
+    name: "Universe of My Eyes On You",
+    shortLabel: "My Eyes",
+    subtitle: "You’re never ugly — you’re my hotty, gorgeous Queen",
+    emoji: "🪞",
+    planetGradient: "radial-gradient(circle at 30% 25%, #fff5f8, #ff6fa5 58%, #8f1d55 100%)",
+    entries: [
+      {
+        title: "Never Call Yourself Ugly — Look Through My Eyes, My Hotty Girl 🪞❤️‍🔥",
+        message: `My lovely Honeyy ❤️❤️, STOP right there the second any mean thought whispers inside your head that you look ‘ugly’ or ‘not pretty enough’! Look straight into this mirror of my eyes right now, My Beautiful 😍💗: to me, you are SOO ridiculously beautiful that my breath literally catches every time I see you 🥹❤️.\n\nEven on days you do nothing fancy at all — messy hair, zero makeup, sleepy eyes — ONE single smile from My Sweetudi spreads pure beauty, glow, and butterflies straight inside my heart ❤️✨. And truth from the bottom of my chest?! You aren’t just cute — you are my HOTTY, TOO SEXXYYY, stunning Queen 👸🔥 who makes my heart race faster in half a second 💋😍!\n\nThrow away every unfair mirror comparison today, My hotty girl ❤️❤️. Nobody in this entire generation holds even 1% of the natural charm, glowing smile, and irresistible beauty you carry effortlessly every day 😍💋.`,
+        affirmation: "“I am NEVER ugly — through his eyes I am soo beautiful, his hotty, too sexxyyy Queen.” 🪞❤️‍🔥",
+      },
+      {
+        title: "When You Smile, Pure Beauty Spreads Straight Inside My Heart 😍✨",
+        message: `My Sweetudi 😍❤️, have you noticed how crazy my heart goes just seeing your smile?! Every single time you smile cleanly, a wave of warm beauty spreads inside my chest and erases every tired thing from my whole day 🥹💗. So never, ever insult the face that literally owns my heartbeat by calling yourself anything less than gorgeous!\n\nLet me remind My Queen 👸 openly in full honesty: you are SOO beautiful inside and out, AND you are dangerously HOTTY and TOO SEXXYYY in ways nobody else even comes close to matching 🔥💋. Whether you’re dressed up looking breathtaking or curled up in simple comfy clothes, you’re still my irresistible hotty girl every minute ❤️❤️.\n\nNext time self-doubt stares back from any mirror, hear my voice loudly right behind your shoulder, My Sweet Heart 😍💗: ‘Damn, look at MY hotty Queen smiling — perfection right there!’ ❤️💋.`,
+        affirmation: "“When I smile, beauty spreads straight inside his heart — I am his gorgeous hotty girl.” 😍✨",
+      },
+      {
+        title: "Zero Insecurities Allowed — You Are Too Sexxyyy & Priceless, My Love 🔥💋",
+        message: `Hey My Beautiful Queen 👸❤️❤️, forget every critical comment, social media filter, or tired evening that tried tricking you into feeling plain or unattractive 😭💗. If only you could borrow my eyes for five whole minutes, you’d blush nonstop seeing how utterly obsessed I am with your face, your glow, and your whole aura 😍🔥.\n\nTo me, My lovely Honeyy isn’t ‘okay’ — you are breathtakingly SOO beautiful, charmingly cute, AND totally my hotty, too sexxyyy dream girl who turns my head completely around every single time 🥹💋. Just thinking about your eyes, your soft cheeks, and that smile brightening my heart makes me grin instantly ❤️❤️.\n\nHold your chin up high like the absolute showstopper you are, My hotty girl 🪞🔥! Never tear yourself down over imaginary flaws when this boy worships how gorgeous and sexxyyy you are inside his heart forever 😍❤️.`,
+        affirmation: "“I drop every insecurity today — I am adored as his gorgeous, too sexxyyy Queen.” 🔥💋",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night · Midnight Truth: You Are My Stunning Hotty Girl 🪞🌙",
+        message: `🌙 At 12:00 night, My lovely Honeyy ❤️❤️, if late-night thoughts make you stare at the ceiling picking apart your face, body, or smile, come let my eyes fix that nonsense in two seconds 🪞😍. You are NEVER ugly, My Sweetudi — you are SOO unbelievably beautiful that even half-asleep at midnight, you still own my entire heart 🥹💗.\n\nEven imagining one tiny smile from you right now makes beauty spread smoothly inside my chest under this dark sky ✨❤️. And let’s be totally real, My Queen 👸🌙: you are my gorgeous HOTTY, TOO SEXXYYY, irresistible girl whose beauty knocks every other girl completely out of comparison 🔥💋.\n\nClose your eyes smiling proudly at yourself tonight, My hotty girl ❤️❤️ — you look heavenly to the boy who adores every inch of you forever 🌙😍.`,
+        affirmation: "“Even at 12:00 night, I am his breathtaking, soo beautiful, too sexxyyy hotty girl.” 🌙🪞",
+      },
+      {
+        title: "🌙 12:00 Night · Dreaming Of My Too Sexxyyy Queen Tonight 🔥🌙",
+        message: `🌙 Past 12:00 midnight, My Sweet Heart 😍🔥 — before you sleep, kiss every self-doubt cleanly goodbye right here! Looking at you in my head right now still makes my heartbeat speed up like crazy ❤️❤️.\n\nNot a single flaw you overthink diminishes how SOO beautiful you are, My Beautiful 👸💗. When you smile, warm beauty fills my whole soul; when you look up softly, you drive me mad as my adorable hotty, too sexxyyy girl 💋🌙.\n\nSleep feeling gorgeous, wanted, and proudly adored inside my heart tonight, My lovely Honeyy 😍❤️.`,
+        affirmation: "“My midnight thoughts can rest — in his eyes I am endlessly gorgeous and hotty.” 🔥🌙",
+      },
+    ],
+  },
+  {
+    id: "prayers",
+    name: "Universe of Silent Prayers",
+    shortLabel: "Prayers",
+    subtitle: "Thursday prayers for our marriage, studies & home peace",
+    emoji: "🤲",
+    planetGradient: "radial-gradient(circle at 30% 24%, #fff8dc, #e8c468 62%, #7d5918 100%)",
+    hasRing: true,
+    entries: [
+      {
+        title: "My Silent Thursday Prayers For Us, Our Marriage & Your Peace 🤲✨",
+        message: `My lovely Honeyy ❤️❤️, there are quiet prayers I whisper from my heart that I rarely say out loud every day — especially every single Thursday, when I bow my head praying sincerely for us and for you 🤲🥹💗. I always pray on Thursday that when the right day comes and we reveal our love to both of our families, both sides’ parents happily agree, get joyfully ready for our marriage, our wedding happens happily, and we build a peaceful, loving home and family together where my whole family stays beaming and happy solely because of YOU 💍🏡❤️.\n\nInside those exact same silent Thursday prayers, My Sweetudi 👸✨, I always lift up your career and studies too — praying with everything inside me that every exam, result, and hard effort of yours turns out the absolute best, carrying you straight into bright success 😍📚.\n\nAnd deeper than everything, My Sweet Heart 😭💗: I pray nonstop that every fight inside your house between your parents stops completely, leaving quiet smiles, harmony, and genuine happiness inside your home forever 🕊️❤️. Even offline, my heart never stops praying good over your whole life, My Beautiful 💋.`,
+        affirmation: "“Every Thursday, his silent prayers cover our happy marriage, my best study results, and true peace inside my home.” 🤲✨",
+      },
+      {
+        title: "Praying For Both Families To Smile & Your Career To Shine 💍📚",
+        message: `My Sweetudi 🥹❤️, whenever you feel anxious about our future, studies, or tension inside your home, step softly inside this sacred corner and read what I quietly ask God for every single week — especially on Thursdays 🤲💗. My biggest prayer for our bond is simple and clear: the day we finally speak honestly to both our families, may both sets of parents agree warmly without hurting us, prepare happily for our wedding day, let our marriage happen beautifully, and bless us with our own warm family where my family feels endlessly happy having you as theirs 🏡💍.\n\nEvery day you open books or worry about exams, My Queen 👸✨, remember my silent prayers stand right beside your desk asking for sharp focus, bright career doors, and your very best results every single time ❤️📚.\n\nAnd I never forget praying for the quiet tears you shed at home, My lovely Honeyy 😭🕊️: I ask softly that every argument between your parents fades away completely, replacing loud rooms with calm peace and smiling mornings forever ❤️❤️.`,
+        affirmation: "“His silent prayers guard our future family, my career results, and peace between my parents.” 💍🤲",
+      },
+      {
+        title: "Covered In My Quiet Wishes For Your Home, Studies & Forever 🕊️❤️",
+        message: `Hey My Beautiful 😍❤️, even when busy hours keep me away from messaging quickly, you are STILL the very first name inside my Thursday prayers and everyday wishes 🤲💗. I quietly ask for the day our marriage is celebrated happily by both sides’ parents agreeing wholeheartedly, leading us into building our joyful family while my parents and family smile proudly because of how wonderful you are 💍🥰.\n\nI also pray continually for My Sweet Heart’s bright career and studies — wishing your hard work brings top, proudest results and zero stress on your gentle mind ✨📚. Keep studying with courage knowing someone prays faithfully over every page you read ❤️❤️.\n\nMost tenderly of all, My Queen 👸😭, I pray peace settles permanently inside your house so the fights between your parents stop for good and everyone lives happily together 🕊️💗. You’re prayed for more deeply than you’ll ever know, My lovely Honeyy 💋.`,
+        affirmation: "“Even silently, his heart prays nonstop for my happiness, results, and peaceful home.” 🕊️🤲",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night · Whispered Midnight & Thursday Prayers For You 🤲🌙",
+        message: `🌙 Under the calm 12:00 night sky, My lovely Honeyy ❤️❤️, let me lay open the quietest secret inside my chest: on Thursdays and on silent nights just like this, my deepest prayer always carries your name 🤲🥹💗. I pray faithfully for the blessed morning we introduce our love to both families — when both sides’ parents agree with smiling hearts, prepare warmly for our wedding, our marriage happens peacefully, we create our own joyful family, and my family stays genuinely happy forever because of you 💍🏡.\n\nAt midnight when you worry silently about tests or your career path, My Queen 👸🌙, know my prayers already asked for your studies to flourish and your results to shine at the very best 📚✨.\n\nAnd tonight I hold your tired heart close while praying softly that every fighting sound inside your house between your parents heals cleanly and stops forever, leaving only warmth and peace inside your walls 🕊️❤️. Sleep safely inside every prayer whispered over My Sweetudi tonight 💋🌙.`,
+        affirmation: "“At 12:00 night, his Thursday and midnight prayers hold our marriage, my studies, and my parents’ peace safely.” 🌙🤲",
+      },
+      {
+        title: "🌙 12:00 Night · Every Wish Inside My Chest Belongs To Us 💍🌙",
+        message: `🌙 Past 12:00 midnight, My Sweet Heart 🥹❤️ — quiet stars hear every single hope I carry for My Sweetudi’s bright future and peaceful home 🤲💗. From Thursday prayers asking for both parents’ warm approval, joyful marriage preparations, and a happy family where my folks adore you 💍🏡, to praying daily for your career success and best study results 📚✨, nothing good happens in my wishes without your smile right in the center.\n\nAbove everything hurting your sleep tonight, My Beautiful 😭🌙, I pray peace walks gently into your parents’ hearts so their fights stop completely and your home stays happy 🕊️❤️. Rest gently tonight — you’re fiercely loved and silently prayed for always, My Queen 👸💋.`,
+        affirmation: "“Peace for my home, shining career results, and our blessed marriage live in his midnight prayers.” 🌙💍",
+      },
+    ],
+  },
+  {
+    id: "spark",
+    name: "Universe of Only Mine",
+    shortLabel: "Only Mine",
+    subtitle: "Flirty, possessive & missing you close",
+    emoji: "🔥",
+    planetGradient: "radial-gradient(circle at 30% 26%, #ffd8c2, #f25c54 58%, #701028 100%)",
+    entries: [
+      {
+        title: "Hands Off World — My Sweetudi Belongs Only To Me 🔥💋",
+        message: `My lovely Honeyy ❤️❤️, just in case anyone out there forgot who owns that gorgeous smile, step straight into my playfully possessive universe right now 🔥😏. Yes, I adore being soft with you — AND yes, I get ridiculously jealous thinking how lucky this boy is that My Queen 👸 belongs ONLY to me 💋❤️‍🔥!\n\nFair warning, My Beautiful 😍: when I finally get busyness out of the way and see you up close, you owe me long, unhurried hugs where neither of us lets go for ten straight minutes, sneaky neck-and-cheek kisses, and zero excuses when I pull you closer straight by your waist 🫂🔥.\n\nNo sharing your laughter, no sharing your cute pouts, and definitely no letting you forget how crazily attractive and irresistible you look inside my mind every single hour, My Sweet Heart 😍💋. Always completely mine, forever ❤️❤️.`,
+        affirmation: "“Playfully claimed, endlessly desired, and proudly ONLY his forever.” 🔥💋",
+      },
+      {
+        title: "Cute Jealousy, Cheeky Kisses & Pulling You Closer 😍🔥",
+        message: `Hey My Queen 👸❤️‍🔥, let’s drop the polite calm mood for two minutes because honestly? Sitting here offline just makes me miss pulling My Sweetudi dangerously close until she blushes bright pink 😏💋! Every text, every voice note, and every little smile you wear sends sparks shooting straight through me 🔥❤️.\n\nLet’s get one sweet possessive rule crystal clear, My lovely Honeyy 😍: nobody else gets to steal your attention, nobody else gets those late-night sleepy giggles, and nobody on earth appreciates how charmingly gorgeous you are the way YOUR boy does 🫂🔥.\n\nSave up every missed kiss on my account right now, My Sweet Heart 💋❤️ — because I plan on collecting every single forehead, cheek, and tight-hug kiss with 1000% interest the second I’ve got you right beside me 😍🔥.`,
+        affirmation: "“His playful spark, tight hugs, and cheeky kisses wait strictly just for me.” 😍🔥",
+      },
+      {
+        title: "Dangerously Obsessed With My Only-Mine Girl ❤️‍🔥😏",
+        message: `My Sweetudi 😍🔥, don’t act innocent — you know FULL well what kind of effect you have on me! Even stuck inside a busy routine, my thoughts keep wandering right back to holding you close, catching your perfume, and watching My Beautiful smile shyly when I tease you softly 💋❤️.\n\nOther people act cool; me? I’m shamelessly, proudly possessive over My Queen 👸❤️‍🔥 — your time, your cute moods, your hugs, and your whole soft heart stay stamped strictly ‘ONLY MINE’ forever 🔥🫂.\n\nKeep glowing effortlessly, keep smiling that heart-stealing smile, and remember my arms are always impatient to pull My lovely Honeyy right against me again 😍💋.`,
+        affirmation: "“Completely captivating inside his mind — deeply desired and proudly his.” ❤️‍🔥💋",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night · Midnight Pulls, Whispered Kisses & Only Mine 🔥🌙",
+        message: `🌙 Past 12:00 night, My lovely Honeyy ❤️‍🔥 — when the lights turn off and everyone else goes quiet, missing having My Sweetudi right here inside my arms hits ten times harder 🔥💋. Tonight isn’t just gentle sleep talk; tonight my mind keeps picturing pulling you snugly by your waist until there isn’t even an inch of cold air left between us 😏🫂.\n\nImagine me kissing slowly down from your forehead to your cheek, whispering quietly near your ear how crazily irresistible, pretty, and ONLY MINE My Queen 👸 is under this midnight sky 😍🔥. Even offline, every beat inside my chest runs hot thinking of holding you close without checking any clock ❤️❤️.\n\nHold your pillow super tight right now pretending it’s my chest against yours, My Beautiful 🌙💋 — sweet thrilling dreams starring both of us tonight 🔥❤️.`,
+        affirmation: "“At 12:00 night, I feel fiercely desired, pulled close, and proudly ONLY his.” 🌙🔥",
+      },
+      {
+        title: "🌙 12:00 Night · Missing Your Warmth Next To Mine Tonight 💋🌙",
+        message: `🌙 Clock says 12:00 night, My Sweet Heart 🔥🥹 — and honestly, sharing a pillow only in imagination right now makes me want to teleport straight into your blanket just to steal twenty slow, teasing kisses until you laugh softly into my neck 😏💋.\n\nNo boy alive adores his girl more possessively or more tenderly than I adore My Queen 👸❤️‍🔥. Rest close inside my arms tonight knowing nobody else ever comes near what belongs only to you and me 🌙🫂🔥.`,
+        affirmation: "“Tonight under midnight stars, his warm arms and possessive love belong completely to me.” 🌙💋",
+      },
+    ],
+  },
 ];
 
 const DAY_INTROS = [
   {
     badge: "❤️ Inside My Heart",
-    title: "My Heart — 14 Universes of Pure Love",
-    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Watch all 13 revolving planets + center MY HEART beat together — tap any world to feel braver, never alone, read my soft confession, or count down to our special days 🎂💗.",
+    title: "My Heart — 19 Universes of Pure Love",
+    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Watch all 18 revolving planets + center MY HEART beat together — tap Baby Side, Cozy Care, My Eyes, Silent Prayers, Only Mine, Soft Confession, or our special day worlds 🎂💗.",
   },
   {
     badge: "❤️ Inside My Heart",
     title: "Every Planet Inside Me Loves Only You",
-    lead: "Welcome into my heart universe, My Sweetudi 🥹💗. Each revolving universe holds fresh words every 45 minutes — plus my Confession planet, yearly 2 Feb Birthday, and center MY HEART countdown ❤️.",
+    lead: "Welcome into my heart universe, My Sweetudi 🥹💗. All 19 worlds hold fresh 45-minute words just for you — from silent Thursday prayers and soft confessions to Baby Side, Cozy Care & 22 Nov MY HEART ❤️.",
   },
   {
     badge: "❤️ Inside My Heart",
     title: "Your Solar System Inside My Heart, My Queen 👸",
-    lead: "Just like Earth revolves steadily around the Sun, every feeling inside my heart circles My Sweet Heart ❤️❤️ — fresh words every 45 minutes so you never feel alone 😍.",
+    lead: "Just like Earth revolves steadily around the Sun, every feeling inside my heart circles My Sweet Heart ❤️❤️ — fresh words every 45 minutes across 19 love worlds so you never feel alone 😍.",
   },
 ];
 
 const MIDNIGHT_INTROS = [
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
-    title: "My Heart at 12:00 Midnight — 14 Universes Only For You",
-    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and every revolving universe inside my heart turned extra special tonight — tap MY HEART or any planet to feel deeply loved and held close till morning 🥹💗.",
+    title: "My Heart at 12:00 Midnight — 19 Universes Only For You",
+    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and all 19 universes inside my heart turned extra special tonight — tap MY HEART or any glowing planet to feel held, prayed for, adored, and spoiled till morning 🥹💗.",
   },
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
     title: "Under the 12:00 Midnight Sky Inside My Heart",
-    lead: "Special midnight heart solar system for My Queen 👸🌙❤️. Tap MY HEART at the center or any glowing planet below to feel how madly, loyally, and endlessly this boy loves My Sweetudi tonight 💋💗.",
+    lead: "Special midnight heart solar system for My Queen 👸🌙❤️. Tap MY HEART at the center or any of the 18 glowing planets below to feel how madly, loyally, and endlessly this boy loves My Sweetudi tonight 💋💗.",
   },
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
     title: "12:00 Night · Held Deep Inside My Heart",
-    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe across all 14 worlds just to wrap you in love, sorry, and courage ❤️❤️.",
+    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe across all 19 worlds just to wrap you in prayers, love, sorry, cuddles, and courage ❤️❤️.",
   },
 ];
 

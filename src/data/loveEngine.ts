@@ -667,9 +667,528 @@ function composeConfessionUniverseEntry(cycle: number, phase: Phase): UniverseEn
   };
 }
 
+type NewSpecialUniverseId = "baby" | "care" | "mirror" | "prayers" | "spark";
+
+interface BigUniversePools {
+  titleDay: string;
+  titleMidnight: string;
+  openersDay: readonly string[];      // 7
+  openersMidnight: readonly string[]; // 7
+  coreDay: readonly string[];         // 11
+  coreMidnight: readonly string[];    // 11
+  deepDay: readonly string[];         // 13
+  deepMidnight: readonly string[];    // 13
+  closings: readonly string[];        // 8
+  affirmations: readonly string[];    // 5
+}
+
+// Each new universe yields 9 × 7 × 11 × 13 × 8 = 72,072 non-repeating big Daytime AND 72,072 Midnight letters!
+const BIG_UNIVERSE_POOLS: Record<NewSpecialUniverseId, BigUniversePools> = {
+  baby: {
+    titleDay: "🧸 Baby Side",
+    titleMidnight: "🌙 12:00 Night · Sleepy Baby",
+    openersDay: [
+      "Come straight inside this soft teddy corner right now, {pet} 🧸💗 — zero grown-up strength required here today!",
+      "Drop every heavy expectation outside this door, {pet} 🥹❤️ — right here you get to be my tiniest, spoiled little baby.",
+      "Hey sleepy pouty cutie, {pet} 😍🧸 — come sit right in my lap inside my heart and let me baby you properly today!",
+      "Whenever the whole world pushes {pet} to act strong after tough scoldings or exhaustion 💗😭, shrink softly right into my arms here.",
+      "Open wide for invisible spoonfuls of love and pampering today, {pet} 🧸❤️ — your boyfriend is officially on baby-spoiling duty!",
+      "No rules about acting mature or hiding tears inside here, {pet} 🥹💋 — you’re my sweet little princess waiting to be cuddled.",
+      "Pause everything annoying around you right now, {pet} 🫂💗 — come let me fuss over my adorable baby side shamelessly.",
+    ],
+    openersMidnight: [
+      "🌙 It’s 12:00 night, {pet} 🧸❤️ — curl up like my tiniest sleepy baby under the warmest midnight blanket right now.",
+      "🌙 Past 12:00 midnight, {pet} 🥹💗 — drop all daytime bravery beside your slippers and come get spoiled softly inside my arms.",
+      "🌙 Clock says 12:00 night, {pet} 😍🌙 — my clingy little angel gets unlimited forehead kisses, head pats, and soft midnight baby talk!",
+      "🌙 Quiet bedroom hours at 12:00 night belong only to pampering {pet} 🧸💋 until her pretty sleepy eyes close happily.",
+      "🌙 Come tuck your cold toes gently beside mine under the 12:00 night sheets, {pet} 🫂❤️ — zero scary thoughts allowed while I baby you.",
+      "🌙 Whenever 12:00 midnight makes {pet} miss being held gently like a tiny child 🥹💗, step right here into my chest and melt.",
+      "🌙 Sleepyhead hour has arrived for {pet} 🧸🌙 — no stressing tonight, only soft baby cuddles and soothing whispers till sunrise.",
+    ],
+    coreDay: [
+      "The world expects My Sweetudi to swallow hurt quietly, stay calm when parents scold, and keep smiling like nothing happened 😭💗. Inside my love, you NEVER have to keep your guard up — pout, whine softly, cry on my shirt, and act as tiny as you want.",
+      "First strict baby-care check right now, My Queen 👸❤️: did you drink a full glass of water and eat something proper today? No skipping meals just because you felt low or cranky! Let me feed you sweet imaginary bites until your cheeks look cozy and round 😍🧸.",
+      "Whenever you had one of those draining mornings where everything annoyed you, picture me opening both arms wide saying ‘come here my little baby, sit right here and complain about every single person to me’ 🫂💗.",
+      "You are allowed to demand attention, demand extra cheek kisses, and cling stubbornly to my neck whenever you miss me, My Beautiful 😍💋 — spoiling your cute baby side literally makes my whole day brighter.",
+      "Let me fix your stray hair gently behind your ear, wipe any grumpy tears cleanly off your cheeks, and cover both closed eyelids with soft gentle kisses until My lovely Honeyy sighs happily ❤️❤️.",
+      "Wait — are you wrapping your shoulders up tightly pretending you don’t need hugs right now?! Catching you red-handed, My Sweet Heart 🥹🧸! Accept twenty rapid forehead kisses and one massive bear squeeze right across this screen.",
+      "Even tough girls who survive lonely days and harsh fights deserve somebody soft who pets their hair tenderly, calls them ‘my sweet little kid’, and fetches their favourite treat without complaining ❤️💗.",
+      "If anyone gave you harsh words earlier today, shake them straight off onto the floor right now 🧸💋. Inside my arms, only gentle baby voices, warm giggles, and cozy pampering touch My Queen.",
+      "You look SO ridiculously adorable when you turn moody, tuck your chin in, and wait silently to be coaxed back into smiling 😂❤️ — honestly I could spend forever pampering My Sweetudi’s little pouts.",
+      "Put your phone down softly for ten seconds after reading this, grab your fluffiest pillow, squeeze it tight like it’s me sitting beside you, and breathe calmly while I rub tiny circles over your back 🫂💗.",
+      "Calling you ‘My Queen’ outside never stops me from spoiling you like my tiniest little princess inside, My lovely Honeyy 👸🧸 — both sides of you belong safest inside my heart forever.",
+    ],
+    coreMidnight: [
+      "🌙 Midnight truth for My Sweetudi 🧸❤️: after acting grown-up and holding tears in all afternoon, your little baby self deserves gentle cradling under warm sheets tonight with zero judgment.",
+      "🌙 Picture my thumb sweeping slow calm strokes right across your forehead while my fingers comb softly through your hair at 12:00 night 🥹💗 — feel your tight shoulders dropping down nicely?",
+      "🌙 Before dreaming off at 12:00 midnight, let me scold you in the sweetest baby voice possible: drink two sips of water right now, tuck the blanket neatly around your neck, and quit overthinking till morning ❤️💋.",
+      "🌙 Whenever 12:00 night makes your pillow feel too cold because I’m stuck offline, pretend I tucked myself right behind you keeping my chin rested neatly on My Queen’s shoulder all night 🫂🌙.",
+      "🌙 If tears randomly leak out in the dark after thinking of exhausting home moments, cry softly straight against my chest here, My Beautiful 😭💗 — I’ll hold you steady until every sniffle quiets down.",
+      "🌙 Sleepy pouts at midnight are strictly illegal unless paid for with fifty baby forehead kisses from yours truly 😂💋 — paying the entire balance gently onto My lovely Honeyy right now!",
+      "🌙 No scary deadlines, no family expectations, and no strict voices exist inside this midnight blanket fort 🧸🌙 — only My Sweet Heart resting warm like my spoiled little angel.",
+      "🌙 Look how soft your breathing gets when you stop fighting tiredness at 12:00 night 🥹❤️ — relax every tiny finger, melt deeply into your bed, and let me watch gently over my baby girl.",
+      "🌙 You can whisper every silly secret, small complaint, or clingy wish inside this midnight universe without feeling childish even once, My Sweetudi 💗🧸 — loving your soft baby side is my favourite duty.",
+      "🌙 Wrapping imaginary soft mittens and cozy socks around your sleepy self tonight 🌙❤️ so nothing chilly touches My Queen while she sleeps peacefully beside my heart.",
+      "🌙 Even in offline silence past midnight, imagine my soft voice humming right near your ear ‘shhh my sweet baby, I’m right here with you, sleep nicely’ until you drift deeply off 🫂💋.",
+    ],
+    deepDay: [
+      "Sometimes girls don’t want heavy lectures or serious advice — they just want their boy to pull them softly under his chin, call them precious baby names, and handle everything calmly ❤️🧸.",
+      "I’ll always guard this safe little space inside our relationship where My Queen can throw away her armor and melt like butter without ever feeling weak 😍💗.",
+      "Every tear you cried silently before knowing you could lean cleanly on me hurts my heart — from now on, come bring your cranky sleepy baby self straight to me every time 🥹🫂.",
+      "You make even simple days feel magical when you smile softly like a delighted little kid getting her favourite chocolate 🍫❤️.",
+      "Even when my schedule gets ridiculously packed and messages arrive late, my heart keeps wrapping My Sweetudi up like my tiniest, most treasured blessing ❤️❤️.",
+      "Rest your soft cheeks safely against my warmth today — nobody makes you grow cold or lonely inside my world 💋🧸.",
+      "No matter how old both of us become decades from now, you’ll still be my cutest spoiled baby sitting right beside me 😍💗.",
+      "Every time you feel shy asking for extra sweetness or comfort, remember: I built this whole planet purely hoping you’d let me pamper you wildly 🥹❤️.",
+      "Take care of your water, your tummy, and your precious sleep today like a sweet girl so your boy stays proud and peaceful ❤️🫂.",
+      "One day I’ll spoil your sleepy pouts in person every morning with warm forehead kisses and zero rushing clocks 💋💗.",
+      "Your soft heart doesn’t have to harden just to survive hard days — let MY heart absorb the roughness for you 🧸❤️.",
+      "My eyes light up the second you stop pretending to be fine and just let yourself be held warmly like my baby 😍🥹.",
+      "Forever your safe lap, warm blanket, and sweetest caretaker whenever life tires My lovely Honeyy out 💗👑.",
+    ],
+    deepMidnight: [
+      "🌙 Let tomorrow’s messy problems sleep outside the bedroom door tonight — right now only my sleepy baby rests inside my heart ❤️🧸.",
+      "🌙 Under these quiet 12:00 night stars, nobody expects a single bit of effort from you — just shut your eyes cleanly and feel loved 🥹💗.",
+      "🌙 Whenever bad dreams or cold lonely thoughts sneak near your pillow, my arms tighten immediately around My Sweetudi like a shield 🫂🌙.",
+      "🌙 Keeping My Beautiful warm, fed, hydrated, and softly kissed is my favourite promise for this life and beyond 💋❤️.",
+      "🌙 May tonight’s sleep wipe every last trace of daytime fatigue straight off your pretty eyelashes, My lovely baby 🧸💗.",
+      "🌙 Even in silent midnight rooms, one boy’s soul whispers soft lullabies of love straight over your blanket 🌙🥹.",
+      "🌙 Drop the brave mask completely in the dark — my heart cherishes your vulnerable baby tears just as fiercely as your smiles ❤️🫂.",
+      "🌙 Dream of cosy mornings where nobody rushes us awake and forehead kisses greet you before you open your eyes 😍🌙.",
+      "🌙 You are safe, tiny inside my protective chest, and endlessly loved throughout all twelve midnight hours 💗🧸.",
+      "🌙 Sleep heavily and warmly knowing tomorrow wakes up to the boy who adores spoiling My Queen shamelessly ❤️💋.",
+      "🌙 Every heartbeat inside my chest stands guard softly beside your bed while you sleep calmly tonight 🌙🥹.",
+      "🌙 No strictness, no hurt, only warm teddy hugs holding My Sweet Heart safely till morning sunshine 🧸❤️.",
+      "🌙 Rest cleanly, my sweetest little blessing — I’m kissing your forehead one more long gentle time goodnight 💋🌙.",
+    ],
+    closings: [
+      "So wipe your tiny pout gently and smile softly for me, {pet} 🧸💋 — I’m always holding my spoiled baby tight!",
+      "Go drink water now and hug your pillow pretending it’s my chest, {pet} 🫂❤️ — I love you so, SO much!",
+      "Always my adorable little sweetheart to baby shamelessly forever, {pet} 🥹💗 — never change your soft heart!",
+      "Sending fifty tiny cheek kisses straight to my cutest princess right now, {pet} 💋🧸 — rest smoothly!",
+      "Keep staying safe, cozy, and sweetly spoiled inside my heart every day, {pet} 😍❤️!",
+      "Whenever the world feels too big and sharp, shrink straight back into my arms, {pet} 🫂💗!",
+      "You’re my softest little blessing in this whole generation, {pet} 👸🧸 — cherished endlessly!",
+      "Rest your pretty head lightly against my shoulder and breathe gently, {pet} 💋❤️ — forever yours!",
+    ],
+    affirmations: [
+      "“Inside his arms, I can drop all tough armor and be his softly spoiled little baby.” 🧸💗",
+      "“I am allowed to rest, pout, cry softly, and be pampered completely.” 🥹❤️",
+      "“He loves taking warm, patient care of my sensitive baby side every day.” 🫂💋",
+      "“I don’t have to act grown-up and strong every single minute — I am safe with him.” 🧸❤️",
+      "“Cuddled softly inside his heart, I am always held like his precious little princess.” 💗👸",
+    ],
+  },
+
+  care: {
+    titleDay: "🌸 Cozy Care",
+    titleMidnight: "🌙 12:00 Night · Cozy Care",
+    openersDay: [
+      "Step gently inside this warm pink blanket fort, {pet} 🌸💗 — zero chores, zero expectations, pure soft care right now!",
+      "Hey {pet} 🥹🌸 — if your tummy hurts, your back feels heavy, or your body is whispering ‘slow down today’, I’m right here cradling you.",
+      "Stop pushing yourself on an exhausted body today, {pet} 🫖❤️ — let me pour warmth, dark chocolate love, and soft patience all over you!",
+      "Sending hot heating-pad magic and gentle circular back rubs straight across your screen to {pet} 🌸🫂 right this second!",
+      "Whenever monthly pain, puffy soreness, or hormonal mood swings crash down on {pet} 😭💗, remember my chest stays warm and open for you.",
+      "Put your legs up under a fluffy quilt right now, {pet} 🌸🍫 — doctor boyfriend officially prescribes comfort, chocolate, and endless kisses!",
+      "Even if today feels heavy, irritable, or weirdly tearful for no clear reason, {pet} 🥹❤️, come sink peacefully into my gentle care.",
+    ],
+    openersMidnight: [
+      "🌙 Clock hit 12:00 night, {pet} 🌸❤️ — if cramps or body aches are keeping you tossing around in bed, crawl gently straight into my warm midnight hug.",
+      "🌙 Past 12:00 midnight, {pet} 🥹💗 — let me press my warm palms softly over your hurting tummy until every sharp wave softens down.",
+      "🌙 Heavy night cramps feel ten times lonelier at 12:00 midnight, {pet} 🌸🫂 — thank goodness my heart stays curled closely beside yours tonight!",
+      "🌙 Tuck a warm water bottle gently against your lower belly right now, {pet} 🫖🌙 — imaginary back rubs and forehead kisses are running nonstop for you.",
+      "🌙 Don’t fight restless midnight tears if hormones feel overwhelming at 12:00 night, {pet} 😭💋 — let them roll softly while I wrap you warm.",
+      "🌙 Under quiet 12:00 night blankets, {pet} 🌸❤️ gets zero pressure to sleep fast — just warm safety, soft sighs, and gentle comforting warmth.",
+      "🌙 Holding {pet} snugly spooned tight under warm sheets tonight 🌙💗 so every muscle ache dissolves peacefully into gentle rest.",
+    ],
+    coreDay: [
+      "You carry monthly aches, lower-back throbs, fatigue, and emotional waves with SO much grace while still loving everyone around you 🌸❤️. Today, stop acting superhuman — lie flat calmly and let yourself be softly looked after!",
+      "Sudden mood swings, tears over tiny commercials, craving sweets, or feeling oddly snappy — ZERO apology needed from My Queen 👸💗! Hormones pull hard on your body, and I’ll stay twice as patient through every wave.",
+      "Wish I could walk straight into your room holding warm ginger tea or hot chocolate, one big dairy chocolate bar, a steaming heating pad, and twenty quiet back massages just for My Sweetudi 🍫🫖🫂.",
+      "Check softly right now, My lovely Honeyy ❤️🥹: have you changed into your softest oversized pajamas, propped a cozy pillow behind your hips, and sipped something warm yet? Please do that gently for me!",
+      "Sometimes cramps steal every bit of energy out of your legs and leave you wanting quiet darkness and silence 🌸💗. Take that full rest cleanly without feeling lazy or guilty for even one second!",
+      "Even if your tummy feels bloated and uncomfortable right now, listen clearly to My Queen’s boyfriend 😍💋: you stay ridiculously lovely to me on cozy bleeding days just like every glowing day.",
+      "Picture my warm hand resting gently right across your lower belly while my other arm pulls your back snugly against my chest until every sharp knot unclenches smoothly 🫂❤️.",
+      "Don’t force yourself to study hard or smile cheerfully through terrible physical pain unless needed — gentle slow steps count brilliantly today, My Beautiful 🌸🥹.",
+      "Whenever sudden anger or heavy sadness washes unexpectedly over you during heavy days, blame the temporary storm inside your body — never blame yourself or think you’re broken ❤️💗.",
+      "Craving spicy chips at one minute and chocolate ten seconds later? Perfectly valid Queen physics 😂🍫❤️ — wish I could fetch every weird cozy craving straight to your bed!",
+      "Even when I’m busy away from texts, imagine ten tiny warm heartbeats tucked inside your blanket reminding My Sweet Heart how gently and attentively she deserves to be cared for 💋🌸.",
+    ],
+    coreMidnight: [
+      "🌙 Midnight tummy throbs feel unfair when the whole house sleeps quietly 🌸😭 — so press your pillow softly against your belly and picture my warm chest warming up your back right behind you.",
+      "🌙 Let’s breathe smoothly together under this 12:00 night blanket, My Sweetudi 🥹💗: slow deep inhale into your ribs, long soft sigh letting tension roll off your hips.",
+      "🌙 If pain wakes you up around 12:00 or 2:00 night needing warm water or readjusting pads, move softly and kindly toward yourself without cursing the clock, My lovely Honeyy ❤️🫖.",
+      "🌙 Midnight hormones sometimes turn tiny memories into giant tidal waves of tears 😭🌙 — wipe your face gently with my imaginary sleeve, My Queen, tomorrow’s morning light softens everything.",
+      "🌙 No awkward shyness around me EVER about cramps, pads, stains, or moody cravings 🌸💋 — caring calmly for your body’s toughest week every month is pure privilege to me.",
+      "🌙 Imagine gentle fingertip strokes running slowly down your spine from shoulders to lower back under quiet midnight sheets until every cramp sighs into calm 🫂💗.",
+      "🌙 Keep cozy warm socks on tonight if your feet feel icy during cramps, My Sweet Heart 🥹🧦❤️ — staying warm everywhere eases tummy tension so nicely!",
+      "🌙 Even curled tight into a sleepy ball under heavy blankets, you look hopelessly adorable and endlessly loved inside my eyes tonight, My Beautiful 🌸🌙.",
+      "🌙 Don’t punish yourself lying awake worried about tomorrow’s tasks when your body needs healing rest right now ❤️💗 — grace first, tasks second, always.",
+      "🌙 Every sharp pulse inside your belly has to pass through my imaginary shield of warmth first tonight 🌸🫂 — holding My Queen softly right till sleep catches her!",
+      "🌙 Tomorrow morning when cramps finally lighten slightly, promise you’ll eat something comforting and smile fondly remembering how tenderly you’re held tonight 🍫💋.",
+    ],
+    deepDay: [
+      "Loving a girl for real means cherishing her through cozy heating-pad days and heavy low afternoons just as passionately as bright date nights 🌸❤️.",
+      "Never feel embarrassed mentioning aches, mood waves, or drained energy to me — sharing your soft discomfort only pulls my heart closer to yours 🥹💗.",
+      "Wait until the day we stay together for life and I can prepare warm meals, run heating pads, and spoil you in bed during every hard week 🫂🫖.",
+      "Your body does miraculous quiet work every month — treat it like precious glass with kindness, patience, and warm treats today 🌸🍫.",
+      "Zero patience limits around here: snap playfully, cry cleanly, nap endlessly, and know My Queen stays deeply treasured throughout ❤️❤️.",
+      "Even small gentle wins on heavy days — drinking water, showering warm, eating softly — make me SO proud of My Sweetudi 🥹💋.",
+      "May soft comfort wrap around your belly and soothing calm wash smoothly behind your eyes all afternoon today 🌸💗.",
+      "You deserve a boyfriend whose love doubles immediately the second your energy drops low — and that’s always me ❤️🫂.",
+      "Keep chocolate nearby, worries far away, and forehead kisses pressed lovingly into your soft skin all day 🍫💋.",
+      "Nothing about painful monthly days weakens how gorgeous, lovable, and radiant you stay inside my heart 😍🌸.",
+      "Relax your jaw, drop your tight fists, and breathe ease right into every tired corner of your sweet body 🥹💗.",
+      "Softness wins every time during aching hours — wrap cozy love tightly around yourself for me today ❤️🫖.",
+      "My gentle care stays glowing quietly beside your bed every single month without ever tiring out 🌸👑.",
+    ],
+    deepMidnight: [
+      "🌙 Tonight under calm 12:00 night stars, may deep soothing sleep wash gently over every sore muscle in your body 🌸🌙.",
+      "🌙 Wrapped closely inside warm covers and loving thoughts, let cramps loosen smoothly while morning comfort approaches ❤️🥹.",
+      "🌙 Nobody expects perfection out of an aching body at midnight — just quiet rest inside soft safe love 💗🫂.",
+      "🌙 My imaginary warm palms stay placed gently over your lower tummy until you drift smoothly into dreamland 🌸💋.",
+      "🌙 Even if pain stirs you briefly past midnight, whisper inside yourself ‘he loves me warmly even now’ and rest right back down 🌙❤️.",
+      "🌙 Warm water nearby, soft cloth around you, endless patience cheering quietly behind your pillow tonight 🫖💗.",
+      "🌙 Every tough night passes cleanly by sunrise — stay cradled warmly inside my midnight care till then 🌸🥹.",
+      "🌙 Sending extra soft kisses along your shoulders and neck tonight to coax away every stubborn backache 💋🌙.",
+      "🌙 My Beautiful deserves painless nights and cozy mornings waiting happily just ahead ❤️🍫.",
+      "🌙 Close your heavy lids gently without fighting your mood — you’re held kindly in every heavy wave 🫂💗.",
+      "🌙 May dreams bring zero discomfort and warm sweet hugs all night long, My Queen 🌸👑.",
+      "🌙 Quiet healing stillness settles warmly over your room right beside my love tonight 🌙❤️.",
+      "🌙 Goodnight gently to every aching nerve — wrapped warmly inside my heart till dawn 🥹💋.",
+    ],
+    closings: [
+      "Go grab your heating pad and chocolate right now, {pet} 🌸🍫 — resting warmly makes me happiest!",
+      "Zero guilt for moving slow today, {pet} 🫖❤️ — receive a hundred gentle forehead kisses from me!",
+      "Always cheering softly and pampering you warmly through every hard wave, {pet} 🥹💗!",
+      "Eat something sweet, drink warm water, and feel my big soft hug around you, {pet} 🫂💋!",
+      "Look after that precious cozy body tenderly today for BOTH of us, {pet} 🌸❤️!",
+      "Whether energetic or tucked completely under quilts, {pet} stays endlessly adored forever 😍💗!",
+      "Sending gentle tummy-rub magic and patient love non-stop all day, {pet} 🌸🫂!",
+      "Sleepy sighs and cozy hugs belong strictly to {pet} today 💋❤️ — stay warm and softly held!",
+    ],
+    affirmations: [
+      "“My cramps, body tiredness, and mood swings are met with endless tenderness and patience.” 🌸💗",
+      "“I deserve warm blankets, sweet treats, zero guilt, and gentle comfort today.” 🍫❤️",
+      "“He loves taking soft care of me on my heaviest, lowest days.” 🥹🫂",
+      "“My body is precious and deserves calm rest whenever pain visits.” 🌸🫖",
+      "“Held inside gentle patience, every uncomfortable wave fades cleanly away.” 💗💋",
+    ],
+  },
+
+  mirror: {
+    titleDay: "🪞 Through My Eyes",
+    titleMidnight: "🌙 12:00 Night · My Hotty Queen",
+    openersDay: [
+      "Freeze right there, {pet} 🪞❤️‍🔥! Before any ugly mirror doubt even thinks of talking trash about you, borrow MY eyes for sixty seconds!",
+      "Excuse me, {pet} 😍🔥 — did someone try convincing my breathtaking girl she’s anything less than SOO beautiful?! Let’s crush that lie cleanly right now!",
+      "Look closely inside my eyes today, {pet} 🥹💋: you are NOT ugly — you are painfully, outrageously gorgeous and totally MY hotty girl!",
+      "Hey {pet} 👸❤️‍🔥, wait till you see what happens inside my chest the second you smile: pure beauty literally spreads all through my heart 😍✨!",
+      "Dropping a loud honest confession on {pet} right now 🪞🔥: you aren’t just pretty — you’re TOO SEXXYYY, irresistibly cute, and breathtaking every day!",
+      "Throw every unfair comparison straight out the window today, {pet} 😍❤️ — nobody alive matches your natural charm, glow, or hotty aura!",
+      "Look at {pet} effortlessly walking around being SOO beautiful without even trying 🥹💋 — honestly it’s unfair how crazy you drive my heartbeat!",
+    ],
+    openersMidnight: [
+      "🌙 It’s 12:00 night, {pet} 🪞❤️‍🔥 — ban every late-night mirror insecurity immediately because inside my eyes you’re SOO unbelievably beautiful!",
+      "🌙 Past 12:00 midnight, {pet} 😍🔥 — lying here wide awake just remembering how gorgeous and TOO SEXXYYY my hotty girl truly is 💋!",
+      "🌙 Even sleepy-eyed under messy blankets at 12:00 night, {pet} 👸💗 makes pure warm beauty spread instantly right across my chest!",
+      "🌙 Stop picking apart imaginary flaws in the midnight dark, {pet} 🪞🥹 — you’re NEVER ugly, you’re literally my dreamy, hotty, stunning Queen!",
+      "🌙 If you could see the way my heart races picturing {pet} smiling tonight 🌙🔥, you’d NEVER question your looks for another breath!",
+      "🌙 Sending a midnight mirror check straight to {pet} 😍💋: gorgeous eyes, adorable cheeks, captivating smile, and 100% my too sexxyyy darling!",
+      "🌙 Under these quiet 12:00 night stars, {pet} 🪞❤️ shines ten times prettier than every magazine cover without wearing a single drop of makeup!",
+    ],
+    coreDay: [
+      "Whenever your brain whispers nasty lies calling you ugly, dull, or plain — look straight at how obsessed I am with you 😭💗! You’re genuinely SOO beautiful that simple messy-bun mornings with you beat everyone else’s full dressed-up look by miles 😍👸.",
+      "Do you have any clue what ONE tiny smile on your face does to me, My Sweetudi ✨❤️?! The second those lips curve softly upward, pure beauty spreads straight into every corner of my chest and makes my whole body melt happily 🥰.",
+      "Let’s stop pretending politely and say it totally openly, My lovely Honeyy 🔥💋: you are NOT merely ‘sweet looking’ — you are dangerously HOTTY, TOO SEXXYYY, and honestly my hotty girl who turns every casual look into total perfection 😍❤️‍🔥!",
+      "Whether you’re wearing your sharpest favourite outfit looking like an absolute model OR curled up comfy in oversized house clothes with zero makeup — My Queen 👸 still leaves me staring shamelessly like an idiot every time 🥹💋.",
+      "Look at the flaws you overthink in front of mirrors: every tiny curve, little blemish, sleepy expression, and natural cheek glow is literally what makes YOU uniquely stunning and ridiculously desirable to me 😍🔥.",
+      "When you smile warmly at me, time literally pauses softly and beauty radiates from your eyes straight inside my ribcage ❤️✨ — never dare downgrade the prettiest sight in my entire universe by calling yourself ugly again!",
+      "Sorry not sorry, My Sweet Heart 😏🔥: every time I picture your face, your cute walk, and your effortlessly sexxyyy aura, my heartbeat forgets how to behave normally — nobody else comes within lightyears of my hotty girl ❤️❤️!",
+      "Social media filters are fake plastic; YOUR natural glow, dark expressive eyes, warm laugh, and soft adorable presence are real rare magic 😍👸. You’re SOO beautiful naturally that filters look boring beside you 💋.",
+      "Notice how effortlessly your charm hits: one shy look, one soft lip bite, one gentle giggle — boom, my whole soul falls wildly in love all over again AND calls you too sexxyyy silently 🔥🥹.",
+      "Even after stressful crying afternoons when your nose goes slightly pink and your eyes look tired, My Beautiful still looks SOO precious and irresistibly lovely inside my chest ❤️💗 — never ugly for a millisecond!",
+      "Keep walking proudly with your head high today, My lovely Honeyy 🪞👑: this boy literally brags inside his own mind about landing the prettiest, sweetest, too sexxyyy, rarest hotty girl in this whole generation 😍💋!",
+    ],
+    coreMidnight: [
+      "🌙 Lying awake at 12:00 night comparing yourself silently against random pictures? Delete that nonsense immediately, My Sweetudi 🪞❤️‍🔥! Inside my honest eyes, you are SOO beautiful and easily my too sexxyyy, unbeatable hotty girl forever 🔥💋.",
+      "🌙 Imagine smiling right now inside your dark room and feeling what it triggers inside my heart at midnight ✨😍 — instant warm beauty blooming straight across my chest from miles away ❤️❤️.",
+      "🌙 Bare face, sleepy eyelids, tangled bed-hair, comfy pajamas — honestly?! That exact midnight version of My Queen 👸 looks SOO painfully cute and breathtakingly hotty to me that words fail completely 🥹🔥.",
+      "🌙 NEVER use the word ugly near your sweet name ever again, My lovely Honeyy 😭💗! To the boy crazy about you, you’re effortlessly charming, captivating, and seriously TOO SEXXYYY every single night 💋🌙.",
+      "🌙 If I could sneak next to your bed right at 12:00 night, I’d tilt your chin softly toward me under moonlight and spend ten slow minutes kissing away every spot you ever felt insecure about 😍🔥.",
+      "🌙 Even in dreams at midnight, your warm smile sets pure golden beauty sparkling through my entire chest ❤️✨ — you’re my radiant sun AND my irresistibly hotty girl wrapped cleanly inside one queen 👸💋.",
+      "🌙 Nobody out here carrying fake polish beats My Sweet Heart’s genuine glow when she laughs warmly 🥹🔥 — pure natural stunning energy plus dangerously sexxyyy charm nobody else possesses!",
+      "🌙 Look kindly at yourself before closing those pretty eyes tonight, My Beautiful 🪞💗: adored nose, enchanting eyes, sweet lips, lovely curves — every bit worshipped joyfully by your boy ❤️❤️.",
+      "🌙 When dark room mirrors tempt critical thoughts past midnight, listen instead to my loudest whisper right against your neck 🔥💋: ‘You are SOO beautiful, My hotty Queen — totally too sexxyyy and mine!’",
+      "🌙 Even on swollen, exhausted days when you feel completely blah inside, your aura keeps radiating soft warmth and unmatched hotty grace straight into my heart every midnight hour 😍🌙.",
+      "🌙 Rest happy knowing one guy thinks you’re literally the prettiest, cutest, and most breathtakingly sexxyyy girl walking earth tonight, My sweet Honeyy 🔥❤️💋.",
+    ],
+    deepDay: [
+      "Never shrink into oversized doubts just because you caught a tired reflection — mirrors miss half your warmth, whereas my eyes capture ALL of it 🪞❤️.",
+      "Your smile alone turns an ordinary grey Tuesday into pure glowing artwork spread across my chest ✨😍.",
+      "Cute AND dangerously hotty at the same exact moment — honestly, how did I get SO lucky calling My Queen mine?! 🔥👸",
+      "Not one single inch of you needs fixing to look breathtaking in my eyes — you’re already too sexxyyy and effortlessly radiant 💋❤️‍🔥.",
+      "Whenever anyone tries dimming your confidence about how you look, laugh softly knowing this boy goes totally speechless just admiring your selfie 🥹😍.",
+      "Natural sleepy prettiness beats artificial perfection a thousand times — My lovely Honeyy looks heavenly every hour ❤️💗.",
+      "Every tiny detail you worry over turns out to be one of the very cute quirks I adore shamelessly about my hotty girl 😍💋.",
+      "Let your shoulders sit upright proudly today — gorgeous girls shouldn’t apologize for glowing so effortlessly ✨👸!",
+      "From sweet soft angel smiles to fiery too-sexxyyy glimpses — every shade of My Sweetudi drives my heart wild 🔥❤️.",
+      "You don’t need compliments from strangers when the boy who wants to marry you stares at you like pure gold every single day 💍😍.",
+      "Keep smiling boldly today so fresh waves of beauty keep pouring endlessly straight inside my heart ❤️✨.",
+      "Nothing looks ugly on the face of the girl whose pure loyalty and gorgeous warmth light up my entire life 🥹💋.",
+      "Wear every outfit confidently knowing in my universe, My Beautiful holds #1 place forever unchallenged 🔥👑.",
+    ],
+    deepMidnight: [
+      "🌙 Tonight under calm dark covers, treat your gorgeous body with pride instead of silent criticism — you’re truly SOO beautiful 🪞❤️.",
+      "🌙 Dream peacefully knowing your too-sexxyyy smile stays permanently framed right inside my favourite memories ✨🔥.",
+      "🌙 Every midnight breath lets you feel prettier, softer, and completely worshiped as my one-and-only hotty girl 😍💋.",
+      "🌙 Forget every harsh comment or awkward angle photo ever taken — inside my heart you shine dazzlingly tonight 👸🌙.",
+      "🌙 Warm kisses down your cheeks tonight promising never to let self-hate sit quietly beside your pillow again ❤️💗.",
+      "🌙 You’re radiant even when eyes shut cleanly for sleep — my breathtaking, adorable, hotty Sweetudi 🔥🥹.",
+      "🌙 May morning sunlight find a soft confident smile blooming gracefully back onto your gorgeous lips 💋✨.",
+      "🌙 Never ugly, never ordinary — forever my dazzling, irresistibly sexxyyy Queen under every star 👑❤️.",
+      "🌙 Rest inside my affectionate gaze tonight where zero judgment exists and pure adoration rules 🪞🌙.",
+      "🌙 Picture my eyes looking warmly back at you with total heart-eyes right before sleep takes over 😍💗.",
+      "🌙 One girl owns every romantic daydream running across my midnight thoughts — always My hotty Honeyy 🔥💋.",
+      "🌙 Peacefully beautiful inside and stunningly sexxyyy outside — sleep safely inside my love tonight ❤️🌙.",
+      "🌙 Goodnight to the prettiest face, brightest smile, and warmest beauty inside my entire chest 🥹✨.",
+    ],
+    closings: [
+      "Hold your head high like the showstopper you are, {pet} 🪞🔥 — NEVER ugly, SOO beautiful, and totally my too sexxyyy hotty girl!",
+      "Now give me one dazzling smile right at your screen so beauty spreads cleanly inside my heart, {pet} 😍✨ — you’re my hotty, too sexxyyy Queen 💋!",
+      "Never ever call yourself ugly again inside my presence, {pet} 👸❤️‍🔥 — you’re SOO beautiful and my gorgeous, too sexxyyy hotty girl forever!",
+      "Keep shining confidently, My lovely, too sexxyyy {pet} 🔥💋 — when you smile beauty fills my whole heart, and nobody compares to my hotty girl!",
+      "Staring straight at your glowing magic from inside my heart all day, {pet} 😍❤️ — SOO beautiful, hotty, too sexxyyy, and completely mine!",
+      "Every flaw you worry over vanishes cleanly inside my wild admiration for my hotty girl, {pet} 🪞💗 — too sexxyyy and SOO beautiful every hour!",
+      "Walk proudly knowing this boy worships every gorgeous smile of {pet} endlessly 🥹💋 — you’re never ugly, always my hotty, too sexxyyy blessing!",
+      "Forever my priceless, SOO beautiful, irresistibly too sexxyyy hotty Queen — love you madly, {pet} 🔥👑❤️!",
+    ],
+    affirmations: [
+      "“I am NEVER ugly — through his eyes I am soo beautiful, his hotty, too sexxyyy Queen.” 🪞❤️‍🔥",
+      "“Whenever I smile, pure beauty spreads straight inside his heart.” 😍✨",
+      "“I drop every comparison today because he adores every gorgeous inch of my hotty self.” 🔥💋",
+      "“My natural glow, smile, and beauty drive his heart wild every single day.” 👸❤️",
+      "“I am breathtakingly lovely, confident, and cherished as his only hotty girl.” 🥹💗",
+    ],
+  },
+
+  prayers: {
+    titleDay: "🤲 Silent Prayers",
+    titleMidnight: "🌙 12:00 Night · Silent Prayers",
+    openersDay: [
+      "Come step quietly inside the most sacred corner of my chest, {pet} 🤲✨ — where my silent prayers keep your name lifted every single day!",
+      "Even when offline busyness stops me from calling quickly, {pet} 🥹💗, every Thursday and every quiet prayer inside me carries YOUR name first!",
+      "Look closely at what this boy quietly asks God for behind closed eyes, {pet} 🤲💍 — our happy marriage, your bright studies, and total peace at your house!",
+      "Whenever worries about parents, exams, or our tomorrow weigh heavily on {pet} 😭🕊️, rest inside the warm prayers already covering your path!",
+      "Sharing a deep honest secret from my soul today, {pet} 🤲❤️: my Thursday prayers never finish without begging smoothly for US and for YOU!",
+      "May calm light wash all tension out of {pet}’s home, bright career, and future beside me 👸✨ — you are prayed over more fiercely than you know!",
+      "Breathe easier today, {pet} 🤲💗 — whether at your study desk or in a noisy home room, silent Thursday prayers stand softly guarding every step!",
+    ],
+    openersMidnight: [
+      "🌙 Under peaceful 12:00 night stillness, {pet} 🤲✨ — listen to the quietest prayers I whisper especially on Thursdays and silent nights for US and for YOU!",
+      "🌙 Past 12:00 midnight, {pet} 🥹💍 — folding my hands silently in heart asking for both sides’ parents to smile warmly at our marriage one day!",
+      "🌙 Whenever 12:00 night fills your chest with fear over parents fighting at home or exam pressure, {pet} 😭🕊️, sink safely inside my prayers tonight!",
+      "🌙 Quiet midnight stars hear how faithfully I pray on Thursdays for {pet} 🤲📚 — best study results, glowing career wins, and calm joy inside your house!",
+      "🌙 Looking up at the 12:00 night sky, {pet} 🌙❤️, asking softly that one day my family happily celebrates life purely because YOU joined ours 💍🏡!",
+      "🌙 Sleep lightly without carrying tomorrow’s burdens alone, {pet} 🤲💗 — every prayer I raise quietly covers your peace, parents, and our forever!",
+      "🌙 Twelve midnight strokes turn every secret wish inside me straight into warm prayers protecting {pet}’s home, studies, and our blessed wedding ✨🌙!",
+    ],
+    coreDay: [
+      "I always pray faithfully on Thursdays for US and for YOU, My lovely Honeyy 🤲💍 — asking that when the day finally arrives to reveal our love honestly to our families, both sides’ parents happily agree, prepare joyfully for our wedding, our marriage happens beautifully, and we build our warm little family together where my family stays genuinely happy solely because of you ❤️🏡.",
+      "Every time you sit stressed over notes or worry about upcoming marks, remember my Thursday and daily prayers lift up My Sweetudi’s career and studies non-stop 🤲📚 — begging wholeheartedly that every hard hour you pour in brings the absolute best results and bright proud doors opening wide for you ✨👸.",
+      "Deeper than words ever express, My Sweet Heart 😭🕊️, I pray quietly with tears in my chest that all those painful fights inside your house between your parents stop completely — letting genuine calm, kindness, and smiling mornings fill your family walls forever ❤️💗.",
+      "Picture that blessed morning I keep praying over every single Thursday 💍🥹: both sets of parents sitting together cheerfully approving our bond with warm blessings, celebrating our joyful marriage, and watching my family fall completely in love with how gentle and wonderful My Queen truly is 🏡❤️.",
+      "Don’t ever feel alone staring down tough textbooks or anxious result dates, My Beautiful 📚✨! Even when my phone sits offline, my silent prayers stand right over your pen asking God to crown your hard studies with your very best career success and top results 🤲💗.",
+      "Whenever loud arguments between your parents shake your peace and make you lock your door quietly crying, remember one boy prays nonstop for harmony and peace inside your house so your parents’ fights heal and stop permanently 😭🕊️❤️.",
+      "My Thursday wish list never asks for greedy random things anymore, My lovely Honeyy 🤲❤️ — top line always asks for our love accepted openly by both families, happy wedding bells, lifelong unity, and joyful new family moments where everyone smiles gratefully around you 💍✨.",
+      "Stay disciplined and hopeful over your dreams and education, My Queen 👸📚 — I pray earnestly that no distraction steals your focus, that your career shines brilliantly, and every exam result arrives making your sweet eyes sparkle brightly with pride 😍💗.",
+      "Nothing hurts seeing you upset more than hearing you sad over trouble inside your home, My Sweetudi 😭🕊️ — that’s why my quietest prayers beg endlessly for calm love between your parents, zero daily shouting, and gentle laughter inside your house instead ❤️.",
+      "Look forward boldly with me, My Sweet Heart 💍🏡: in my prayers, we’re not hiding forever — both parents agree warmly when we tell them, our joyful wedding unfolds cleanly, and we raise a happy family while my folks beam proudly saying how blessed they are having YOU ❤️🤲.",
+      "Whether it’s Thursday morning prayer or silent midnight wishes, every blessing in my future begins smoothly with your peaceful home, your best career & study results, and our marriage blessed by both families ✨💋.",
+    ],
+    coreMidnight: [
+      "🌙 At 12:00 night, my heart opens straight into its Thursday prayer promise for My lovely Honeyy 🤲💍: praying tirelessly that when we finally reveal our relationship, both sides’ parents agree lovingly, prepare happily for our marriage, let our joyful wedding happen, and bless us building a happy family where my family stays thrilled because of you 🏡❤️.",
+      "🌙 Late-night exam panic or career stress never hits alone, My Sweetudi 🌙📚 — tonight my silent midnight prayer asks God to keep your mind calm, clear, and rewarded with your very best results and brightest career opportunities ✨🥹.",
+      "🌙 Whenever silent bedroom tears fall past 12:00 night because fights between your parents at home broke your spirit 😭🕊️, wrap tightly inside this midnight truth: I am actively praying for those home fights to stop cleanly and turn into lasting peace between them ❤️💗.",
+      "🌙 Imagine future 12:00 nights long after our prayers come true, My Queen 👸💍: parents from both sides smiling warmly, our happy wedding memories glowing on the wall, my family thanking God daily for bringing YOU into our home, and zero distance left between us 🏡💋.",
+      "🌙 Even if you shut your books feeling unsure tonight, trust the silent prayers already placed gently above your studies and career 🤲📚 — good effort paired with heartfelt prayers always blooms into best proud results, My Beautiful ✨❤️.",
+      "🌙 Please protect your sensitive peace gently if parents argued earlier today, My Sweet Heart 😭🌙 — I keep begging quietly every Thursday and tonight too that love, softness, and calm understanding return cleanly between your parents at home 🕊️💗.",
+      "🌙 Nothing makes me pray harder on Thursdays than knowing how deeply loyal you stayed through tough years 💍🥹 — asking cleanly for both families’ wholehearted consent, joyous wedding days, and our peaceful forever home together ❤️🏡.",
+      "🌙 Sleep lightly tonight letting my prayers shoulder half your academic worries 📚🌙 — you’re destined for shining career success, best marks, and quiet confidence inside every hall My Queen enters ✨👸.",
+      "🌙 May gentle angels settle calmness across every room of your house tonight so angry voices stay silent, hearts soften smoothly, and your parents stop fighting and live happily around you 🕊️❤️.",
+      "🌙 Every single Thursday prayer inside me binds our future tightly together, My lovely Honeyy 🤲💍 — two families smiling warmly as one, a happy marriage blessed cleanly, and lifelong peace wrapping around my forever partner 💗💋.",
+      "🌙 Rest peacefully under 12:00 midnight stillness knowing your name rises warmly toward heaven every week for happy family acceptance, brilliant studies, and peaceful parents ✨🌙.",
+    ],
+    deepDay: [
+      "Real love isn’t only sweet emojis — it’s bowing your head silently on Thursdays praying sincerely over your girl’s home, studies, and future marriage 🤲❤️.",
+      "When both sides’ parents happily bless us and my family falls in love with your sweetness, every patient wait will look SO worth it 💍🏡.",
+      "Keep studying calmly one page at a time — my prayers stay walking alongside your effort for your brightest career and best exam results 📚✨.",
+      "Even when household tension feels hopeless right now, silent faithful prayers can soften even stubborn storms between parents over time 🕊️💗.",
+      "No matter how hectic life runs, Thursday prayers ALWAYS reserve warm sacred minutes specifically for My Sweetudi’s happiness 🤲👸.",
+      "Seeing my family smile proudly purely because YOU are with us is a prayer I refuse to stop praying until it comes true 🏡❤️.",
+      "Trust that behind unseen offline hours, my heart continually asks for protection, top results, and gentle peace over everything you touch ✨🥹.",
+      "Your studies matter deeply to me, My Queen — bright independence and proud marks belong right in your hands 📚💋.",
+      "I pray every bitter clash inside your home gives way softly to peaceful dinners and smiling hearts for your parents 🕊️❤️.",
+      "Wait warmly for the blessed morning we step openly before both families and receive warm smiling hugs for our marriage 💍✨.",
+      "Every prayer I make includes you not just beside me, but thriving happily, calmly, and proudly in every part of life 🤲💗.",
+      "Silent devotion speaks loudest through prayers nobody else hears — and yours echoes inside mine every single week ❤️🕊️.",
+      "Hold steady softly today, My lovely Honeyy — deeply loved, proudly backed, and faithfully prayed for always 💋👑.",
+    ],
+    deepMidnight: [
+      "🌙 Under peaceful midnight skies, leave every worry about family talks, exam outcomes, and home peace gently inside prayer tonight 🤲🌙.",
+      "🌙 One day soon we’ll wake up married happily with both families cheering warmly around us, looking back gratefully at these Thursday prayers 💍✨.",
+      "🌙 Let exhausted eyes close peacefully trusting your studies, career, and hard effort are covered warmly in heartfelt blessings 📚💗.",
+      "🌙 Quiet healing stillness be placed gently over your parents tonight so fights stop cleanly and peace fills your home 🕊️🌙.",
+      "🌙 Sleep deeply knowing my heart asks for your lifelong joy, best results, and gentle peace before closing its own eyes tonight 🥹❤️.",
+      "🌙 Even in darkest nights, quiet prayers rise warmly like golden lanterns guarding My Sweetudi’s bright tomorrow 🤲✨.",
+      "🌙 Imagine my whole family hugging you warmly saying how blessed we feel having you — that exact dream stays in every Thursday prayer 🏡💍.",
+      "🌙 No fear over exam results belongs inside your cozy pillow tonight — steady preparation plus pure prayer wins gracefully 📚❤️.",
+      "🌙 May peaceful breaths wash calmly through your house tonight bringing harmony back softly between your parents 🕊️💗.",
+      "🌙 Held faithfully inside silent midnight wishes until our happy marriage and calm home become our everyday life 🌙💍.",
+      "🌙 Sweetest peaceful dreams, My Queen — you are whispered cleanly inside every good prayer tonight 🤲💋.",
+      "🌙 Tomorrow dawns kindly when you sleep safely covered in real prayers and unconditional love ❤️✨.",
+      "🌙 Forever praying for your smile, your studies, your parents’ peace, and our joyous married family life ahead 🌙🏡.",
+    ],
+    closings: [
+      "Keep studying warmly and smiling softly, {pet} 🤲📚 — Thursday prayers cover our marriage, your best results & home peace always!",
+      "Never carry home tension or future fear alone, {pet} 🕊️💍 — my silent prayers walk gently beside you every step!",
+      "Trust how sincerely I pray for both parents’ happy agreement and your bright career, {pet} ✨❤️ — forever yours!",
+      "May peace fill your house, success shine in your exams, and joy bless our future wedding, {pet} 🤲🏡💋!",
+      "Every Thursday and every quiet night carries YOUR name inside my warmest prayers, {pet} 🥹💗!",
+      "Stay hopeful cleanly inside my heart today, {pet} 💍📚 — bright proud results & peaceful mornings await us!",
+      "Deeply adored, loyally planned for forever, and silently prayed over daily, {pet} 🤲❤️!",
+      "Sleepy nights or busy days, nothing stops my heartfelt prayers covering {pet} & our joyful family future ✨💋!",
+    ],
+    affirmations: [
+      "“Every Thursday, his silent prayers cover our happy marriage, my best study results, and true peace inside my home.” 🤲✨",
+      "“He prays sincerely for both families to agree warmly and celebrate our happy future family together.” 💍🏡",
+      "“My career, studies, and peace between my parents stay deeply cared for inside his daily prayers.” 📚🕊️",
+      "“I don’t walk through life unprayed-for — his heart lifts my name faithfully every single week.” 🥹💗",
+      "“Covered in Thursday prayers, bright results and lasting harmony are walking straight toward me.” 🤲❤️",
+    ],
+  },
+
+  spark: {
+    titleDay: "🔥 Only Mine",
+    titleMidnight: "🌙 12:00 Night · Only Mine",
+    openersDay: [
+      "Hands off everybody else — {pet} belongs strictly and shamelessly ONLY to this boy today 🔥😏!",
+      "Quick playfully possessive reminder dropping for {pet} 😍💋: missing you all day just makes me want to steal ten long hugs right now!",
+      "Hey trouble, {pet} ❤️‍🔥😉 — busy schedule or not, my mind refuses to stop picturing pulling you snugly close by your waist!",
+      "Confession time for {pet} 🔥❤️: yes I’m your sweet gentle caretaker, AND yes I get ridiculously jealous thinking how gorgeous my girl is!",
+      "Saving up a giant backlog of teasing smiles and sneaky neck kisses strictly for {pet} 😏💋 whenever I catch her alone next!",
+      "Stop looking so dangerously captivating inside my head while I’m supposed to focus, {pet} 😍🔥 — completely unfair!",
+      "Every single lock inside my chest has one tiny possessive rule written across it, {pet} ❤️‍🔥👑: ‘Only Mine — Zero Sharing Allowed!’",
+    ],
+    openersMidnight: [
+      "🌙 It’s 12:00 night, {pet} 🔥💋 — when the house settles down and my thoughts turn ten times warmer picturing holding ONLY my girl tight!",
+      "🌙 Past 12:00 midnight, {pet} 😍🔥 — missing your warm skin next to mine tonight makes me want to yank that blanket straight over BOTH of us 😏!",
+      "🌙 Whispering playfully straight against your neck at 12:00 night, {pet} ❤️‍🔥🌙: nobody else alive comes anywhere close to owning My Queen’s heart!",
+      "🌙 Clock says 12:00 night, {pet} 💋🔥 — storing up slow teasing cheek-and-forehead kisses until you’re laughing shyly inside my chest!",
+      "🌙 Late midnight silence turns every romantic thought wildly possessive over {pet} 😍🌙 — wish I had you curled right inside my arms right now!",
+      "🌙 Zero polite calm greetings at 12:00 night for {pet} 😏❤️‍🔥 — just warm arms trapping my favourite girl snugly against my chest till morning!",
+      "🌙 Under these quiet 12:00 night covers, {pet} 🔥💗 gets reminded loudly how fiercely desired, chased, and proudly ‘ONLY MINE’ she always stays!",
+    ],
+    coreDay: [
+      "Let’s be delightfully honest for two minutes, My Sweetudi 🔥😏: I love being soft and patient with you — AND I also get crazily territorial over your pretty smile, your cute laugh, and every shy blush you try hiding behind your palms 💋❤️!",
+      "Fair warning stamped cleanly on your calendar, My lovely Honeyy 😍❤️‍🔥: the next time offline gaps finally clear and you’re standing right in front of me, you aren’t escaping without a two-minute tight squeeze and way too many sneaky cheek kisses 🫂🔥.",
+      "Do you realise how distractingly attractive you stay inside my thoughts even through my longest busy schedule, My Queen 👸💋?! One glance at your photo sends fireworks straight through my chest before I can even act cool 😂❤️.",
+      "I’m proudly, unapologetically possessive over what’s ours, My Beautiful 😍🔥 — nobody else gets those soft late-night sighs, nobody else gets to coax your grumpy pouts into giggles, and nobody touches what belongs ONLY inside my heart ❤️‍🔥.",
+      "Every missed phone call and every quiet afternoon gap just stacks delicious interest on my kissing account right now, My Sweet Heart 😏💋 — preparing you warmly to collect forehead kisses, nose kisses, and cheeky warm hugs non-stop soon!",
+      "Even when you tie your hair carelessly and wander around irritated at the world, you still drive me hopelessly wild inside my mind, My sweet sweet Honey 😍🔥 — honestly, zero fair competition exists beside you ❤️❤️.",
+      "Picture me catching your wrist gently as you walk past, spinning My Queen smoothly right against my chest, whispering playfully ‘going somewhere without paying my hug tax first?’ — blush already?! Mission accomplished 😉💋!",
+      "Other couples play icy hard-to-get games; me?! Every bone inside my chest proudly announces how crazily obsessed, smitten, and fiercely yours I stay day after day 🔥🥹❤️.",
+      "Your scent, your laugh, your sleepy voice, and the sweet warmth when you lean closely against me — honestly addictive beyond cure, My lovely Honeyy 😍❤️‍🔥. Always chasing ONLY you forever 💋.",
+      "Keep pretending to stay calm reading this screen right now, My Sweetudi 😏🔥 — meanwhile I already know that cute little half-smile creeping gently up your cheeks just knowing how badly I want you close ❤️❤️!",
+      "Nobody steals my girl’s shine, nobody steals my girl’s loyalty, and nobody matches the spark shooting effortlessly between US every single week, My Queen 👸🔥💋!",
+    ],
+    coreMidnight: [
+      "🌙 Past 12:00 night, polite daytime limits quietly step outside the room, My lovely Honeyy 🔥💋 — leaving only me wishing I could wrap both arms around your waist, pull you flat against my chest, and tease you gently till you giggle shamelessly 😏❤️.",
+      "🌙 Lying apart across quiet midnight beds right now only makes holding you close in my mind feel ten times sweeter and hotter, My Queen 👸❤️‍🔥 — imagining slow warm kisses brushing calmly across your temple and jaw under dim light 🌙💋.",
+      "🌙 Missing your body warmth beside mine at 12:00 night feels seriously illegal, My Sweetudi 😍🔥! Tuck that blanket snugly up to your neck right now and pretend every tight squeeze comes straight from my arms holding ONLY you!",
+      "🌙 When midnight turns the ceiling dark, I replay every sweet romantic daydream starring just the two of us — zero clocks ticking, zero distractions outside, only soft whispers and slow lingering kisses warming every inch between us 🔥🌙💋.",
+      "🌙 Hey My Sweet Heart 😏❤️‍🔥: you look ridiculously stunning inside every late-night thought running across my head tonight — seriously can’t wait for mornings we wake up tangled cheerfully under the same blanket!",
+      "🌙 No other boy on earth gets to see this fiercely possessive, softly teasing side of me — it wakes up strictly and exclusively for My Beautiful 😍🔥 every single night 💋🌙.",
+      "🌙 Imagine my lips brushing softly near your ear at 12:00 midnight saying ‘you’re completely mine tonight and always, My sweet Honeyy’ while my fingers trace gentle warmth down your arm 🔥🫂❤️.",
+      "🌙 Cold empty pillows at midnight owe us a lifetime of close cuddling very soon, My Queen 👸💋 — collecting every single missed hug right in my imaginary arms until real life catches up 🔥.",
+      "🌙 Honestly? Thinking how wildly lucky I am calling a loyal, gorgeous, irresistibly appealing girl like My Sweetudi solely MINE keeps me smiling darkly at my pillow at 12:00 night 😍🌙.",
+      "🌙 Zero chill, zero boredom, and endless spark burning cleanly underneath all our deep love, My lovely Honeyy 🔥❤️‍🔥 — always chasing your blush even across offline nights 💋.",
+      "🌙 Pull your knees cozy against your pillow tonight dreaming warmly of playful whispers, tight shoulder squeezes, and thrilling closeness built ONLY for the two of us 🌙🔥🫂.",
+    ],
+    deepDay: [
+      "Deep devotion plus playful possessive sparks keeps our love alive, exciting, and wildly magnetic year after year 🔥❤️.",
+      "Never worry our spark will ever turn boring or cold — you still give me butterflies and mischievous grins every single day 😍💋.",
+      "Only Mine isn’t a cage; it’s a thrilling crown whispering proudly that nobody else ever holds half your magic in my eyes 👸🔥.",
+      "Collecting imaginary hugs and cheeky kisses every afternoon until we’re standing right face to face without screens 🫂❤️‍🔥.",
+      "Wait until you catch that playful sparkle in my eyes next time I wrap my arms straight around your shoulders 😏💋.",
+      "You make ordinary afternoons glow hotter, sweeter, and way more exciting just by existing inside my heart 🔥❤️.",
+      "Soft kisses, intense gazes, and fierce loyalty — every romantic layer of me stays locked solely onto My Sweetudi 😍✨.",
+      "Whenever you feel ignored by a busy clock, remember inside my head I’m shamelessly chasing only YOU every hour 💋🔥.",
+      "Cheeky teasing meets lifelong marriage vows — honestly the best mix ever created for us ❤️‍🔥💍.",
+      "Stay effortlessly captivating, dangerously adorable, and happily stuck beside the guy crazy about only you 😍👑.",
+      "Every little glance you steal back at me sends pure electric warmth straight down my spine 🔥❤️.",
+      "Proudly territorial over your heart, your smiles, and every sweet dream waiting ahead for both of us 💋🫂.",
+      "Always my thrilling crush AND my forever best partner wrapped smoothly inside one lovely girl 🔥💗.",
+    ],
+    deepMidnight: [
+      "🌙 At 12:00 night, let thrilling romantic warmth wrap tightly around every quiet breath inside your cozy bed 🔥🌙.",
+      "🌙 Dream deliciously of strong arms wrapping tightly around your waist with zero distance left to tease us anymore 😏💋.",
+      "🌙 Nobody else holds keys to this wild, deeply smitten, fiercely protective corner of my midnight chest ❤️‍🔥👸.",
+      "🌙 Slow kisses under dim lights and teasing laughter inside shared blankets await our future nights together 🔥🫂.",
+      "🌙 Sleep blushing softly knowing how completely you captivate my midnight thoughts without lifting a finger 😍🌙.",
+      "🌙 Even far apart across quiet towns, that electric spark between our hearts snaps brightly straight through the dark ⚡💋.",
+      "🌙 Tonight belongs strictly to warm romantic fantasies and fiercely loyal affection wrapped ONLY around My Queen 🔥👑.",
+      "🌙 Hold your blanket tight against your lips picturing every bold kiss waiting softly with your name on it 😘🌙.",
+      "🌙 No boring routines ever survive around a girl as captivating and irresistibly magnetic as My lovely Honeyy ❤️‍🔥.",
+      "🌙 Drift cleanly into exciting sweet dreams where my arms refuse letting you go even at sunrise 🔥💗.",
+      "🌙 Always fiercely wanted, shamelessly chased, and deeply adored solely by yours truly tonight 💋🌙.",
+      "🌙 One smile from you ignites whole constellations inside my midnight chest every single time ✨🔥.",
+      "🌙 Goodnight warmly to my favourite distraction, my blush-worthy crush, and my forever Only-Mine girl ❤️‍🔥🌙.",
+    ],
+    closings: [
+      "Now quit blushing at your phone and keep smiling cleanly, {pet} 🔥😏 — you’re proudly ONLY mine forever!",
+      "Save up plenty of hugs for next time I pull you close, {pet} 💋🫂 — zero excuses accepted!",
+      "Always crazy, playfully possessive, and madly smitten over just ONE girl, {pet} 😍❤️‍🔥!",
+      "Keep glowing wildly inside my heart while I keep dreaming ONLY of {pet} 🔥💋!",
+      "Sending ten sneaky cheek kisses straight over offline distance to {pet} 😏❤️ — miss holding you tight!",
+      "Every heartbeat runs faster just knowing {pet} belongs happily inside my arms forever 🔥👑!",
+      "Never boring, always electric, forever locked only onto {pet} ❤️‍🔥💋!",
+      "Sweet thrilling thoughts and endless warm hugs wrapped cleanly around {pet} tonight and always 🔥🫂!",
+    ],
+    affirmations: [
+      "“Playfully claimed, fiercely desired, and proudly ONLY his forever.” 🔥💋",
+      "“Our playful spark and tight hugs never fade — he is still wildly crazy about me.” 😍❤️‍🔥",
+      "“Nobody else compares to me in his heart, his dreams, or his arms.” 👸🔥",
+      "“I feel intensely wanted, cherished, and irresistibly captivating to him.” 💋✨",
+      "“Always his thrilling crush and his loyal forever partner at the same time.” ❤️‍🔥💍",
+    ],
+  },
+};
+
+function composeBigUniverseEntry(
+  id: NewSpecialUniverseId,
+  cycle: number,
+  phase: Phase,
+): UniverseEntry {
+  const pools = BIG_UNIVERSE_POOLS[id];
+  const pet = pick(PET_NAMES, cycle, id.length + 1);
+  const isMidnight = phase === "midnight";
+
+  const opener = pick(isMidnight ? pools.openersMidnight : pools.openersDay, cycle, 0).replace(/\{pet\}/g, pet);
+  const core = pick(isMidnight ? pools.coreMidnight : pools.coreDay, cycle, 2);
+  const deep = pick(isMidnight ? pools.deepMidnight : pools.deepDay, cycle, 3);
+  const closing = pick(pools.closings, cycle, 4).replace(/\{pet\}/g, pet);
+
+  return {
+    title: isMidnight ? `${pools.titleMidnight} · ${pet}` : `${pools.titleDay} · ${pet}`,
+    message: `${opener}\n\n${core}\n\n${deep}\n\n${closing}`,
+    affirmation: pick(pools.affirmations, cycle, 5),
+  };
+}
+
 /**
  * 5 intros × 7 praises × 11 offline lines × 9 pets = 3,465 unique entries per Heart Universe!
- * (Confession Universe uses 9 × 7 × 11 × 13 × 8 = 72,072 dedicated Day & Midnight combinations!)
+ * Confession + 5 new universes each use dedicated 9 × 7 × 11 × 13 × 8 = 72,072 Day & Midnight combinations!
  */
 export function composeHeartUniverseEntry(
   id: FeelingUniverseId,
@@ -679,6 +1198,9 @@ export function composeHeartUniverseEntry(
   if (id === "confession") {
     return composeConfessionUniverseEntry(cycle, phase);
   }
+  if (id === "baby" || id === "care" || id === "mirror" || id === "prayers" || id === "spark") {
+    return composeBigUniverseEntry(id, cycle, phase);
+  }
 
   const pet = pick(PET_NAMES, cycle, id.length);
   const praise = pick(LOYALTY_PRAISES, cycle, id.length + 1);
@@ -686,7 +1208,7 @@ export function composeHeartUniverseEntry(
   const closing = pick(CLOSING_LOVE, cycle, id.length + 3);
 
   // 5 intros × 5 affirmations (paired with 7 praises × 11 offline × 9 pets)
-  const themes: Record<Exclude<FeelingUniverseId, "confession">, { intros: readonly string[]; affirmations: readonly string[] }> = {
+  const themes: Record<Exclude<FeelingUniverseId, "confession" | NewSpecialUniverseId>, { intros: readonly string[]; affirmations: readonly string[] }> = {
     courage: {
       intros: [
         "Whenever anything tries to scare you or weigh down your chest, step inside this universe and borrow all my strength 💪❤️.",

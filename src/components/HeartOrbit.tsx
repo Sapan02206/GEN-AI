@@ -105,7 +105,38 @@ const PLANET_TEXTURES: Record<
     moon: { dur: "6.1s", dist: "clamp(23px, 3.9vw, 38px)", tint: "#ffd6e6" },
     scale: 1.1,
   },
+  baby: {
+    glow: "rgba(255, 175, 195, 0.72)",
+    band: "radial-gradient(circle at 36% 32%, rgba(255,244,230,0.55), transparent 45%), radial-gradient(circle at 66% 68%, rgba(255,180,210,0.38), transparent 45%)",
+    moon: { dur: "5.6s", dist: "clamp(22px, 3.8vw, 36px)", tint: "#ffe6ee" },
+    scale: 1.04,
+  },
+  care: {
+    glow: "rgba(255, 150, 195, 0.7)",
+    band: "repeating-linear-gradient(-15deg, rgba(255,240,248,0.28) 0 3px, transparent 3px 7px)",
+    scale: 1.02,
+  },
+  mirror: {
+    glow: "rgba(255, 120, 185, 0.78)",
+    band: "radial-gradient(circle at 34% 34%, rgba(255,245,250,0.58), transparent 46%), radial-gradient(circle at 68% 66%, rgba(255,140,200,0.4), transparent 44%)",
+    moon: { dur: "6.6s", dist: "clamp(23px, 4vw, 38px)", tint: "#ffd9ec" },
+    scale: 1.08,
+  },
+  prayers: {
+    glow: "rgba(255, 220, 130, 0.82)",
+    band: "repeating-linear-gradient(-17deg, rgba(255,252,225,0.34) 0 3px, transparent 3px 7px)",
+    moon: { dur: "7.2s", dist: "clamp(25px, 4.2vw, 41px)", tint: "#fff3c4" },
+    scale: 1.13,
+  },
+  spark: {
+    glow: "rgba(255, 95, 95, 0.78)",
+    band: "radial-gradient(circle at 42% 35%, rgba(255,220,200,0.48), transparent 46%), repeating-linear-gradient(-20deg, rgba(255,150,125,0.26) 0 3px, transparent 3px 7px)",
+    moon: { dur: "4.9s", dist: "clamp(22px, 3.8vw, 36px)", tint: "#ffd2c2" },
+    scale: 1.06,
+  },
 };
+
+const RING_PLANET_COUNTS = [2, 2, 3, 3, 4, 4] as const;
 
 export function HeartOrbit({ universes, isMidnight, onSelect, onSunTap, sunTapHint }: Props) {
   const spaceStars = useMemo(
@@ -291,10 +322,13 @@ export function HeartOrbit({ universes, isMidnight, onSelect, onSunTap, sunTapHi
           </span>
         </button>
 
-        {/* 6 Concentric Revolving Orbits (All 13 Revolving Planets across Rings) */}
+        {/* 6 Concentric Revolving Orbits (All 18 Revolving Planets across Rings) */}
         {RINGS.map((ring, rIdx) => {
+          const startIdx = RING_PLANET_COUNTS.slice(0, rIdx).reduce((sum, n) => sum + n, 0);
           const isLastRing = rIdx === RINGS.length - 1;
-          const ringUniverses = isLastRing ? universes.slice(rIdx * 2) : universes.slice(rIdx * 2, rIdx * 2 + 2);
+          const ringUniverses = isLastRing
+            ? universes.slice(startIdx)
+            : universes.slice(startIdx, startIdx + RING_PLANET_COUNTS[rIdx]);
           const half = ring.diameterPct / 2;
           return (
             <div
