@@ -12,7 +12,8 @@ export type FeelingUniverseId =
   | "future"
   | "understanding"
   | "queen"
-  | "loneliness";
+  | "loneliness"
+  | "birthday";
 
 export interface UniverseEntry {
   title: string;
@@ -662,18 +663,41 @@ export const feelingUniverses: FeelingUniverse[] = [
       },
     ],
   },
+  {
+    id: "birthday",
+    name: "Universe of 2 Feb · Your Birthday",
+    shortLabel: "2 Feb Birthday",
+    subtitle: "Unlocks 1 Feb Night 12:00 AM every year for your birthday",
+    emoji: "🎂",
+    planetGradient: "radial-gradient(circle at 30% 24%, #fff3cf, #ff9966 48%, #d63a78 88%)",
+    hasRing: true,
+    entries: [
+      {
+        title: "2 Feb Birthday Universe · Special Yearly Gift 🎂❤️",
+        message: `My lovely Honeyy ❤️❤️, tap into your 2 Feb Birthday Universe to watch the live countdown timeline — it unlocks sharp at 1 Feb night 12:00 AM (when 2 Feb begins) and celebrates all day with a new theme and birthday letter every single year 🎂💗.`,
+        affirmation: "“Every 2 Feb, my birthday universe opens fresh with love just for me.” 🎂❤️",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙🎂 2 Feb Birthday Universe · 12:00 Midnight Countdown",
+        message: `My Queen 👸🌙❤️, look at the live timer inside your 2 Feb Birthday Universe — when 1 Feb turns 12:00 midnight, the whole universe explodes open in your honour 🎂💋.`,
+        affirmation: "“Waiting warmly for 1 Feb midnight when my 2 Feb celebration opens.” 🌙🎂",
+      },
+    ],
+  },
 ];
 
 const DAY_INTROS = [
   {
     badge: "❤️ Inside My Heart",
-    title: "My Heart — 11 Revolving Universes of Love",
-    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Watch all 11 universes revolve around my heartbeat — tap any planet to feel braver, stronger, and never alone even when I’m offline 💗.",
+    title: "My Heart — 12 Revolving Universes of Love",
+    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Watch all 12 universes revolve around my heartbeat — tap any planet to feel braver, stronger, never alone, or count down to 2 Feb 🎂💗.",
   },
   {
     badge: "❤️ Inside My Heart",
     title: "Every Planet Inside Me Loves Only You",
-    lead: "Welcome into my heart universe, My Sweetudi 🥹💗. Each of the 11 revolving universes holds fresh words every 45 minutes so you always feel how deeply this boy loves you ❤️.",
+    lead: "Welcome into my heart universe, My Sweetudi 🥹💗. Each of the 12 revolving universes holds fresh words every 45 minutes — plus your yearly 2 Feb Birthday planet ❤️.",
   },
   {
     badge: "❤️ Inside My Heart",
@@ -685,8 +709,8 @@ const DAY_INTROS = [
 const MIDNIGHT_INTROS = [
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
-    title: "My Heart at 12:00 Midnight — 11 Universes Only For You",
-    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and all 11 revolving universes inside my heart turned extra special tonight — tap any planet to feel deeply loved and held close till morning 🥹💗.",
+    title: "My Heart at 12:00 Midnight — 12 Universes Only For You",
+    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and all revolving universes inside my heart turned extra special tonight — tap any planet to feel deeply loved and held close till morning 🥹💗.",
   },
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
@@ -696,7 +720,7 @@ const MIDNIGHT_INTROS = [
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
     title: "12:00 Night · Held Deep Inside My Heart",
-    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe across 11 glowing worlds just to wrap you in love and courage ❤️❤️.",
+    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe across 12 glowing worlds just to wrap you in love and courage ❤️❤️.",
   },
 ];
 

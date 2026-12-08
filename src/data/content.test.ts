@@ -6,6 +6,8 @@ import { getSurprisesForCycle } from "./surprises";
 import { getStoryForMoment, midnightStoryEditions, storyEditions } from "../config/story";
 import { feelingUniverses, getHeartUniverseForMoment } from "./heartUniverse";
 import { composeGreeting, composeHomeTagline, composeOverflowMarriageLetter } from "./loveEngine";
+import { getBirthdayUniverseState } from "./birthdayUniverse";
+import { DAY_CREATIVE_COUNT, getCreativeMomentExperience, MIDNIGHT_CREATIVE_COUNT } from "./creativeCatalog";
 import {
   getFutureScratchCards,
   getHoldHandLines,
@@ -180,9 +182,10 @@ describe("content library", () => {
     const h0 = getHeartUniverseForMoment(0, "day");
     const h1 = getHeartUniverseForMoment(1, "day");
     const hMid = getHeartUniverseForMoment(0, "midnight");
-    expect(feelingUniverses.length).toBe(11);
-    expect(h0.universes).toHaveLength(11);
+    expect(feelingUniverses.length).toBe(12);
+    expect(h0.universes).toHaveLength(12);
     expect(h0.universes.some((u) => u.id === "loneliness")).toBe(true);
+    expect(h0.universes.some((u) => u.id === "birthday")).toBe(true);
     expect(hMid.isMidnight).toBe(true);
     for (let i = 0; i < feelingUniverses.length; i++) {
       expect(h0.universes[i].entry.message).not.toBe(h1.universes[i].entry.message);
@@ -291,5 +294,70 @@ describe("content library", () => {
     expect(voiceSeen.size).toBeGreaterThanOrEqual(500);
     expect(jarSeen.size).toBeGreaterThanOrEqual(500);
     expect(vaultSeen.size).toBeGreaterThanOrEqual(500);
+  });
+
+  it("handles the Feb 2 Birthday Universe lock/unlock midnight boundary and yearly theme/content rotation", () => {
+    const dec = getBirthdayUniverseState(new Date(2026, 11, 8, 14, 0, 0));
+    expect(dec.isUnlocked).toBe(false);
+    expect(dec.targetYear).toBe(2027);
+    expect(dec.countdown.days).toBeGreaterThan(50);
+
+    const beforeMid = getBirthdayUniverseState(new Date(2027, 1, 1, 23, 59, 59));
+    expect(beforeMid.isUnlocked).toBe(false);
+    expect(beforeMid.targetYear).toBe(2027);
+    expect(beforeMid.countdown).toMatchObject({ days: 0, hours: 0, minutes: 0, seconds: 1 });
+
+    const b2027Start = getBirthdayUniverseState(new Date(2027, 1, 2, 0, 0, 0));
+    expect(b2027Start.isUnlocked).toBe(true);
+    expect(b2027Start.edition.year).toBe(2027);
+
+    const b2027End = getBirthdayUniverseState(new Date(2027, 1, 2, 23, 59, 59));
+    expect(b2027End.isUnlocked).toBe(true);
+
+    const relocked = getBirthdayUniverseState(new Date(2027, 1, 3, 0, 0, 0));
+    expect(relocked.isUnlocked).toBe(false);
+    expect(relocked.targetYear).toBe(2028);
+
+    const themesSeen = new Set<string>();
+    const lettersSeen = new Set<string>();
+    for (let y = 2027; y <= 2033; y++) {
+      const b = getBirthdayUniverseState(new Date(y, 1, 2, 12, 0, 0));
+      expect(b.isUnlocked).toBe(true);
+      const fullText = `${b.edition.letterTitle} ${b.edition.letterParagraphs.join(" ")}`;
+      expect(fullText).not.toMatch(/anniversary/i);
+      themesSeen.add(b.edition.theme.id);
+      lettersSeen.add(fullText);
+    }
+    expect(themesSeen.size).toBe(7);
+    expect(lettersSeen.size).toBe(7);
+  });
+
+  it("provides 50+ distinct creative themes/activities for day and midnight, with 500+ non-repeating messages", () => {
+    expect(DAY_CREATIVE_COUNT).toBeGreaterThanOrEqual(50);
+    expect(MIDNIGHT_CREATIVE_COUNT).toBeGreaterThanOrEqual(50);
+
+    const dayTitles = new Set<string>();
+    const midTitles = new Set<string>();
+    for (let c = 0; c < DAY_CREATIVE_COUNT; c++) {
+      dayTitles.add(getCreativeMomentExperience(c, "day").title);
+    }
+    for (let c = 0; c < MIDNIGHT_CREATIVE_COUNT; c++) {
+      midTitles.add(getCreativeMomentExperience(c, "midnight").title);
+    }
+    expect(dayTitles.size).toBeGreaterThanOrEqual(50);
+    expect(midTitles.size).toBeGreaterThanOrEqual(50);
+
+    const dayBodies = new Set<string>();
+    const midBodies = new Set<string>();
+    for (let c = 0; c < 550; c++) {
+      const d = getCreativeMomentExperience(c, "day");
+      const m = getCreativeMomentExperience(c, "midnight");
+      expect(d.revealBody).not.toMatch(/anniversary/i);
+      expect(m.revealBody).not.toMatch(/anniversary/i);
+      dayBodies.add(`${d.title}|${d.revealBody}|${d.interactiveItems.join(",")}`);
+      midBodies.add(`${m.title}|${m.revealBody}|${m.interactiveItems.join(",")}`);
+    }
+    expect(dayBodies.size).toBeGreaterThanOrEqual(500);
+    expect(midBodies.size).toBeGreaterThanOrEqual(500);
   });
 });

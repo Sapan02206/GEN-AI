@@ -93,6 +93,12 @@ const PLANET_TEXTURES: Record<
     moon: { dur: "5.8s", dist: "clamp(22px, 3.8vw, 37px)", tint: "#d6f8ff" },
     scale: 1.08,
   },
+  birthday: {
+    glow: "rgba(255, 200, 115, 0.78)",
+    band: "repeating-linear-gradient(-16deg, rgba(255,245,205,0.34) 0 3px, transparent 3px 7px)",
+    moon: { dur: "5.4s", dist: "clamp(24px, 4.1vw, 39px)", tint: "#ffe6a3" },
+    scale: 1.14,
+  },
 };
 
 export function HeartOrbit({ universes, isMidnight, onSelect, onSunTap, sunTapHint }: Props) {
@@ -279,7 +285,7 @@ export function HeartOrbit({ universes, isMidnight, onSelect, onSunTap, sunTapHi
           </span>
         </button>
 
-        {/* 6 Concentric Revolving Orbits (All 11 Feeling Universes) */}
+        {/* 6 Concentric Revolving Orbits (All 12 Feeling Universes — 2 per Orbit) */}
         {RINGS.map((ring, rIdx) => {
           const pair = universes.slice(rIdx * 2, rIdx * 2 + 2);
           const half = ring.diameterPct / 2;

@@ -50,7 +50,16 @@ export default function App() {
             <AnimatePresence mode="wait">
               <motion.div key={route} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
                 {route === "home" && <HomePage exp={exp} phase={phase} onNavigate={go} />}
-                {route === "heart" && <HeartPage cycle={exp.cycle} phase={phase} ready={exp.ready} onRefresh={exp.reveal} onNavigate={go} />}
+                {route === "heart" && (
+                  <HeartPage
+                    cycle={exp.cycle}
+                    phase={phase}
+                    now={new Date(exp.now)}
+                    ready={exp.ready}
+                    onRefresh={exp.reveal}
+                    onNavigate={go}
+                  />
+                )}
                 {route === "slow" && <SlowPage section={param} cycle={exp.cycle} phase={phase} onNavigate={go} />}
                 {route === "letters" && <LettersPage openId={param} cycle={exp.cycle} phase={phase} ready={exp.ready} onRefresh={exp.reveal} />}
                 {route === "surprises" && <SurprisesPage onNavigate={go} cycle={exp.cycle} phase={phase} ready={exp.ready} onRefresh={exp.reveal} />}

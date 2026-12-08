@@ -1,14 +1,12 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Heart, Moon, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
-import { FutureScratchCards } from "../components/FutureScratchCards";
+import { BirthdayUniverseView } from "../components/BirthdayUniverseView";
+import { CreativeExperienceCard } from "../components/CreativeExperienceCard";
 import { HeartbeatHold } from "../components/HeartbeatHold";
 import { HeartFillLetter } from "../components/HeartFillLetter";
 import { HeartOrbit } from "../components/HeartOrbit";
-import { HoldMyHand } from "../components/HoldMyHand";
 import { SecretHeartVault } from "../components/SecretHeartVault";
-import { SkyLanterns } from "../components/SkyLanterns";
-import { VoiceNoteCards } from "../components/VoiceNoteCards";
 import { getHeartUniverseForMoment, type FeelingUniverseId } from "../data/heartUniverse";
 import type { Phase } from "../logic/time";
 import { playSound, pulseHaptic } from "../sound";
@@ -18,6 +16,7 @@ import type { Route } from "../types";
 interface Props {
   cycle?: number;
   phase?: Phase;
+  now?: Date;
   ready?: boolean;
   onRefresh?: () => void;
   onNavigate: (route: Route) => void;
@@ -29,7 +28,7 @@ interface Props {
  * with the rest of the site), while at 12:00 midnight both the heart theme and
  * all content transform into a special midnight heart universe.
  */
-export function HeartPage({ cycle = 0, phase = "day", ready = false, onRefresh, onNavigate }: Props) {
+export function HeartPage({ cycle = 0, phase = "day", now = new Date(), ready = false, onRefresh, onNavigate }: Props) {
   const data = useMemo(() => getHeartUniverseForMoment(cycle, phase), [cycle, phase]);
   const [selectedId, setSelectedId] = useState<FeelingUniverseId | null>(null);
   const [sunTaps, setSunTaps] = useState(0);
@@ -118,7 +117,9 @@ export function HeartPage({ cycle = 0, phase = "day", ready = false, onRefresh, 
       )}
 
       <AnimatePresence mode="wait">
-        {selected ? (
+        {selected?.id === "birthday" ? (
+          <BirthdayUniverseView key="birthday-universe" baseNow={now} onBack={() => setSelectedId(null)} />
+        ) : selected ? (
           <motion.article
             key={`${selected.id}-${phase}-${cycle}`}
             initial={{ opacity: 0, y: 14 }}
@@ -196,20 +197,13 @@ export function HeartPage({ cycle = 0, phase = "day", ready = false, onRefresh, 
       {/* Big Step-by-Step Filling Heart + Overflow Marriage Love Letter */}
       <HeartFillLetter cycle={cycle} phase={phase} />
 
-      {/* Touch-Sync Hold My Hand with Heartbeat Vibration */}
-      <HoldMyHand cycle={cycle} phase={phase} />
+      {/* Rotating 45-Min Creative Experience Showcase (56 Day + 56 Midnight Specials) */}
+      <CreativeExperienceCard cycle={cycle} phase={phase} />
 
-      {/* Offline Heart Voice Notes */}
-      <VoiceNoteCards cycle={cycle} phase={phase} />
-
-      {/* Our Future Golden Scratch Cards */}
-      <FutureScratchCards cycle={cycle} phase={phase} />
-
-      {/* Floating Wish & Sky Lanterns */}
-      <SkyLanterns cycle={cycle} phase={phase} />
-
-      {/* Secret Heart-Lock Vault (5 taps on MY HEART sun or secret word) */}
-      <SecretHeartVault cycle={cycle} phase={phase} sunTaps={sunTaps} onResetTaps={() => setSunTaps(0)} />
+      {/* Secret Heart-Lock Vault shown once unlocked by tapping MY HEART 5 times */}
+      {(vaultUnlocked || sunTaps >= 5) && (
+        <SecretHeartVault cycle={cycle} phase={phase} sunTaps={sunTaps} onResetTaps={() => setSunTaps(0)} />
+      )}
 
       {/* Interactive heartbeat inside his heart universe */}
       <section

@@ -756,6 +756,25 @@ export function composeHeartUniverseEntry(
         "“Tomorrow gets brighter, and he is cheering loudest for me.” 👸❤️",
       ],
     },
+    birthday: {
+      intros: [
+        "Your special 2 Feb Birthday Universe counts down every second until 1 Feb night 12:00 AM, unlocking with fresh themes and birthday wishes every year 🎂❤️.",
+        "A dedicated birthday celebration planet tucked inside my heart — opening right as 1 Feb midnight strikes 2 Feb, and rotating fresh every year 🎂💗.",
+        "Made exclusively for My Birthday Queen’s 2 Feb celebration, unlocking automatically each year at 1 Feb 12:00 night 🎂👸.",
+        "Look at this special ringed planet reserved solely for 2 Feb — countdown timeline on normal days, full birthday party when 2 Feb arrives 🎂✨.",
+        "Every single year brings a fresh 2 Feb birthday theme, welcome animation, and big birthday love letter inside this special universe 🎂❤️.",
+        "Count every heartbeat closer to 1 Feb midnight when your 2 Feb Birthday Universe blooms open again 🎉💗.",
+        "Held safely behind its yearly clock until 1 Feb night 12:00 AM turns into your birthday morning 🎂💋.",
+        "Forever celebrating 2 Feb across every year ahead with new love and new themes every time ❤️🎂.",
+      ],
+      affirmations: [
+        "“My 2 Feb Birthday Universe blooms fresh for me every year.” 🎂❤️",
+        "“Every countdown moment brings my special celebration closer.” ✨💗",
+        "“I am deeply celebrated every 2 Feb inside his heart.” 🎂👸",
+        "“Each year brings a brand-new birthday universe just for me.” 🎉❤️",
+        "“Held inside his heart today, on 2 Feb, and every year ahead.” 🎂💋",
+      ],
+    },
   };
 
   const t = themes[id];
