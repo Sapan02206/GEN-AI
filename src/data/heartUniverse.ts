@@ -691,36 +691,36 @@ export const feelingUniverses: FeelingUniverse[] = [
 const DAY_INTROS = [
   {
     badge: "❤️ Inside My Heart",
-    title: "My Heart — 12 Revolving Universes of Love",
-    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Watch all 12 universes revolve around my heartbeat — tap any planet to feel braver, stronger, never alone, or count down to 2 Feb 🎂💗.",
+    title: "My Heart — 13 Revolving Universes of Love",
+    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Watch all 13 revolving universes inside my heartbeat — tap any planet or MY HEART at the center to feel braver, never alone, or count down to our special days 🎂💗.",
   },
   {
     badge: "❤️ Inside My Heart",
     title: "Every Planet Inside Me Loves Only You",
-    lead: "Welcome into my heart universe, My Sweetudi 🥹💗. Each of the 12 revolving universes holds fresh words every 45 minutes — plus your yearly 2 Feb Birthday planet ❤️.",
+    lead: "Welcome into my heart universe, My Sweetudi 🥹💗. Each of the 13 revolving universes holds fresh words every 45 minutes — plus your yearly 2 Feb Birthday & 22 Nov MY HEART countdowns ❤️.",
   },
   {
     badge: "❤️ Inside My Heart",
     title: "Your Solar System Inside My Heart, My Queen 👸",
-    lead: "Just like Earth revolves steadily around the Sun, every feeling inside me revolves around My Sweet Heart ❤️❤️ — fresh words every 45 minutes so you never feel alone 😍.",
+    lead: "Just like Earth revolves steadily around the Sun, all 13 revolving universes inside me circle My Sweet Heart ❤️❤️ — fresh words every 45 minutes so you never feel alone 😍.",
   },
 ];
 
 const MIDNIGHT_INTROS = [
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
-    title: "My Heart at 12:00 Midnight — 12 Universes Only For You",
-    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and all revolving universes inside my heart turned extra special tonight — tap any planet to feel deeply loved and held close till morning 🥹💗.",
+    title: "My Heart at 12:00 Midnight — 13 Universes Only For You",
+    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and all 13 revolving universes inside my heart turned extra special tonight — tap MY HEART or any planet to feel deeply loved and held close till morning 🥹💗.",
   },
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
     title: "Under the 12:00 Midnight Sky Inside My Heart",
-    lead: "Special midnight heart solar system for My Queen 👸🌙❤️. Tap any glowing planet below to feel how madly, loyally, and endlessly this boy loves My Sweetudi tonight 💋💗.",
+    lead: "Special midnight heart solar system for My Queen 👸🌙❤️. Tap MY HEART at the center or any of the 13 glowing worlds below to feel how madly, loyally, and endlessly this boy loves My Sweetudi tonight 💋💗.",
   },
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
     title: "12:00 Night · Held Deep Inside My Heart",
-    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe across 12 glowing worlds just to wrap you in love and courage ❤️❤️.",
+    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe across 13 glowing worlds just to wrap you in love and courage ❤️❤️.",
   },
 ];
 

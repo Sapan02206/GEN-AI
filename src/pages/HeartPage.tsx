@@ -26,7 +26,7 @@ type HeartSectionTab = "universes" | "overflow" | "creative" | "vault";
 
 /**
  * "In My Heart" — organized into 4 dedicated sub-sections so each experience has its own
- * calm, uninterrupted space (12 Revolving Universes incl. 2 Feb Birthday, Step-by-Step Overflow
+ * calm, uninterrupted space (13 Universes incl. center 22 Nov MY HEART & 2 Feb Birthday, Step-by-Step Overflow
  * Heart, 56+ Rotating 45-Min Creative Experience, and Heartbeat + Secret Heart Vault).
  */
 export function HeartPage({ cycle = 0, phase = "day", now = new Date(), ready = false, onRefresh, onNavigate }: Props) {
@@ -44,7 +44,7 @@ export function HeartPage({ cycle = 0, phase = "day", now = new Date(), ready = 
   };
 
   const tabs: { id: HeartSectionTab; label: string; icon: JSX.Element }[] = [
-    { id: "universes", label: "Universes (12)", icon: <Orbit size={14} aria-hidden="true" /> },
+    { id: "universes", label: "Universes (13)", icon: <Orbit size={14} aria-hidden="true" /> },
     { id: "overflow", label: "Pour & Overflow", icon: <Heart size={14} aria-hidden="true" /> },
     { id: "creative", label: "45-Min Surprise", icon: <Sparkles size={14} aria-hidden="true" /> },
     { id: "vault", label: "Heartbeat & Vault", icon: <Lock size={14} aria-hidden="true" /> },
@@ -153,7 +153,7 @@ export function HeartPage({ cycle = 0, phase = "day", now = new Date(), ready = 
       </nav>
 
       <AnimatePresence mode="wait">
-        {/* SECTION 1: 12 Revolving Universes & Individual Opened Universe View */}
+        {/* SECTION 1: 13 Heart Universes & Individual Opened Universe View */}
         {sectionTab === "universes" && (
           <motion.div
             key="tab-universes"
