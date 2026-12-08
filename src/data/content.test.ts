@@ -192,10 +192,11 @@ describe("content library", () => {
     const h0 = getHeartUniverseForMoment(0, "day");
     const h1 = getHeartUniverseForMoment(1, "day");
     const hMid = getHeartUniverseForMoment(0, "midnight");
-    expect(feelingUniverses.length).toBe(12);
-    expect(h0.universes).toHaveLength(12);
+    expect(feelingUniverses.length).toBe(13);
+    expect(h0.universes).toHaveLength(13);
     expect(h0.universes.some((u) => u.id === "loneliness")).toBe(true);
     expect(h0.universes.some((u) => u.id === "birthday")).toBe(true);
+    expect(h0.universes.some((u) => u.id === "confession")).toBe(true);
     expect(hMid.isMidnight).toBe(true);
     for (let i = 0; i < feelingUniverses.length; i++) {
       expect(h0.universes[i].entry.message).not.toBe(h1.universes[i].entry.message);
@@ -206,6 +207,22 @@ describe("content library", () => {
         expect(`${e.title} ${e.message} ${e.affirmation}`).not.toMatch(/anniversary/i);
       }
     }
+
+    // Verify 800+ non-repeating Day AND 800+ special 12:00 Midnight Confession Universe messages
+    const confDay = new Set<string>();
+    const confMid = new Set<string>();
+    for (let c = 0; c < 850; c++) {
+      const d = getHeartUniverseForMoment(c, "day").universes.find((u) => u.id === "confession")!;
+      const m = getHeartUniverseForMoment(c, "midnight").universes.find((u) => u.id === "confession")!;
+      expect(d.entry.message).not.toMatch(/anniversary/i);
+      expect(m.entry.message).not.toMatch(/anniversary/i);
+      expect(d.entry.message.length).toBeGreaterThan(400);
+      expect(m.entry.message.length).toBeGreaterThan(400);
+      confDay.add(`${d.entry.title}|${d.entry.message}|${d.entry.affirmation}`);
+      confMid.add(`${m.entry.title}|${m.entry.message}|${m.entry.affirmation}`);
+    }
+    expect(confDay.size).toBeGreaterThanOrEqual(800);
+    expect(confMid.size).toBeGreaterThanOrEqual(800);
   });
 
   it("provides 500+ non-repeating love possibilities across every section without anniversary text", () => {

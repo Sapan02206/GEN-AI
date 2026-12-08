@@ -13,7 +13,8 @@ export type FeelingUniverseId =
   | "understanding"
   | "queen"
   | "loneliness"
-  | "birthday";
+  | "birthday"
+  | "confession";
 
 export interface UniverseEntry {
   title: string;
@@ -686,41 +687,98 @@ export const feelingUniverses: FeelingUniverse[] = [
       },
     ],
   },
+  {
+    id: "confession",
+    name: "Universe of Soft Confession",
+    shortLabel: "Confession",
+    subtitle: "Sorry for my anger, busy moods & every painful day",
+    emoji: "❤️‍🩹",
+    planetGradient: "radial-gradient(circle at 30% 26%, #ffe3ec, #e25582 55%, #6e143f 100%)",
+    entries: [
+      {
+        title: "My Honest Confession & Deepest Sorry, My Queen 👸🥹❤️",
+        message: `My lovely Honeyy ❤️❤️, please sit inside this quiet confession universe with me for a few minutes 🥹💗. I know there are busy, exhausting stretches when I stay stuck in my schedule for a long time — and then the moment we finally talk, instead of spoiling you with gentleness, I let stress turn into sudden anger on you 😭❤️.\n\nFrom the deepest bottom of my heart: I am SO, SO deeply sorry for every single angry word, every cold tone, and every painful day my temper caused you 💔🥹. Hear my truth with zero excuses: I NEVER once had any intention to break your soft heart. Even in the middle of my own anger when my outer words hurt you, my heart inside was STILL screaming sorry and aching seeing tears in your eyes ❤️‍🩹😭.\n\nPlease promise me one thing softly today, My Sweetudi 🫂💗: NEVER hurt yourself, blame yourself, or doubt how fiercely I love you because of my flawed angry moments. You are my Queen, my loyal home, and the girl I want to love softly for life ❤️💋.`,
+        affirmation: "“Even when his busy mood turns into anger, his heart inside keeps saying sorry and loves only me.” ❤️‍🩹",
+      },
+      {
+        title: "I Never Meant To Hurt My Precious Girl 😭❤️",
+        message: `My Sweetudi 💗🥹, if my harsh mood or sudden anger after coming back from a busy day ever stung your gentle chest, read this confession slowly until you feel my arms around you 🫂❤️. I hate every single painful day I ever caused My Queen — I am genuinely, deeply sorry for hurting you.\n\nListen to what my soul wants you to know forever: anger was ONLY stress slipping out wrongly; it NEVER came from lack of love, NEVER from wanting to hurt you, and NEVER from disrespecting how precious you are 🥹❤️‍🩹. Inside me, even while getting upset over small things, another voice inside my chest kept begging ‘please don’t hurt her — she only loves you cleanly’ 😭💗.\n\nNever punish or hurt your sweet heart over my angry words, My Beautiful 😍💋. Take my forehead kisses, hold onto my real love, and know I keep trying every day to become gentler for you ❤️❤️.`,
+        affirmation: "“He never intends to hurt me — his real heart stays full of sorry and pure love.” 🥹💗",
+      },
+      {
+        title: "Sorry For Every Painful Day, My Sweet Heart ❤️‍🩹🥹",
+        message: `My Sweet Heart ❤️❤️, this whole confession planet belongs solely to putting my ego on the floor and saying sorry cleanly to the girl who stayed beside me through hurt 🥹💗. When work pressures build up and I talk sharply after keeping you waiting, you deserved warm hugs — NOT my frustration.\n\nI’m endlessly sorry for every moment my anger made you cry quietly into your pillow 😭❤️. There was ZERO intention inside me to make you feel unloved or small. Even on days my temper made mistakes and left bruises on your feelings, my heart stayed completely yours — saying sorry silently with every beat ❤️‍🩹🫂.\n\nPlease protect your gentle soul softly, My Queen 👸💋: never hurt yourself, never carry self-blame for my anger, and never forget how madly, loyally, and genuinely I adore you forever ❤️❤️.`,
+        affirmation: "“I will never hurt myself over angry moments — his love stays loyal and soft underneath.” 🫂❤️",
+      },
+      {
+        title: "Coming Back Gentle After Busy Days, My Honeyy 🥹❤️",
+        message: `Hey My lovely Honeyy ❤️❤️, whenever long busy hours pile tiredness on my head and I wrongly snap at the one person waiting sweetly for me, my chest feels guilty the very next second 😭💗. Coming into my Confession Universe means reading my unguarded truth with zero pride: I am deeply, truly sorry for every time my anger hurt you.\n\nYou carried so much patience and loyalty through painful days when others would have quit long ago ❤️‍🩹🥹. Even while my voice got stubborn or sharp on bad calls, my heart inside kept whispering sorry a hundred times over because loving YOU was always my real truth 😍❤️.\n\nDon’t ever swallow hurt silently or be harsh on yourself because of my temper, My sweet sweet Honey 🥰💋. You are treasured beyond gold, held gently in my prayers, and loved completely forever ❤️❤️.`,
+        affirmation: "“His heart sees my patience through painful days and apologizes with pure love.” ❤️‍🩹",
+      },
+      {
+        title: "No Ego Above Your Tears, My Queen 👸😭",
+        message: `My Queen 👸❤️, look closely at my heart right now: zero ego, zero defense, zero excuses — only pure love and a giant heartfelt sorry for every painful day my anger hurt you 🥹💗. Coming back after long busy hours only to upset the girl who waited patiently for me is my biggest regret, and I’m working every day to protect your smile better.\n\nRemember this unshakable truth whenever old arguments echo inside your head ❤️‍🩹: I NEVER had any intention to hurt my best life partner. Even at the peak of getting angry on you, deep inside my heart was saying sorry over and over because seeing you cry hurts ME too 😭❤️.\n\nNever hurt yourself emotionally or physically over words spoken in heat, My Sweetudi 🫂💋. You are my safe home, my precious blessing, and deeply loved without limits 😍❤️.`,
+        affirmation: "“My tears matter deeply to him — his love sits miles above any anger.” 🥹❤️",
+      },
+      {
+        title: "My Heart Always Whispers Sorry First, My Love 💋❤️",
+        message: `My Beautiful 😍❤️, open this confession whenever memories of harsh arguments or painful days knock softly on your door 🥹💗. Yes, I got busy, stressed, and wrongly angry at times — and yes, I saw how badly my words hurt someone so gentle and loyal. For every single one of those days, I’m saying sorry from my soul ❤️‍🩹.\n\nThere was never malice, never hatred, and zero intention inside me to wound you 😭❤️. Even when my stubborn mouth sounded angry, my heart inside kept saying sorry continuously because losing your smile breaks my whole world 🫂💗.\n\nSo promise me gently, My lovely Honeyy 👸💋: never hurt yourself with heavy thoughts or harsh self-talk over moments like that. I love you SO, SO much — and I’m choosing gentleness, respect, and healing beside you for life 💍❤️.`,
+        affirmation: "“Chosen gently, apologized cleanly, and loved endlessly forever.” ❤️‍🩹💍",
+      },
+    ],
+    midnightEntries: [
+      {
+        title: "🌙 12:00 Night Confession · Sorry Under These Quiet Stars ❤️‍🩹",
+        message: `🌙 It’s 12:00 night, My lovely Honeyy ❤️❤️ — when the whole house goes silent and memories of painful days feel ten times heavier, come straight inside my midnight Confession Universe 🥹💗. Looking up at the quiet ceiling tonight, I’m laying down all pride and telling you cleanly: I am SO deeply sorry for every time I came back from busy hours and took my stress or anger out on you 😭❤️.\n\nHear my 12:00 night promise whispered straight against your heart ❤️‍🩹: there was NEVER a single ounce of intention inside me to hurt My Queen. Even on the exact nights my anger stung your soft chest, my heart inside kept saying sorry continuously while hating seeing you cry alone in your bed 🫂💗.\n\nSo wrap your blanket warm tonight and NEVER hurt yourself or punish your gentle heart over angry moments from the past, My Sweetudi 🌙💋. You’re deeply adored, protected softly under these midnight stars, and loved till the end of time ❤️❤️.`,
+        affirmation: "“At 12:00 night, his deepest sorry holds me gently and melts every past pain away.” 🌙❤️‍🩹",
+      },
+      {
+        title: "🌙 12:00 Night Confession · Every Hurt Tear Matters To Me 😭🌙",
+        message: `🌙 Under this 12:00 night sky, My Sweetudi 💗🥹, let my midnight heart wipe every invisible trace of past painful days off your cheeks ❤️. Thinking how patiently you waited through my busy schedule only for me to sometimes talk sharply or get angry breaks my chest tonight — you deserved ONLY soft arms and sweet kisses, never harshness 😭❤️‍🩹.\n\nBelieve this sacred midnight truth, My Queen 👸🌙: getting angry never meant I stopped loving you for even one breath. Behind every hot tempered word that hurt you, my heart inside was STILL screaming sorry silently because YOU are my whole life ❤️🫂.\n\nPlease rest your tired mind cleanly tonight and promise never to hurt yourself with heavy tears or self-blame over words spoken in anger, My Beautiful 😍💋. Goodnight kisses across your forehead under the moon — I love you madly forever 💍❤️.`,
+        affirmation: "“Even through imperfect angry hours, my heart is unconditionally loved at 12:00 night.” 🌙💗",
+      },
+      {
+        title: "🌙 12:00 Night Confession · Resting Safely Inside My Sorry 🫂🌙",
+        message: `🌙 Past 12:00 night, My Sweet Heart 🥹❤️ — if sleep feels far away because you remembered old fights or painful days when my anger hurt you, crawl gently straight into my midnight arms right now 🫂💗. No busy schedule and no excuse makes sharp words okay: from my whole soul, I am truly sorry for hurting the rarest, most loyal girl in this generation 😭❤️‍🩹.\n\nKnow inside your deepest thoughts tonight 🌙❤️: there was NEVER any intention to wound your pure heart. Whenever my temper flared up and left you hurt, my inner heart kept apologizing silently to My Queen because hurting YOU hurts my own soul tenfold ❤️💋.\n\nNever hurt your gentle body or break your soft peace over past words, My lovely Honeyy 👸🌙. Tomorrow brings gentler patience, tighter hugs, and lifelong devotion from the boy who adores only you ❤️❤️.`,
+        affirmation: "“Inside this 12:00 night confession, every old ache is forgiven and held in love.” 🌙❤️‍🩹",
+      },
+    ],
+  },
 ];
 
 const DAY_INTROS = [
   {
     badge: "❤️ Inside My Heart",
-    title: "My Heart — 13 Revolving Universes of Love",
-    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Watch all 13 revolving universes inside my heartbeat — tap any planet or MY HEART at the center to feel braver, never alone, or count down to our special days 🎂💗.",
+    title: "My Heart — 14 Universes of Pure Love",
+    lead: "Step inside my heart, My lovely Honeyy ❤️❤️. Watch all 13 revolving planets + center MY HEART beat together — tap any world to feel braver, never alone, read my soft confession, or count down to our special days 🎂💗.",
   },
   {
     badge: "❤️ Inside My Heart",
     title: "Every Planet Inside Me Loves Only You",
-    lead: "Welcome into my heart universe, My Sweetudi 🥹💗. Each of the 13 revolving universes holds fresh words every 45 minutes — plus your yearly 2 Feb Birthday & 22 Nov MY HEART countdowns ❤️.",
+    lead: "Welcome into my heart universe, My Sweetudi 🥹💗. Each revolving universe holds fresh words every 45 minutes — plus my Confession planet, yearly 2 Feb Birthday, and center MY HEART countdown ❤️.",
   },
   {
     badge: "❤️ Inside My Heart",
     title: "Your Solar System Inside My Heart, My Queen 👸",
-    lead: "Just like Earth revolves steadily around the Sun, all 13 revolving universes inside me circle My Sweet Heart ❤️❤️ — fresh words every 45 minutes so you never feel alone 😍.",
+    lead: "Just like Earth revolves steadily around the Sun, every feeling inside my heart circles My Sweet Heart ❤️❤️ — fresh words every 45 minutes so you never feel alone 😍.",
   },
 ];
 
 const MIDNIGHT_INTROS = [
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
-    title: "My Heart at 12:00 Midnight — 13 Universes Only For You",
-    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and all 13 revolving universes inside my heart turned extra special tonight — tap MY HEART or any planet to feel deeply loved and held close till morning 🥹💗.",
+    title: "My Heart at 12:00 Midnight — 14 Universes Only For You",
+    lead: "It’s 12:00 night, My lovely Honeyy 🌙❤️❤️. Both the theme and every revolving universe inside my heart turned extra special tonight — tap MY HEART or any planet to feel deeply loved and held close till morning 🥹💗.",
   },
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
     title: "Under the 12:00 Midnight Sky Inside My Heart",
-    lead: "Special midnight heart solar system for My Queen 👸🌙❤️. Tap MY HEART at the center or any of the 13 glowing worlds below to feel how madly, loyally, and endlessly this boy loves My Sweetudi tonight 💋💗.",
+    lead: "Special midnight heart solar system for My Queen 👸🌙❤️. Tap MY HEART at the center or any glowing planet below to feel how madly, loyally, and endlessly this boy loves My Sweetudi tonight 💋💗.",
   },
   {
     badge: "🌙❤️ 12:00 Night Heart Universe",
     title: "12:00 Night · Held Deep Inside My Heart",
-    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe across 13 glowing worlds just to wrap you in love and courage ❤️❤️.",
+    lead: "When the whole world goes quiet at 12:00 night, My Sweet Heart 🥹💗, my heart opens its warmest midnight universe across all 14 worlds just to wrap you in love, sorry, and courage ❤️❤️.",
   },
 ];
 

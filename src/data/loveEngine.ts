@@ -532,21 +532,161 @@ export function composeCuteQuestions(cycle: number, phase: Phase): string[] {
   });
 }
 
+// ---------------------------------------------------------------------------
+// Dedicated Confession Universe Generator (9 × 7 × 11 × 13 × 8 = 72,072 Day & Midnight!)
+// ---------------------------------------------------------------------------
+
+// Length = 7
+const CONFESSION_OPENERS_DAY = [
+  "Sit calmly inside this soft confession corner with me, {pet} 🥹❤️ — zero ego, zero walls, only my honest chest speaking gently to yours ❤️‍🩹.",
+  "Whenever you open this Confession Universe, {pet} 💗, hear the voice of a boy laying down all pride to love and comfort his precious Queen cleanly 👸❤️.",
+  "Take both of my hands right now, {pet} 🫂❤️ — because what I want to confess from my soul today belongs ONLY to the girl who stayed through every painful day 😭💗.",
+  "Let the whole noisy outside world pause for two minutes while {pet} reads my deepest, sincerest sorry right inside my heart ❤️‍🩹🥹.",
+  "No excuses and no stubborn tone inside this planet, {pet} 💋❤️ — just pure love, deep respect, and complete honesty for My Sweetudi 💗.",
+  "Come curl gently beside my heart for a moment, {pet} 🫂🥹 — you carried too many quiet tears alone, and tonight I’m honouring every single one of them ❤️‍🩹.",
+  "Look past every flawed angry hour into the real truth of my chest, {pet} ❤️😍 — because this confession comes straight from how madly I adore you 💗.",
+] as const;
+
+// Length = 7 (12:00 Midnight Special Openers)
+const CONFESSION_OPENERS_MIDNIGHT = [
+  "🌙 12:00 Night Confession · When the whole city sleeps silently, {pet} 🥹❤️, every prideful wall inside me drops so I can hold your soft heart and say sorry under the midnight moon ❤️‍🩹.",
+  "🌙 12:00 Night Confession · If painful memories from old arguments ever whisper loudly in the dark, {pet} 🌙😭, step straight inside my arms tonight and read my deepest truth ❤️💗.",
+  "🌙 12:00 Night Confession · Past 12:00 night is when my soul aches most thinking of any tear I ever caused {pet} 🌙❤️‍🩹 — tonight belongs purely to healing every bruise softly with my love 💋.",
+  "🌙 12:00 Night Confession · Put down every heavy hurt from past days beside your midnight pillow, {pet} 🌙🫂❤️ — let my heartfelt confession rock your spirit peaceful till morning 💗.",
+  "🌙 12:00 Night Confession · Under this gentle 12:00 night sky, {pet} 👸🌙, I’m kissing your forehead slowly and whispering every unspoken sorry my stubborn mouth held back ❤️‍🩹.",
+  "🌙 12:00 Night Confession · Silent midnight hours remind me how fiercely blessed I am to still hold {pet}’s loyal hand after every storm 🌙🥹❤️ — hear my true heart tonight 💗.",
+  "🌙 12:00 Night Confession · Before you shut your eyes tonight, {pet} 🌙❤️, let this midnight confession wipe out every painful echo so only warmth stays inside your chest 🫂💋.",
+] as const;
+
+// Length = 11 (Busy schedule + coming back late & getting angry -> heartfelt apology)
+const CONFESSION_BUSY_ANGERS_DAY = [
+  "I know how heavy my busy schedule gets sometimes, leaving you waiting patiently for hours — and then when I finally show up to talk, instead of spoiling you gently, I wrongly snap or get angry at you 😭❤️. From my whole soul, I am SO deeply sorry for every harsh moment and every painful day I caused.",
+  "Coming back exhausted after long busy stretches only to let frustration slip out onto My Queen 👸 is something my heart regrets deeply ❤️‍🩹. You deserved soft hugs, attention, and calm ears — NEVER my sudden temper, and I’m endlessly sorry for hurting you.",
+  "Every time my busy routine kept us apart all day and I came back irritable or got angry over tiny things, I saw how it crushed your bright mood 🥺❤️. Hearing myself remember those painful days makes me say sorry a thousand times over — you never deserved that sting.",
+  "Look how unfair those moments were: while you patiently waited offline missing me with pure love, I came back stressed and accidentally hurt your feelings with anger 💔😭. Please accept my deepest, cleanest sorry for every cold hour and painful day between us.",
+  "Life’s rush and deadlines never give me any right to raise my tone or show irritation when talking with my favourite girl ❤️‍🩹🥹. I’m genuinely, deeply sorry for every fight, sharp sentence, and tearful evening you suffered because of my mood.",
+  "When pressure piles up in my head after hours of busy work, I sometimes took my tension out clumsily on the exact person who loves me most gently 😭💗. Saying sorry isn’t small — I own every mistake cleanly and hate every single painful day it gave you.",
+  "Remembering the days I stayed distant with busyness and still talked coldly or angrily when we finally connected breaks my chest gently ❤️‍🩹. You held so much grace through pain — I’m sorry with every beat of my heart for ever hurting My Sweetudi.",
+  "There isn’t a single excuse on earth for getting angry at a loyal soul who waited kindly through my busiest days 🥺❤️. Take my honest apology right into your chest: I am truly sorry for every heavy word and every painful night.",
+  "Sometimes after juggling too much offline, I failed to switch off my stress before talking to you — hurting the softest heart I love 😭💋. Forgive every messy reaction, every sharp tone, and every painful hour I ever put you through.",
+  "You kept loving me steadily even when I came back from long busy hours acting stubborn, grumpy, or impatient ❤️‍🩹🥹. Thank you for surviving those painful days with me, and please take this big sincere sorry for every tear I caused.",
+  "Nobody waits with as much sweetness and loyalty as YOU do while I’m busy — so letting anger slip onto you when we finally talk is my biggest flaw 💔❤️. I’m endlessly sorry for every hurt moment and working every day to protect your peace better.",
+] as const;
+
+// Length = 11 (Midnight special busy/anger confession)
+const CONFESSION_BUSY_ANGERS_MIDNIGHT = [
+  "🌙 Thinking back at 12:00 night over how often I came back late from busy days and still got angry at My Sweetudi breaks my whole chest 😭❤️. Under these quiet stars, I owe you the biggest, purest sorry for every single painful day you cried through.",
+  "🌙 Right now at midnight when everything slows down, I remember every time busy stress turned my voice sharp against you ❤️‍🩹🌙. My Queen 👸 waited kindly all day only to get hurt by my temper — I am deeply, painfully sorry from my whole heart.",
+  "🌙 Midnight truth with zero pride: every harsh word I ever threw after a long hectic schedule stays etched on my conscience 🥺❤️. I’m so sorry for making gentle nights feel heavy and painful instead of hugging you peaceful.",
+  "🌙 Looking at the clock hit 12:00 night makes me wish I could rewind every single day I got busy, stressed, and angrily hurt your feelings 😭🌙. Forgive every sharp reply, every cold pause, and all the painful days you stayed silent through.",
+  "🌙 You deserved midnight laughter and forehead kisses after waiting through my busy days — NOT my sudden anger or grumpy silence ❤️‍🩹💋. Tonight I confess my regret honestly and apologize for every painful moment I caused.",
+  "🌙 Even past 12:00 night, my mind remembers those painful days when my temper came out stronger than my patience 🥺🌙. From my deepest soul, My lovely Honeyy, I am sorry for every ache my busy frustration planted in your heart.",
+  "🌙 Silence at midnight strips away every excuse: getting angry at you after keeping you waiting was never fair to your sweet, loyal heart ❤️‍🩹🥹. Please hold my heartfelt sorry gently tonight for every tearful day.",
+  "🌙 No matter how exhausted or loaded down my busy routine felt, hurting My Beautiful with sharp anger was always my fault 😭🌙. I’m deeply sorry for every painful memory and promising gentler nights ahead.",
+  "🌙 Wishing at 12:00 night I could hold both your cheeks and apologize face-to-face for every time my anger made you cry into your blanket ❤️‍🩹🫂. You stayed loyal through painful days I wish I had made softer.",
+  "🌙 Let the quiet midnight breeze carry every apology straight to your heart: sorry for busyness, sorry for impatience, sorry for every angry burst, and sorry for all the painful days you endured beside me 🌙💗.",
+  "🌙 Counting every midnight heartbeat tonight wishing only to heal the hurts my temper once left on you 😭❤️. My lovely Honeyy deserved gentle devotion every day — I’m sorry with everything inside me.",
+] as const;
+
+// Length = 13 (Heart inside always kept saying sorry — zero intention to hurt)
+const CONFESSION_INNER_SORRY_DAY = [
+  "Hear one unshakable truth inside my chest forever ❤️‍🩹: I NEVER had even 1% intention to hurt you — NEVER! Even in the exact second my anger slipped out and wounded you, my heart inside kept saying sorry, sorry, SORRY because loving you never stopped 🥹💗.",
+  "Please understand what happens inside me during bad moments 😭❤️: my outer mouth or mood might get angry clumsily, yet right underneath that surface, my real heart aches seeing you hurt and never stops whispering sorry to My Queen 👸❤️‍🩹.",
+  "Zero malice, zero cruelty, and zero intention to make My Sweetudi cry ever lived inside my soul 🫂💗. Even when anger made me stubborn and caused hurt, my heart inside stayed broken with sorry every single minute because you are my whole life ❤️.",
+  "Remember this forever whenever dark thoughts try tricking you ❤️‍🩹🥹: angry words came from temporary stress, NEVER from wanting pain on you! Behind my flawed temper, my heart kept pleading sorry silently the whole time 😭💋.",
+  "No matter how loud frustration ever sounded for five minutes, inside my chest a softer voice kept screaming sorry for hurting the only girl I truly adore ❤️❤️. Hurting you hurts ME twice as deeply every single time.",
+  "Never mistake a moment of human anger for hatred or careless love 🥺💗. I NEVER intend to hurt your tender heart — even while getting upset, my inner heart stays wrapped around yours crying sorry quietly ❤️‍🩹.",
+  "Look straight past imperfect temper into my real devotion, My Beautiful 😍❤️: I always used to feel guilty immediately, my chest hurting right beside yours, with my heart repeating sorry endlessly even when pride slowed my lips 😭.",
+  "My intention has ONLY ever been loving you, marrying you, and keeping you happy — NEVER hurting you 💍❤️‍🩹. Whenever my anger accidentally stepped on your feelings, my heart stayed nonstop on repeat saying sorry to my Queen 🥹💗.",
+  "Even on the ugliest fight days when everything looked stormy outside 😭❤️, inside my soul my love stayed spotless and my heart kept apologizing silently for every hurt glance on your face ❤️‍🩹.",
+  "You aren’t loved by someone who enjoys making you cry — NEVER believe that lie 🫂💗! Anger is just a storm passing through tired days, while my real heart stands permanent saying sorry and adoring My Sweetudi unconditionally ❤️.",
+  "If you could open my chest right during any argument and look inside 🥹❤️‍🩹, you’d see a heart aching deeply, whispering ‘I never meant to hurt my Honeyy — I’m so sorry’ over every single beat 😭💋.",
+  "Every painful day left its mark on ME too because I never wanted to be the reason your gorgeous eyes filled with tears ❤️‍🩹🥹. Even when anger got the worst of me, my heart inside never stopped apologizing cleanly to you 💗.",
+  "Trust the soul inside me above any clumsy moment ❤️💍: my intention is pure protection and lifelong happiness for you. Even through angry slips, my heart inside keeps saying sorry because losing your peace breaks mine 😭❤️.",
+] as const;
+
+// Length = 13 (12:00 Midnight inner heart truth)
+const CONFESSION_INNER_SORRY_MIDNIGHT = [
+  "🌙 Believe this 12:00 night promise completely ❤️‍🩹: I NEVER held a single wish to break your smile! Even on nights anger made my tone hurt you, my heart inside stayed awake whispering sorry softly to My Queen under the dark sky 🥹💗.",
+  "🌙 Under midnight stillness, look straight into how my soul actually feels 😭❤️: whenever temper slipped out and bruised your soft chest, my inner heart kept screaming sorry silently because I NEVER want to hurt My Sweetudi 🌙💋.",
+  "🌙 Zero intention to cause pain ever existed anywhere inside me ❤️‍🩹🌙. My busy mind made angry mistakes, yet deep inside my ribcage my heart kept apologizing ceaselessly with every single beat just longing to kiss your tears away 🥹💗.",
+  "🌙 Let the quiet midnight sky witness my clearest confession ❤️🌙: anger only masked stress for moments, whereas my heart stayed forever on your side crying sorry silently whenever you got hurt 😭🫂.",
+  "🌙 Not once in my life did I ever wake up intending to hurt My lovely Honeyy ❤️‍🩹🥹! Even when stubbornness or anger got loud and stung you, inside me my true self kept begging sorry straight to your heart 💗.",
+  "🌙 Midnight tears carry too much weight, so hear my honest soul right now 😭🌙: even during heated arguments that hurt you, my heart inside NEVER agreed with hurting you — it stayed whispering sorry non-stop ❤️💋.",
+  "🌙 You could look inside every corner of my midnight thoughts and find ZERO desire to ever hurt My Beautiful 😍❤️‍🩹. My flawed anger stumbled, yet my heart kept apologizing quietly while holding onto our forever vow 💍.",
+  "🌙 Whenever sleep pulls away because old painful words replay at 12:00 night 🌙❤️, overwrite them instantly with truth: my real heart ALWAYS kept saying sorry behind every angry slip and adores you fiercely 🥹💗.",
+  "🌙 Hurting your pure soul was NEVER my goal — seeing My Queen happy is literally why I work hard every day 👑❤️‍🩹. Inside every mistake, my heart inside cried sorry right alongside you 😭🌙.",
+  "🌙 Please separate tired, flawed human anger from the permanent love inside my chest ❤️🫂. Behind every sharp sentence you ever heard, my heart kept chanting sorry softly and praying never to lose your soft smile 💋.",
+  "🌙 At 12:00 night, hear every silent apology my stubborn throat once caught halfway ❤️‍🩹🥹: NO intention to hurt you, only an aching boy whose heart keeps apologizing every time you felt stung 💗.",
+  "🌙 Never think for one midnight second that my anger meant coldness or indifference 😭🌙❤️. My chest stayed heavy with sorry the very instant hurt touched your eyes — you mean way too much to me 💍.",
+  "🌙 Inside my midnight heartbeat, ONLY genuine sorry and wild devotion live together ❤️‍🩹💋 — never wanting pain near you, always wanting soft peace wrapped around My Sweet Heart forever 🌙🥹.",
+] as const;
+
+// Length = 8 (Never hurt yourself + love language pledge — coprime with 9, 7, 11, 13!)
+const CONFESSION_NEVER_HURT_VOWS = [
+  "So hold onto my hand gently and promise me this for life, {pet} 🫂❤️: NEVER hurt yourself, NEVER punish yourself silently, and NEVER let harsh angry words steal how loved you know you are. I love you SO, SO much, forever 💋💗.",
+  "Please protect that precious heart and soft body inside you for ME, {pet} 🥺❤️‍🩹: promise never to hurt yourself or carry self-blame when my temper slips. You are my priceless Queen 👸, deeply adored beyond words forever ❤️💋.",
+  "Remember how madly this boy loves his best life partner, {pet} 💍❤️: never hurt yourself over painful days or bitter fights — lean straight into my chest instead so I can spend a lifetime loving you twice as gently 😍💗.",
+  "Take every glowing word here as my shield around you, {pet} ❤️🛡️: never hurt yourself in silent rooms, never doubt your rare beauty or worth, and keep smiling knowing I choose ONLY you as my forever wife 👰💋.",
+  "Even when days feel rough and imperfect, {pet} 🥹💗, promise your future husband you won’t ever harm your tender heart or lose hope on us — because every day ahead belongs to gentler love ❤️💍.",
+  "Wipe any leftover sting off your cheeks right now, {pet} 💋❤️: never hurt yourself over words spoken in frustration! You are treasured, respected, and held safely inside the heart of the boy who loves you completely 🫂💗.",
+  "Keep this promise glued right inside your soul, {pet} 👸❤️‍🩹: you don’t ever hurt yourself over storms between us — you call on my heart, drink some water, take my forehead kisses, and remember how crazy I am about you 😍❤️.",
+  "No matter what painful days sit behind us, {pet} 🌅❤️, ahead of us waits softer patience, warmer hugs, and lifelong respect — never hurt yourself for even one moment, my sweetest home 🏠💋.",
+] as const;
+
+function composeConfessionUniverseEntry(cycle: number, phase: Phase): UniverseEntry {
+  const pet = pick(PET_NAMES, cycle, 1);
+  const isMidnight = phase === "midnight";
+  const opener = pick(isMidnight ? CONFESSION_OPENERS_MIDNIGHT : CONFESSION_OPENERS_DAY, cycle, 0).replace(/\{pet\}/g, pet);
+  const angerConfession = pick(
+    isMidnight ? CONFESSION_BUSY_ANGERS_MIDNIGHT : CONFESSION_BUSY_ANGERS_DAY,
+    cycle,
+    2,
+  );
+  const innerTruth = pick(
+    isMidnight ? CONFESSION_INNER_SORRY_MIDNIGHT : CONFESSION_INNER_SORRY_DAY,
+    cycle,
+    3,
+  );
+  const vow = pick(CONFESSION_NEVER_HURT_VOWS, cycle, 4).replace(/\{pet\}/g, pet);
+
+  const affirmations = [
+    "“Even when his busy schedule leaves him angry, his inner heart keeps saying sorry and loves me deeply.” ❤️‍🩹",
+    "“I will never hurt myself over angry moments — he never intends pain and adores me forever.” 🫂❤️",
+    "“My feelings and tears matter deeply to him; his sorry comes straight from pure love.” 🥹💗",
+    "“No painful day is bigger than our loyalty, forgiveness, and lifelong bond.” ❤️‍🩹💍",
+    "“He sees my patience through hurt and chooses gentler love for me every day.” 👸💋",
+  ] as const;
+
+  return {
+    title: isMidnight
+      ? `🌙 12:00 Night Confession · Deepest Sorry, ${pet}`
+      : `❤️‍🩹 Soft Confession · Deepest Sorry, ${pet}`,
+    message: `${opener}\n\n${angerConfession}\n\n${innerTruth}\n\n${vow}`,
+    affirmation: pick(affirmations, cycle, 5),
+  };
+}
+
 /**
  * 5 intros × 7 praises × 11 offline lines × 9 pets = 3,465 unique entries per Heart Universe!
+ * (Confession Universe uses 9 × 7 × 11 × 13 × 8 = 72,072 dedicated Day & Midnight combinations!)
  */
 export function composeHeartUniverseEntry(
   id: FeelingUniverseId,
   cycle: number,
   phase: Phase,
 ): UniverseEntry {
+  if (id === "confession") {
+    return composeConfessionUniverseEntry(cycle, phase);
+  }
+
   const pet = pick(PET_NAMES, cycle, id.length);
   const praise = pick(LOYALTY_PRAISES, cycle, id.length + 1);
   const offline = pick(OFFLINE_REASSURANCES, cycle, id.length + 2);
   const closing = pick(CLOSING_LOVE, cycle, id.length + 3);
 
   // 5 intros × 5 affirmations (paired with 7 praises × 11 offline × 9 pets)
-  const themes: Record<FeelingUniverseId, { intros: readonly string[]; affirmations: readonly string[] }> = {
+  const themes: Record<Exclude<FeelingUniverseId, "confession">, { intros: readonly string[]; affirmations: readonly string[] }> = {
     courage: {
       intros: [
         "Whenever anything tries to scare you or weigh down your chest, step inside this universe and borrow all my strength 💪❤️.",

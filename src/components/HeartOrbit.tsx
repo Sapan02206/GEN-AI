@@ -99,6 +99,12 @@ const PLANET_TEXTURES: Record<
     moon: { dur: "5.4s", dist: "clamp(24px, 4.1vw, 39px)", tint: "#ffe6a3" },
     scale: 1.14,
   },
+  confession: {
+    glow: "rgba(255, 130, 170, 0.74)",
+    band: "radial-gradient(circle at 38% 36%, rgba(255,220,235,0.5), transparent 46%), repeating-linear-gradient(-14deg, rgba(255,195,215,0.22) 0 3px, transparent 3px 7px)",
+    moon: { dur: "6.1s", dist: "clamp(23px, 3.9vw, 38px)", tint: "#ffd6e6" },
+    scale: 1.1,
+  },
 };
 
 export function HeartOrbit({ universes, isMidnight, onSelect, onSunTap, sunTapHint }: Props) {
@@ -285,9 +291,10 @@ export function HeartOrbit({ universes, isMidnight, onSelect, onSunTap, sunTapHi
           </span>
         </button>
 
-        {/* 6 Concentric Revolving Orbits (All 12 Feeling Universes — 2 per Orbit) */}
+        {/* 6 Concentric Revolving Orbits (All 13 Revolving Planets across Rings) */}
         {RINGS.map((ring, rIdx) => {
-          const pair = universes.slice(rIdx * 2, rIdx * 2 + 2);
+          const isLastRing = rIdx === RINGS.length - 1;
+          const ringUniverses = isLastRing ? universes.slice(rIdx * 2) : universes.slice(rIdx * 2, rIdx * 2 + 2);
           const half = ring.diameterPct / 2;
           return (
             <div
@@ -304,8 +311,8 @@ export function HeartOrbit({ universes, isMidnight, onSelect, onSunTap, sunTapHi
                 zIndex: 10 + (RINGS.length - rIdx),
               }}
             >
-              {pair.map((planet, pIdx) => {
-                const deg = ring.startDeg + pIdx * 180;
+              {ringUniverses.map((planet, pIdx) => {
+                const deg = ring.startDeg + (pIdx * 360) / Math.max(1, ringUniverses.length);
                 const rad = (deg * Math.PI) / 180;
                 const leftPct = 50 + 50 * Math.sin(rad);
                 const topPct = 50 - 50 * Math.cos(rad);
