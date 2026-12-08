@@ -265,8 +265,8 @@ export function HeartOrbit({ universes, isMidnight, onSelect, onSunTap, sunTapHi
         <button
           type="button"
           onClick={onSunTap}
-          title="Tap My Heart 5 times to unlock our secret vault"
-          aria-label="My Heart center star — tap 5 times to unlock secret vault"
+          title="Open MY HEART — Our 22 Nov Universe"
+          aria-label="Open MY HEART — Our 22 Nov Universe"
           className="pointer-events-auto absolute left-1/2 top-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center justify-center rounded-full transition-transform hover:scale-105 active:scale-95 focus-visible:outline-none"
           style={{
             width: "clamp(58px, 10.5vw, 88px)",
@@ -409,7 +409,7 @@ export function HeartOrbit({ universes, isMidnight, onSelect, onSunTap, sunTapHi
       <p className="text-center text-xs text-muted">
         {sunTapHint
           ? sunTapHint
-          : "Hover or hold to pause the orbit · tap any revolving planet (or pick below) to explore · psst: tap MY HEART 5 times for a secret"}
+          : "Hover or hold to pause the orbit · tap MY HEART at the center or any revolving planet below to open"}
       </p>
 
       {/* Quick Planet Directory */}

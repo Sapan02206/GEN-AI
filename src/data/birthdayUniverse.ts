@@ -137,7 +137,85 @@ export const BIRTHDAY_THEMES: readonly BirthdayTheme[] = [
     confettiColors: ["#ffe099", "#ff8fb8", "#ffffff", "#ffc49e", "#f7b5ff"],
     celebrationIcon: "🌸🎂",
   },
-]; // Length = 7 (coprime with 5, 8, 9, 11)
+  {
+    id: "emerald-queen-radiance",
+    name: "Emerald Crown & Rose Dew",
+    background:
+      "radial-gradient(120% 90% at 25% 0%, rgba(110, 235, 185, 0.26), transparent 60%), radial-gradient(110% 80% at 85% 95%, rgba(255, 130, 175, 0.28), transparent 60%), linear-gradient(155deg, rgba(12, 34, 32, 0.96), rgba(44, 18, 42, 0.94))",
+    borderColor: "rgba(145, 235, 195, 0.44)",
+    accentBg: "rgba(130, 230, 185, 0.16)",
+    accentColor: "#b8f7dc",
+    textColor: "#f2fff8",
+    glowShadow: "0 24px 70px -16px rgba(120, 225, 180, 0.42)",
+    confettiColors: ["#9ef5cf", "#ff8fb8", "#fff0be", "#b5e8ff", "#ffffff"],
+    celebrationIcon: "💚🎂",
+  },
+  {
+    id: "ruby-velvet-celebration",
+    name: "Ruby Silk & Starlight Spark",
+    background:
+      "radial-gradient(120% 90% at 70% 0%, rgba(255, 110, 135, 0.34), transparent 58%), radial-gradient(100% 80% at 20% 100%, rgba(255, 195, 120, 0.28), transparent 60%), linear-gradient(155deg, rgba(58, 10, 26, 0.96), rgba(84, 16, 40, 0.94))",
+    borderColor: "rgba(255, 145, 165, 0.48)",
+    accentBg: "rgba(255, 125, 145, 0.2)",
+    accentColor: "#ffc2ce",
+    textColor: "#fff2f5",
+    glowShadow: "0 24px 70px -16px rgba(255, 105, 135, 0.46)",
+    confettiColors: ["#ff7894", "#ffd98c", "#ffffff", "#ffb5d8", "#ffe6c4"],
+    celebrationIcon: "🍒🎂",
+  },
+  {
+    id: "plum-nectar-wish",
+    name: "Plum Nectar & Golden Halo",
+    background:
+      "radial-gradient(120% 90% at 30% 0%, rgba(220, 130, 255, 0.3), transparent 58%), radial-gradient(110% 80% at 85% 95%, rgba(255, 190, 115, 0.28), transparent 60%), linear-gradient(155deg, rgba(38, 12, 48, 0.96), rgba(62, 16, 56, 0.94))",
+    borderColor: "rgba(225, 165, 255, 0.46)",
+    accentBg: "rgba(215, 150, 255, 0.18)",
+    accentColor: "#ecc4ff",
+    textColor: "#fcf4ff",
+    glowShadow: "0 24px 70px -16px rgba(210, 140, 255, 0.44)",
+    confettiColors: ["#e2a8ff", "#ffd18c", "#ff85b8", "#ffffff", "#b8e6ff"],
+    celebrationIcon: "🔮🎂",
+  },
+  {
+    id: "coral-pearl-sunrise",
+    name: "Coral Pearl & Blush Dawn",
+    background:
+      "radial-gradient(120% 90% at 60% 0%, rgba(255, 145, 145, 0.34), transparent 58%), radial-gradient(110% 80% at 15% 95%, rgba(255, 215, 175, 0.26), transparent 60%), linear-gradient(155deg, rgba(56, 18, 34, 0.96), rgba(78, 28, 46, 0.94))",
+    borderColor: "rgba(255, 170, 170, 0.46)",
+    accentBg: "rgba(255, 155, 155, 0.18)",
+    accentColor: "#ffd0cf",
+    textColor: "#fff4f3",
+    glowShadow: "0 24px 70px -16px rgba(255, 140, 145, 0.44)",
+    confettiColors: ["#ff9999", "#ffe3b8", "#ffffff", "#ff85bd", "#ffd6f0"],
+    celebrationIcon: "🐚🎂",
+  },
+  {
+    id: "amethyst-flame-crown",
+    name: "Amethyst Flame & Warm Gold",
+    background:
+      "radial-gradient(120% 90% at 45% 0%, rgba(165, 130, 255, 0.32), transparent 58%), radial-gradient(100% 80% at 85% 95%, rgba(255, 185, 110, 0.26), transparent 60%), linear-gradient(155deg, rgba(26, 12, 52, 0.96), rgba(54, 18, 60, 0.94))",
+    borderColor: "rgba(195, 175, 255, 0.46)",
+    accentBg: "rgba(185, 155, 255, 0.18)",
+    accentColor: "#dfd0ff",
+    textColor: "#f7f4ff",
+    glowShadow: "0 24px 70px -16px rgba(175, 145, 255, 0.44)",
+    confettiColors: ["#c4adff", "#ffd188", "#ff8dc0", "#ffffff", "#9ce8ff"],
+    celebrationIcon: "🎆🎂",
+  },
+  {
+    id: "lotus-moon-elegance",
+    name: "Lotus Petal & Silver Moon",
+    background:
+      "radial-gradient(120% 90% at 25% 0%, rgba(255, 155, 210, 0.32), transparent 58%), radial-gradient(110% 80% at 80% 100%, rgba(175, 215, 255, 0.26), transparent 60%), linear-gradient(155deg, rgba(36, 12, 42, 0.96), rgba(58, 22, 54, 0.94))",
+    borderColor: "rgba(255, 180, 225, 0.46)",
+    accentBg: "rgba(255, 165, 215, 0.18)",
+    accentColor: "#ffcce9",
+    textColor: "#fff4fa",
+    glowShadow: "0 24px 70px -16px rgba(240, 145, 205, 0.44)",
+    confettiColors: ["#ffa6dc", "#c4e4ff", "#ffe8b0", "#ffffff", "#dcbaff"],
+    celebrationIcon: "🪷🎂",
+  },
+]; // Length = 13 (coprime with 5, 8, 9, 11)
 
 function pickYear<T>(pool: readonly T[], idx: number, salt = 0): T {
   const n = pool.length;

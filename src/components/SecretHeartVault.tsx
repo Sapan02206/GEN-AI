@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { KeyRound, Lock, Unlock } from "lucide-react";
-import { useMemo, useState, type FormEvent } from "react";
+import { Heart, KeyRound, Lock, Unlock } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { getSecretVaultContent } from "../data/addonsLove";
 import type { Phase } from "../logic/time";
 import { playSound, pulseHaptic } from "../sound";
@@ -9,25 +9,52 @@ import { usePersistent, vaultUnlockedStore } from "../state";
 interface Props {
   cycle: number;
   phase: Phase;
-  sunTaps: number;
-  onResetTaps: () => void;
 }
 
 const VALID_CODES = new Set(["1430", "1200", "0000", "love"]);
 
 /**
- * Secret Heart-Lock Vault hidden inside My Heart:
- * Opens either when she taps the central "MY HEART" sun 5 times OR enters our secret heart word ("love" / 1430).
+ * Secret Heart-Lock Vault inside Heartbeat & Vault:
+ * Opens either when she holds the lock heart button for 1.5s OR enters our secret word ("love" / "1430").
  * Holds deepest private marriage vows & unguarded confessions rotating every 45 mins + midnight special.
  */
-export function SecretHeartVault({ cycle, phase, sunTaps, onResetTaps }: Props) {
+export function SecretHeartVault({ cycle, phase }: Props) {
   const isMidnight = phase === "midnight";
   const [unlocked, setUnlocked] = usePersistent(vaultUnlockedStore);
   const [code, setCode] = useState("");
   const [err, setErr] = useState("");
+  const [holdPct, setHoldPct] = useState(0);
+  const holdTimerRef = useRef<number | null>(null);
 
-  const isOpen = unlocked || sunTaps >= 5;
+  const isOpen = unlocked;
   const content = useMemo(() => getSecretVaultContent(cycle, phase), [cycle, phase]);
+
+  const stopHold = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearInterval(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+    setHoldPct(0);
+  };
+
+  useEffect(() => () => stopHold(), []);
+
+  const startHold = () => {
+    if (isOpen || holdTimerRef.current !== null) return;
+    const start = Date.now();
+    const dur = 1400;
+    holdTimerRef.current = window.setInterval(() => {
+      const pct = Math.min(100, ((Date.now() - start) / dur) * 100);
+      setHoldPct(pct);
+      if (pct >= 100) {
+        stopHold();
+        setUnlocked(true);
+        setErr("");
+        playSound("reveal");
+        pulseHaptic([80, 90, 140]);
+      }
+    }, 40);
+  };
 
   const tryUnlock = (e: FormEvent) => {
     e.preventDefault();
@@ -39,7 +66,7 @@ export function SecretHeartVault({ cycle, phase, sunTaps, onResetTaps }: Props) 
       playSound("reveal");
       pulseHaptic([80, 90, 140]);
     } else {
-      setErr("Psst — try tapping MY HEART in the solar system 5 times, or type “love” or “1430”.");
+      setErr("Psst — type “love” or “1430”, or press & hold the heart lock button below.");
     }
   };
 
@@ -69,9 +96,37 @@ export function SecretHeartVault({ cycle, phase, sunTaps, onResetTaps }: Props) 
             </p>
             <h2 className="heading text-[1.7rem] leading-tight">A private corner for only our eyes 🔐❤️</h2>
             <p className="mx-auto mt-1.5 max-w-md text-xs opacity-80">
-              Tap the glowing <strong>MY HEART</strong> sun at the center of our universe 5 times
-              {sunTaps > 0 ? ` (${sunTaps}/5 tapped!)` : ""}, or enter our secret word below to unlock my deepest vows.
+              Press &amp; hold the heart key below for 1.5 seconds, or enter our secret word to unlock my deepest vows.
             </p>
+
+            <div className="mt-4 flex justify-center">
+              <button
+                type="button"
+                onPointerDown={startHold}
+                onPointerUp={stopHold}
+                onPointerLeave={stopHold}
+                onPointerCancel={stopHold}
+                className="relative inline-flex items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-xs font-semibold transition-transform active:scale-95"
+                style={{
+                  background: isMidnight ? "rgba(255, 107, 152, 0.22)" : "rgba(230, 92, 135, 0.14)",
+                  border: isMidnight ? "1px solid rgba(255, 135, 180, 0.45)" : "1px solid rgba(230, 92, 135, 0.35)",
+                  color: isMidnight ? "#ffd9e8" : "#8c1d46",
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0"
+                  style={{
+                    width: `${holdPct}%`,
+                    background: isMidnight ? "rgba(255, 107, 152, 0.4)" : "rgba(230, 92, 135, 0.28)",
+                  }}
+                />
+                <Heart size={14} className="relative z-10" aria-hidden="true" />
+                <span className="relative z-10">
+                  {holdPct > 0 ? `Unlocking… ${Math.round(holdPct)}%` : "Press & hold to unlock"}
+                </span>
+              </button>
+            </div>
 
             <form onSubmit={tryUnlock} className="mx-auto mt-4 flex max-w-sm gap-2">
               <input
@@ -111,7 +166,6 @@ export function SecretHeartVault({ cycle, phase, sunTaps, onResetTaps }: Props) 
                 className="text-xs underline-offset-2 opacity-75 hover:underline"
                 onClick={() => {
                   setUnlocked(false);
-                  onResetTaps();
                 }}
               >
                 Lock vault again

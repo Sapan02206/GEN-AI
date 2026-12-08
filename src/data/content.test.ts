@@ -7,6 +7,7 @@ import { getStoryForMoment, midnightStoryEditions, storyEditions } from "../conf
 import { feelingUniverses, getHeartUniverseForMoment } from "./heartUniverse";
 import { composeGreeting, composeHomeTagline, composeOverflowMarriageLetter } from "./loveEngine";
 import { getBirthdayUniverseState } from "./birthdayUniverse";
+import { getAnniversaryUniverseState } from "./anniversaryUniverse";
 import { DAY_CREATIVE_COUNT, getCreativeMomentExperience, MIDNIGHT_CREATIVE_COUNT } from "./creativeCatalog";
 import { DAY_STORY_COUNT, MIDNIGHT_STORY_COUNT } from "./storyLibrary";
 import {
@@ -322,16 +323,64 @@ describe("content library", () => {
 
     const themesSeen = new Set<string>();
     const lettersSeen = new Set<string>();
-    for (let y = 2027; y <= 2033; y++) {
+    for (let y = 2027; y <= 2076; y++) {
       const b = getBirthdayUniverseState(new Date(y, 1, 2, 12, 0, 0));
       expect(b.isUnlocked).toBe(true);
       const fullText = `${b.edition.letterTitle} ${b.edition.letterParagraphs.join(" ")}`;
       expect(fullText).not.toMatch(/anniversary/i);
-      themesSeen.add(b.edition.theme.id);
+      if (y < 2040) themesSeen.add(b.edition.theme.id);
       lettersSeen.add(fullText);
     }
-    expect(themesSeen.size).toBe(7);
-    expect(lettersSeen.size).toBe(7);
+    expect(themesSeen.size).toBe(13);
+    expect(lettersSeen.size).toBe(50);
+  });
+
+  it("handles the 22 Nov Anniversary Universe boundaries, 2nd/3rd year milestone, and 50 non-repeating yearly themes/letters", () => {
+    const dec2026 = getAnniversaryUniverseState(new Date(2026, 11, 8, 14, 0, 0));
+    expect(dec2026.isUnlocked).toBe(false);
+    expect(dec2026.targetYear).toBe(2027);
+    expect(dec2026.relationshipYear).toBe(2);
+    expect(dec2026.ordinalYear).toBe("2nd");
+    expect(dec2026.countdown.days).toBeGreaterThan(300);
+    expect(dec2026.lockedMessage).not.toMatch(/overflow|animation|celebration|big love letter/i);
+
+    const beforeMid = getAnniversaryUniverseState(new Date(2027, 10, 21, 23, 59, 59));
+    expect(beforeMid.isUnlocked).toBe(false);
+    expect(beforeMid.targetYear).toBe(2027);
+    expect(beforeMid.countdown).toMatchObject({ days: 0, hours: 0, minutes: 0, seconds: 1 });
+
+    const a2027Start = getAnniversaryUniverseState(new Date(2027, 10, 22, 0, 0, 0));
+    expect(a2027Start.isUnlocked).toBe(true);
+    expect(a2027Start.edition.year).toBe(2027);
+    expect(a2027Start.edition.relationshipYear).toBe(2);
+    expect(a2027Start.edition.ordinalYear).toBe("2nd");
+
+    const a2027End = getAnniversaryUniverseState(new Date(2027, 10, 22, 23, 59, 59));
+    expect(a2027End.isUnlocked).toBe(true);
+
+    const relocked = getAnniversaryUniverseState(new Date(2027, 10, 23, 0, 0, 0));
+    expect(relocked.isUnlocked).toBe(false);
+    expect(relocked.targetYear).toBe(2028);
+    expect(relocked.relationshipYear).toBe(3);
+    expect(relocked.ordinalYear).toBe("3rd");
+
+    const a2028Start = getAnniversaryUniverseState(new Date(2028, 10, 22, 0, 0, 0));
+    expect(a2028Start.isUnlocked).toBe(true);
+    expect(a2028Start.edition.relationshipYear).toBe(3);
+    expect(a2028Start.edition.ordinalYear).toBe("3rd");
+
+    const themesSeen = new Set<string>();
+    const lettersSeen = new Set<string>();
+    for (let y = 2027; y <= 2076; y++) {
+      const a = getAnniversaryUniverseState(new Date(y, 10, 22, 12, 0, 0));
+      expect(a.isUnlocked).toBe(true);
+      expect(a.edition.relationshipYear).toBe(y - 2025);
+      const fullText = `${a.edition.letterTitle} ${a.edition.letterParagraphs.join(" ")}`;
+      if (y < 2040) themesSeen.add(a.edition.theme.id);
+      lettersSeen.add(fullText);
+    }
+    expect(themesSeen.size).toBe(13);
+    expect(lettersSeen.size).toBe(50);
   });
 
   it("provides 50+ distinct creative themes/activities for day and midnight, with 500+ non-repeating messages", () => {

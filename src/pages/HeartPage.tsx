@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Heart, HeartHandshake, Lock, Moon, Orbit, Sparkles } from "lucide-react";
 import { useMemo, useState } from "react";
+import { AnniversaryUniverseView } from "../components/AnniversaryUniverseView";
 import { BirthdayUniverseView } from "../components/BirthdayUniverseView";
 import { CreativeExperienceCard } from "../components/CreativeExperienceCard";
 import { HeartbeatHold } from "../components/HeartbeatHold";
@@ -10,7 +11,6 @@ import { SecretHeartVault } from "../components/SecretHeartVault";
 import { getHeartUniverseForMoment, type FeelingUniverseId } from "../data/heartUniverse";
 import type { Phase } from "../logic/time";
 import { playSound, pulseHaptic } from "../sound";
-import { usePersistent, vaultUnlockedStore } from "../state";
 import type { Route } from "../types";
 
 interface Props {
@@ -32,33 +32,16 @@ type HeartSectionTab = "universes" | "overflow" | "creative" | "vault";
 export function HeartPage({ cycle = 0, phase = "day", now = new Date(), ready = false, onRefresh, onNavigate }: Props) {
   const data = useMemo(() => getHeartUniverseForMoment(cycle, phase), [cycle, phase]);
   const [sectionTab, setSectionTab] = useState<HeartSectionTab>("universes");
-  const [selectedId, setSelectedId] = useState<FeelingUniverseId | null>(null);
-  const [sunTaps, setSunTaps] = useState(0);
-  const [vaultUnlocked, setVaultUnlocked] = usePersistent(vaultUnlockedStore);
-  const selected = data.universes.find((u) => u.id === selectedId) ?? null;
+  const [selectedId, setSelectedId] = useState<FeelingUniverseId | "anniversary" | null>(null);
+  const selected = selectedId && selectedId !== "anniversary" ? data.universes.find((u) => u.id === selectedId) ?? null : null;
 
   const isMidnight = data.isMidnight;
 
   const handleSunTap = () => {
     playSound("soft");
-    pulseHaptic([45]);
-    setSunTaps((prev) => {
-      const next = prev + 1;
-      if (next >= 5) {
-        if (!vaultUnlocked) setVaultUnlocked(true);
-        playSound("reveal");
-        setSectionTab("vault");
-      }
-      return next;
-    });
+    pulseHaptic([55]);
+    setSelectedId("anniversary");
   };
-
-  const sunTapHint =
-    sunTaps > 0 && sunTaps < 5 && !vaultUnlocked
-      ? `✨ ${sunTaps}/5 taps on MY HEART — ${5 - sunTaps} more to open your Secret Heart Vault!`
-      : vaultUnlocked || sunTaps >= 5
-        ? "🔓 Secret Heart Vault unlocked! Visit the ‘Heartbeat & Vault’ section above anytime."
-        : null;
 
   const tabs: { id: HeartSectionTab; label: string; icon: JSX.Element }[] = [
     { id: "universes", label: "Universes (12)", icon: <Orbit size={14} aria-hidden="true" /> },
@@ -180,7 +163,9 @@ export function HeartPage({ cycle = 0, phase = "day", now = new Date(), ready = 
             transition={{ duration: 0.3 }}
           >
             <AnimatePresence mode="wait">
-              {selected?.id === "birthday" ? (
+              {selectedId === "anniversary" ? (
+                <AnniversaryUniverseView key="anniversary-universe" baseNow={now} onBack={() => setSelectedId(null)} />
+              ) : selected?.id === "birthday" ? (
                 <BirthdayUniverseView key="birthday-universe" baseNow={now} onBack={() => setSelectedId(null)} />
               ) : selected ? (
                 <motion.article
@@ -247,7 +232,6 @@ export function HeartPage({ cycle = 0, phase = "day", now = new Date(), ready = 
                     universes={data.universes}
                     isMidnight={isMidnight}
                     onSunTap={handleSunTap}
-                    sunTapHint={sunTapHint}
                     onSelect={(id) => {
                       setSelectedId(id);
                       playSound("soft");
@@ -295,7 +279,7 @@ export function HeartPage({ cycle = 0, phase = "day", now = new Date(), ready = 
             transition={{ duration: 0.3 }}
             className="space-y-6"
           >
-            <SecretHeartVault cycle={cycle} phase={phase} sunTaps={sunTaps} onResetTaps={() => setSunTaps(0)} />
+            <SecretHeartVault cycle={cycle} phase={phase} />
 
             <section
               className="surface p-6 text-center"
