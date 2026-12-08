@@ -194,9 +194,9 @@ const BIRTHDAY_FUTURE_VOWS = [
 ] as const;
 
 const LOCKED_MESSAGES = [
-  "My lovely Honeyy ❤️❤️, this special 2 Feb Birthday Universe is sleeping safely behind its countdown lock right now! Come back sharp at 1 Feb night 12:00 AM (when 2 Feb begins) — a full birthday celebration, welcome animation, and a brand-new big birthday love letter will unlock for you 🎂💗.",
-  "Hold onto your curiosity just a little longer, My Queen 👸! Every year at 1 Feb night 12:00 AM, this planet bursts open with fresh birthday fireworks, a brand-new birthday theme, and a whole letter written just for your 2 Feb celebration ❤️✨.",
-  "My Sweetudi 🥹💋, good surprises stay worth waiting for! Keep watching the days, hours, minutes, and seconds tick down right here — the moment the clock crosses 1 Feb night 12:00 into 2 Feb, this universe turns into your private birthday party 🎂❤️.",
+  "My lovely Honeyy ❤️❤️, this special 2 Feb Birthday Universe is sleeping safely behind its countdown lock right now! Come back sharp at 1 Feb night 12:00 AM (when 2 Feb begins) — a secret surprise made only for you will unlock right here 🎁💗.",
+  "Hold onto your curiosity just a little longer, My Queen 👸! Everything waiting inside is staying a total surprise until 1 Feb night 12:00 AM (when 2 Feb begins) ❤️✨.",
+  "My Sweetudi 🥹💋, good surprises stay worth waiting for! Watch the days, hours, minutes, and seconds tick down right here — the moment 1 Feb night 12:00 turns into 2 Feb, this locked world opens just for you 🎁❤️.",
 ] as const;
 
 function composeBirthdayEdition(targetYear: number): BirthdayEdition {

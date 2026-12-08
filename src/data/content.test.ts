@@ -8,6 +8,7 @@ import { feelingUniverses, getHeartUniverseForMoment } from "./heartUniverse";
 import { composeGreeting, composeHomeTagline, composeOverflowMarriageLetter } from "./loveEngine";
 import { getBirthdayUniverseState } from "./birthdayUniverse";
 import { DAY_CREATIVE_COUNT, getCreativeMomentExperience, MIDNIGHT_CREATIVE_COUNT } from "./creativeCatalog";
+import { DAY_STORY_COUNT, MIDNIGHT_STORY_COUNT } from "./storyLibrary";
 import {
   getFutureScratchCards,
   getHoldHandLines,
@@ -301,6 +302,7 @@ describe("content library", () => {
     expect(dec.isUnlocked).toBe(false);
     expect(dec.targetYear).toBe(2027);
     expect(dec.countdown.days).toBeGreaterThan(50);
+    expect(dec.lockedMessage).not.toMatch(/welcome animation|birthday love letter|fireworks/i);
 
     const beforeMid = getBirthdayUniverseState(new Date(2027, 1, 1, 23, 59, 59));
     expect(beforeMid.isUnlocked).toBe(false);
@@ -359,5 +361,36 @@ describe("content library", () => {
     }
     expect(dayBodies.size).toBeGreaterThanOrEqual(500);
     expect(midBodies.size).toBeGreaterThanOrEqual(500);
+  });
+
+  it("provides 100+ distinct Day and 100+ distinct Midnight stories with 500+ non-repeating chapter scripts", () => {
+    expect(DAY_STORY_COUNT).toBeGreaterThanOrEqual(100);
+    expect(MIDNIGHT_STORY_COUNT).toBeGreaterThanOrEqual(100);
+
+    const dayTitles = new Set<string>();
+    const midTitles = new Set<string>();
+    for (let c = 0; c < DAY_STORY_COUNT; c++) {
+      dayTitles.add(getStoryForMoment({ cycle: c, phase: "day" }).story.intro.title);
+    }
+    for (let c = 0; c < MIDNIGHT_STORY_COUNT; c++) {
+      midTitles.add(getStoryForMoment({ cycle: c, phase: "midnight" }).story.intro.title);
+    }
+    expect(dayTitles.size).toBeGreaterThanOrEqual(100);
+    expect(midTitles.size).toBeGreaterThanOrEqual(100);
+
+    const dayScripts = new Set<string>();
+    const midScripts = new Set<string>();
+    for (let c = 0; c < 550; c++) {
+      const d = getStoryForMoment({ cycle: c, phase: "day" }).story;
+      const m = getStoryForMoment({ cycle: c, phase: "midnight" }).story;
+      const dAll = `${d.intro.title}|${d.chapters.map((ch) => ch.lines.join(" ")).join("|")}|${d.finale.lines.join(" ")}`;
+      const mAll = `${m.intro.title}|${m.chapters.map((ch) => ch.lines.join(" ")).join("|")}|${m.finale.lines.join(" ")}`;
+      expect(dAll).not.toMatch(/anniversary/i);
+      expect(mAll).not.toMatch(/anniversary/i);
+      dayScripts.add(dAll);
+      midScripts.add(mAll);
+    }
+    expect(dayScripts.size).toBeGreaterThanOrEqual(500);
+    expect(midScripts.size).toBeGreaterThanOrEqual(500);
   });
 });

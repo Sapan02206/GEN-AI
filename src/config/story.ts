@@ -1,5 +1,5 @@
 import type { StoryTheme } from "../components/StoryMotif";
-import { composeCompliments, composeHeartUniverseEntry, composeHomeTagline, composeSmileReasons } from "../data/loveEngine";
+import { buildDynamicStory } from "../data/storyLibrary";
 import type { Phase } from "../logic/time";
 
 /**
@@ -659,68 +659,5 @@ export function getStoryForMoment(opts: { cycle: number; phase: Phase }): {
   editionId: string;
   isMidnightSpecial: boolean;
 } {
-  const { cycle, phase } = opts;
-  const list = phase === "midnight" ? midnightStoryEditions : storyEditions;
-  const isMidnightSpecial = phase === "midnight";
-  const baseIdx = ((cycle % list.length) + list.length) % list.length;
-  const base = list[baseIdx];
-
-  if (cycle >= 0 && cycle < list.length) {
-    return {
-      story: base,
-      editionId: `${isMidnightSpecial ? "midnight" : "day"}-${baseIdx}`,
-      isMidnightSpecial,
-    };
-  }
-
-  // Cycles beyond the hand-crafted editions: compose fresh chapter lines across 500+ possibilities
-  const comp = composeCompliments(cycle, phase);
-  const smile = composeSmileReasons(cycle, phase);
-  const tagline = composeHomeTagline(cycle, phase);
-  const u1 = composeHeartUniverseEntry("loyalty", cycle, phase);
-  const u2 = composeHeartUniverseEntry("presence", cycle + 3, phase);
-
-  const dynamicChapters: Chapter[] = base.chapters.map((ch, idx) => {
-    if (idx === 0) {
-      return {
-        ...ch,
-        lines: [ch.lines[0], comp[0], smile[0]],
-      };
-    }
-    if (idx === 1) {
-      return {
-        ...ch,
-        lines: [u1.message.split(/\n{2,}/)[0], ch.lines[1] ?? comp[1], comp[2]],
-      };
-    }
-    if (idx === base.chapters.length - 1) {
-      return {
-        ...ch,
-        lines: [u2.message.split(/\n{2,}/)[0], tagline],
-      };
-    }
-    return {
-      ...ch,
-      lines: [ch.lines[0], smile[idx % smile.length], comp[idx % comp.length]],
-    };
-  });
-
-  const dynamicStory: StoryConfig = {
-    ...base,
-    intro: {
-      ...base.intro,
-      title: `${base.intro.title} · Part ${cycle + 1}`,
-    },
-    chapters: dynamicChapters,
-    finale: {
-      ...base.finale,
-      lines: [base.finale.lines[0], u1.affirmation, comp[3]],
-    },
-  };
-
-  return {
-    story: dynamicStory,
-    editionId: `${isMidnightSpecial ? "midnight" : "day"}-${cycle}`,
-    isMidnightSpecial,
-  };
+  return buildDynamicStory(opts.cycle, opts.phase);
 }
